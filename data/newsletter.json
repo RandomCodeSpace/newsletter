@@ -1,14 +1,82 @@
 {
   "title": "The AI Ledger",
-  "issue": "Week of November 23–29, 2026 · through November 27",
+  "issue": "Week of November 23–29, 2026 · through November 28",
   "publishedAt": "2026-11-23",
-  "updatedAt": "2026-11-27T20:00:00Z",
+  "updatedAt": "2026-11-28T20:00:00Z",
   "issueStart": "2026-11-23",
   "issueEnd": "2026-11-29",
   "forecastStart": "2026-11-30",
   "forecastEnd": "2026-12-06",
-  "introduction": "Reviewed through November 27 at 20:00 UTC. Copilot CLI now errors on unavailable pinned providers, GitHub announced a December code-review payer change, and VS Code previews keeping active agent hosts awake. The November 26 snapshot is preserved unchanged. Next-week forecasts retain their original criteria. No fresh rumor met the evidence threshold.",
+  "introduction": "Reviewed through November 28 at 20:00 UTC. Qwen Code updates hosted recovery and worktree memory. Catch-up coverage adds Kimi Code approval changes and Google’s schedule for Workspace agent access. Original dates are retained, and the November 27 snapshot is preserved unchanged. Next-week forecasts retain their criteria. No fresh rumor met the evidence threshold.",
   "items": [
+    {
+      "id": "qwen-code-0290-2026-11-28",
+      "section": "news",
+      "title": "Qwen Code 0.29.0 improves hosted recovery and worktree memory",
+      "summary": "Qwen’s Hosted Harness can resume an interrupted turn after Broker failover once its result and checkpoint are verified. Workspace memory follows the session’s starting directory or registered workspace across task worktrees. Its Web Shell also adds controls for scheduled tasks.",
+      "whyItMatters": "Test hosted recovery separately from local CLI behavior. Shared memory is scoped to the workspace; it does not imply every repository or host shares session state.",
+      "historicalContext": "The publisher tagged 0.29.0 on November 28 at 10:00 UTC. This is a harness release, not a new Qwen model.",
+      "confidence": "high",
+      "confidenceReason": "Confirmed by first-party release notes or documentation; behaviors were not independently reproduced here.",
+      "sources": [
+        {
+          "title": "Qwen Code v0.29.0",
+          "url": "https://github.com/QwenLM/qwen-code/releases/tag/v0.29.0",
+          "publisher": "Qwen",
+          "publishedAt": "2026-11-28",
+          "type": "primary",
+          "authenticityReason": "Dated official release describes host, workspace, and scheduler behavior."
+        }
+      ]
+    },
+    {
+      "id": "kimi-code-280-2026-11-25",
+      "section": "news",
+      "title": "Added Nov 28: Kimi Code 2.8.0 changes read-only shell approvals",
+      "summary": "In Always Ask mode, shell commands the CLI can statically prove are read-only may be approved without a prompt. An explicit ask rule retains confirmation. The CLI also restores sessions when their original model becomes unavailable.",
+      "whyItMatters": "Review permission rules if your workflow needs a prompt even for read-only access. Prompt predictions remain suggestions that users submit themselves.",
+      "historicalContext": "Official release notes date version 2.8.0 to November 25. This is a Kimi Code CLI change, not a new model.",
+      "confidence": "high",
+      "confidenceReason": "Confirmed by first-party release notes or documentation; behaviors were not independently reproduced here.",
+      "sources": [
+        {
+          "title": "Kimi Code release notes: 2.8.0",
+          "url": "https://www.kimi.com/code/docs/en/kimi-code/whats-new.html",
+          "publisher": "Moonshot AI",
+          "publishedAt": "2026-11-25",
+          "type": "primary",
+          "authenticityReason": "Official dated change entry specifies the approval behavior and override."
+        }
+      ]
+    },
+    {
+      "id": "workspace-agent-mcp-path-2026-11-24",
+      "section": "news",
+      "title": "Added Nov 28: Google sets a February deadline for Workspace agent access",
+      "summary": "Google’s current guidance sets February 1, 2027 for the agentic access requirement: use Google Workspace MCP servers or the Workspace CLI. Its November 24 launch also added Standard and Scaled usage tiers.",
+      "whyItMatters": "Audit integrations that let agents call Workspace APIs directly. This is a rule for covered agentic access, not a shutdown of all REST APIs. Quota and billing enforcement is a separate April 1 milestone.",
+      "historicalContext": "The tiering rollout was November 24. February 1 and April 1 are future milestones in Google’s published schedule.",
+      "confidence": "high",
+      "confidenceReason": "Confirmed by first-party release notes or documentation; behaviors were not independently reproduced here.",
+      "sources": [
+        {
+          "title": "Workspace API and MCP usage tiers and quotas",
+          "url": "https://developers.google.com/workspace/guides/quota-usage-tiers",
+          "publisher": "Google",
+          "publishedAt": "2026-11-24",
+          "type": "primary",
+          "authenticityReason": "Living developer documentation lists the November 24 launch, February access requirement and April enforcement dates."
+        },
+        {
+          "title": "Google Workspace AI Tools Addendum",
+          "url": "https://workspace.google.com/terms/ai-tools/",
+          "publisher": "Google",
+          "publishedAt": "2026-11-24",
+          "type": "primary",
+          "authenticityReason": "Official terms define the scope and requirement; November 24 is the related tier launch, not the addendum effective date."
+        }
+      ]
+    },
     {
       "id": "copilot-cli-10117-2026-11-27",
       "section": "news",
@@ -562,6 +630,12 @@
           "storyId": "cognition-swe21-2026-11-24"
         },
         {
+          "label": "Added Nov 28: Google sets a February deadline for Workspace agent access",
+          "date": "2026-11-24",
+          "sourceUrl": "https://developers.google.com/workspace/guides/quota-usage-tiers",
+          "storyId": "workspace-agent-mcp-path-2026-11-24"
+        },
+        {
           "label": "Claude Code 2.1.332 adds MCP-provided skills in beta",
           "date": "2026-11-25",
           "sourceUrl": "https://github.com/anthropics/claude-code/releases/tag/v2.1.332",
@@ -586,6 +660,12 @@
           "storyId": "vscode-1148-agent-host-2026-11-25"
         },
         {
+          "label": "Added Nov 28: Kimi Code 2.8.0 changes read-only shell approvals",
+          "date": "2026-11-25",
+          "sourceUrl": "https://www.kimi.com/code/docs/en/kimi-code/whats-new.html",
+          "storyId": "kimi-code-280-2026-11-25"
+        },
+        {
           "label": "Codex corrects discounted usage for GPT-6.2 Astra and Sol",
           "date": "2026-11-26",
           "sourceUrl": "https://www.businessinsider.com/openai-token-billing-cost-discount-mistake-sol-astra-2026-11",
@@ -602,6 +682,12 @@
           "date": "2026-11-27",
           "sourceUrl": "https://github.com/github/copilot-cli/releases/tag/v1.0.117",
           "storyId": "copilot-cli-10117-2026-11-27"
+        },
+        {
+          "label": "Qwen Code 0.29.0 improves hosted recovery and worktree memory",
+          "date": "2026-11-28",
+          "sourceUrl": "https://github.com/QwenLM/qwen-code/releases/tag/v0.29.0",
+          "storyId": "qwen-code-0290-2026-11-28"
         }
       ]
     },
