@@ -1,14 +1,82 @@
 {
   "title": "The AI Ledger",
-  "issue": "Week of November 23–29, 2026 · through November 28",
+  "issue": "Week of November 23–29, 2026 · through November 29",
   "publishedAt": "2026-11-23",
-  "updatedAt": "2026-11-28T20:00:00Z",
+  "updatedAt": "2026-11-29T20:00:00Z",
   "issueStart": "2026-11-23",
   "issueEnd": "2026-11-29",
   "forecastStart": "2026-11-30",
   "forecastEnd": "2026-12-06",
-  "introduction": "Reviewed through November 28 at 20:00 UTC. Qwen Code updates hosted recovery and worktree memory. Catch-up coverage adds Kimi Code approval changes and Google’s schedule for Workspace agent access. Original dates are retained, and the November 27 snapshot is preserved unchanged. Next-week forecasts retain their criteria. No fresh rumor met the evidence threshold.",
+  "introduction": "Reviewed through November 29 at 20:00 UTC. OpenAI’s documentation brings forward the self-serve fine-tuning cutoff, Kiro previews existing OpenAI models for Enterprise, and Claude Code flags a future managed marketplace default. Original announcement dates are retained and the November 28 snapshot is preserved unchanged. November 30–December 6 forecasts retain their criteria. No fresh rumor met the evidence threshold.",
   "items": [
+    {
+      "id": "openai-fine-tuning-cutoff-2026-11-29",
+      "section": "news",
+      "title": "OpenAI moves its self-serve fine-tuning cutoff to December 15",
+      "summary": "Starting December 15, 2026, no organization can create new self-serve fine-tuning jobs. OpenAI previously listed January 6, 2027. Existing fine-tuned models can still serve inference until their underlying base models are retired.",
+      "whyItMatters": "Move outstanding training plans forward if your organization can still create jobs, and track the retirement of any base model you depend on. December 15 is the first blocked date, not the last day to submit.",
+      "historicalContext": "This is a documentation check, not a new model or an immediate inference shutdown. The date of this particular documentation edit was not independently established.",
+      "confidence": "high",
+      "confidenceReason": "Confirmed in first-party documentation. Scheduled dates may change; preview behavior was not independently tested.",
+      "sources": [
+        {
+          "title": "OpenAI API deprecations: self-serve fine-tuning timeline",
+          "url": "https://developers.openai.com/api/docs/deprecations",
+          "publisher": "OpenAI",
+          "publishedAt": "2026-11-29",
+          "type": "primary",
+          "authenticityReason": "Living first-party documentation, checked November 29. Its timeline explicitly states when the restriction begins and separates job creation from inference."
+        }
+      ]
+    },
+    {
+      "id": "kiro-luna-astra-preview-2026-11-27",
+      "section": "news",
+      "title": "Added Nov 29: Kiro Enterprise previews GPT‑6 Luna and GPT‑6.2 Astra",
+      "summary": "Kiro began preview rollouts for Enterprise organizations: GPT‑6.2 Astra on November 25 and GPT‑6 Luna on November 27. Kiro lists a 1M-token context window and US-only inference for both.",
+      "whyItMatters": "Check regional requirements and the model picker before planning usage. Kiro lists a 0.2× credit multiplier for Luna and 7.2× for Astra, doubling above 272K tokens for each. These are Kiro credit multipliers, not OpenAI API rates.",
+      "historicalContext": "These dates mark Kiro Enterprise preview rollouts for existing OpenAI models, not new model launches or general Kiro availability.",
+      "confidence": "high",
+      "confidenceReason": "Confirmed in first-party documentation. Scheduled dates may change; preview behavior was not independently tested.",
+      "sources": [
+        {
+          "title": "GPT 6 Luna Preview Begins Rolling Out to Kiro Enterprise",
+          "url": "https://kiro.dev/changelog/models/gpt-6-luna-for-enterprise/",
+          "publisher": "Kiro",
+          "publishedAt": "2026-11-27",
+          "type": "primary",
+          "authenticityReason": "Official dated model changelog gives preview scope, region and credit multiplier."
+        },
+        {
+          "title": "GPT 6.2 Astra Preview Begins Rolling Out to Kiro Enterprise",
+          "url": "https://kiro.dev/changelog/models/gpt-6-2-astra-for-enterprise/",
+          "publisher": "Kiro",
+          "publishedAt": "2026-11-25",
+          "type": "primary",
+          "authenticityReason": "Separate official dated note gives Astra rollout date and its own usage terms."
+        }
+      ]
+    },
+    {
+      "id": "claude-managed-marketplace-default-watch-2026-11-23",
+      "section": "news",
+      "title": "Added Nov 29: Claude Code flags a future managed marketplace default",
+      "summary": "Anthropic’s Claude Code 2.1.331 notes say that marketplaces in managed extraKnownMarketplaces will auto-update by default in a future release on or after November 30. Administrators can opt out per marketplace with autoUpdate set to false.",
+      "whyItMatters": "Check managed entries that require manual review before updates. Treat November 30 as the earliest date, not a guarantee that the behavior is active then.",
+      "historicalContext": "This is a reminder from the November 23 release notes. It is not a change that shipped in 2.1.331, and it is distinct from the MCP skills beta covered separately.",
+      "confidence": "high",
+      "confidenceReason": "Confirmed in first-party documentation. Scheduled dates may change; preview behavior was not independently tested.",
+      "sources": [
+        {
+          "title": "Claude Code v2.1.331",
+          "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.331",
+          "publisher": "Anthropic",
+          "publishedAt": "2026-11-23",
+          "type": "primary",
+          "authenticityReason": "Official release notes explicitly mark the default as a future change and describe the per-entry override."
+        }
+      ]
+    },
     {
       "id": "qwen-code-0290-2026-11-28",
       "section": "news",
@@ -606,6 +674,12 @@
           "storyId": "strands-decider2-box-2026-11-23"
         },
         {
+          "label": "Added Nov 29: Claude Code flags a future managed marketplace default",
+          "date": "2026-11-23",
+          "sourceUrl": "https://github.com/anthropics/claude-code/releases/tag/v2.1.331",
+          "storyId": "claude-managed-marketplace-default-watch-2026-11-23"
+        },
+        {
           "label": "Codex 0.172.0 restores sandbox context on exec resume",
           "date": "2026-11-24",
           "sourceUrl": "https://github.com/openai/codex/releases/tag/rust-v0.172.0",
@@ -666,6 +740,12 @@
           "storyId": "kimi-code-280-2026-11-25"
         },
         {
+          "label": "GPT 6.2 Astra Preview Begins Rolling Out to Kiro Enterprise",
+          "date": "2026-11-25",
+          "sourceUrl": "https://kiro.dev/changelog/models/gpt-6-2-astra-for-enterprise/",
+          "storyId": "kiro-luna-astra-preview-2026-11-27"
+        },
+        {
           "label": "Codex corrects discounted usage for GPT-6.2 Astra and Sol",
           "date": "2026-11-26",
           "sourceUrl": "https://www.businessinsider.com/openai-token-billing-cost-discount-mistake-sol-astra-2026-11",
@@ -682,6 +762,12 @@
           "date": "2026-11-27",
           "sourceUrl": "https://github.com/github/copilot-cli/releases/tag/v1.0.117",
           "storyId": "copilot-cli-10117-2026-11-27"
+        },
+        {
+          "label": "GPT 6 Luna Preview Begins Rolling Out to Kiro Enterprise",
+          "date": "2026-11-27",
+          "sourceUrl": "https://kiro.dev/changelog/models/gpt-6-luna-for-enterprise/",
+          "storyId": "kiro-luna-astra-preview-2026-11-27"
         },
         {
           "label": "Qwen Code 0.29.0 improves hosted recovery and worktree memory",
