@@ -1,0 +1,247 @@
+{
+  "title": "The AI Ledger",
+  "issue": "Week of November 30–December 6, 2026 · through November 30",
+  "publishedAt": "2026-11-30",
+  "updatedAt": "2026-11-30T20:00:00Z",
+  "issueStart": "2026-11-30",
+  "issueEnd": "2026-12-06",
+  "forecastStart": "2026-12-07",
+  "forecastEnd": "2026-12-13",
+  "introduction": "Reviewed through November 30 at 20:00 UTC. Anthropic details the Claude Dispatch wind-down and pushes back pretraining of its next model; GitHub explains how its Copilot review tiers combine independent reviewers. The complete November 23–29 edition is archived. Its November 30–December 6 forecasts remain open through Sunday; the calls below cover December 7–13. No new rumor met the evidence threshold.",
+  "items": [
+    {
+      "id": "claude-dispatch-sunset-2026-11-30",
+      "section": "news",
+      "title": "Claude Dispatch is retiring account by account",
+      "summary": "Anthropic says Dispatch turns off in stages; the in-app notice appears seven days before an account loses access. Desktop’s options to copy or download data, depending on plan and policy, remain available for at least 30 days after the notice appears. Dispatch schedules still stored on the computer stop at the account cutoff; schedules already moved to the cloud continue.",
+      "whyItMatters": "Check where scheduled tasks run before recreating them, and save needed memory, history and the task list while Desktop still offers those options.",
+      "historicalContext": "Dispatch paired a phone with a desktop Cowork session. Projects beta is rolling out and can use linked desktop folders when the computer is awake and connected, but it is not feature-for-feature parity. Claude Code Remote Control is unaffected.",
+      "confidence": "high",
+      "confidenceReason": "Public help confirms the change, not individual cutoff dates.",
+      "sources": [
+        {
+          "title": "Assign tasks from anywhere in Claude Cowork",
+          "url": "https://support.claude.com/en/articles/13947068-assign-tasks-from-anywhere-in-claude-cowork",
+          "publisher": "Anthropic",
+          "publishedAt": "2026-11-30",
+          "type": "primary",
+          "authenticityReason": "Anthropic’s public migration instructions, checked November 30; the article does not specify a universal cutoff or exact publication date."
+        }
+      ]
+    },
+    {
+      "id": "anthropic-frontier-training-delay-2026-11-30",
+      "section": "news",
+      "title": "Anthropic pushes next model’s pretraining back at least six weeks",
+      "summary": "Anthropic CEO Dario Amodei says the company moved the start of pretraining from November to January to improve alignment and protect model weights. It could delay again if the work is not ready. January is a training milestone, not a release date or an identified Claude SKU.",
+      "whyItMatters": "Do not plan a migration around a January launch: the essay announces neither model availability nor API access.",
+      "historicalContext": "Separate from the pretraining delay, Amodei says Anthropic has paused general release of new frontier models for now and will wait 14 days before using new frontier models to improve future-model capabilities internally. Smaller-scale research continues.",
+      "confidence": "high",
+      "confidenceReason": "The CEO’s public statement is corroborated by Reuters; it confirms intent and timing, not future access.",
+      "sources": [
+        {
+          "title": "We Must Pace the Frontier, Part 2",
+          "url": "https://darioamodei.com/post/we-must-pace-the-frontier-part-2",
+          "publisher": "Dario Amodei",
+          "publishedAt": "2026-11-30",
+          "type": "primary",
+          "authenticityReason": "The Anthropic CEO’s signed account of the internal policy and the training schedule; dated to November 30 by concurrent reporting."
+        },
+        {
+          "title": "Anthropic CEO Amodei outlines plan to put ‘speed limit’ on AI improving itself",
+          "url": "https://www.reuters.com/business/anthropic-adopt-waiting-period-before-using-frontier-ai-improve-future-ai-models-2026-11-30/",
+          "publisher": "Reuters",
+          "publishedAt": "2026-11-30",
+          "type": "reporting",
+          "authenticityReason": "Contemporaneous reporting corroborates the dates and distinguishes pretraining from internal use."
+        }
+      ]
+    },
+    {
+      "id": "copilot-review-ensemble-2026-11-30",
+      "section": "news",
+      "title": "How GitHub’s Copilot review tiers trade speed for coverage",
+      "summary": "GitHub engineers describe how Lite, Balanced and Max combine independent reviewers and merge their findings. GitHub’s study found median times of 3.8, 3.9 and 12.4 minutes respectively. Max used a separate internal GitHub/Microsoft cohort; the results are vendor measurements, not a controlled same-repository comparison or a service guarantee.",
+      "whyItMatters": "The figures are useful for deciding where in a pipeline a slower review belongs. Test time and actionable findings on your own PR mix before making Max the default.",
+      "historicalContext": "The November 30 engineering post explains the design of review tiers rather than announcing a new model or changing the organization billing rule covered last week.",
+      "confidence": "high",
+      "confidenceReason": "Primary engineering report with explicit sampling boundaries; comparative generalization to other repositories is unverified.",
+      "sources": [
+        {
+          "title": "More agents, fewer blind spots: Inside GitHub Copilot code review",
+          "url": "https://github.blog/ai-and-ml/github-copilot/more-agents-fewer-blind-spots-inside-github-copilot-code-review/",
+          "publisher": "GitHub",
+          "publishedAt": "2026-11-30",
+          "type": "primary",
+          "authenticityReason": "GitHub engineers describe the implementation, evaluation cohorts, and measured distributions for all three review tiers."
+        }
+      ]
+    },
+    {
+      "id": "opencode-243-desktop-automations-2026-11-29",
+      "section": "news",
+      "title": "OpenCode Desktop can now manage server automations",
+      "summary": "The late-November 29 v2.4.3 release adds a Desktop view of scheduled and event-driven automations across connected servers. It shows the session each wakes and lets you pause, resume, or delete an automation. The release also stops Claude Agent subagent processes when they go idle.",
+      "whyItMatters": "Operators can check which session will wake or pause jobs from the Desktop UI without visiting each server separately.",
+      "historicalContext": "OpenCode added scheduled and event-triggered automations in 2.4.0. This is Desktop management of those automations, not a new scheduler or a statement about CLI parity.",
+      "confidence": "high",
+      "confidenceReason": "Direct publisher release notes separate the Desktop feature from Core changes.",
+      "sources": [
+        {
+          "title": "OpenCode v2.4.3",
+          "url": "https://github.com/anomalyco/opencode/releases/tag/v2.4.3",
+          "publisher": "OpenCode",
+          "publishedAt": "2026-11-29",
+          "type": "primary",
+          "authenticityReason": "Publisher’s immutable release entry, dated November 29 at 19:38 UTC, with the desktop controls and subprocess change."
+        }
+      ]
+    },
+    {
+      "id": "api-migration-checkpoint-2026-11-30",
+      "section": "news",
+      "title": "November 30 API migration checkpoint: OpenAI workflows and Sonnet 4.5",
+      "summary": "OpenAI’s schedule lists November 30 for deprecating Agent Builder and /v1/prompts reusable objects, with the Evals dashboard, API and workflow graders listed as read-only. ChatKit remains available. Anthropic marks claude-sonnet-4-5-20250929 and its undated alias retired on the Claude API and recommends claude-sonnet-5-5.",
+      "whyItMatters": "Move prompt content into code, choose the appropriate agent/eval replacement, and check pinned model strings and migration compatibility. The OpenAI docs describe the effective schedule; we did not test endpoint responses.",
+      "historicalContext": "Both milestones were announced earlier. This is distinct from OpenAI’s December 15 restriction on creating new self-serve fine-tuning jobs and should not be generalized to other providers’ Sonnet deployments.",
+      "confidence": "high",
+      "confidenceReason": "Both policies are documented by their providers; actual account-level endpoint responses were not probed.",
+      "sources": [
+        {
+          "title": "OpenAI API deprecations",
+          "url": "https://developers.openai.com/api/docs/deprecations#current-deprecations",
+          "publisher": "OpenAI",
+          "publishedAt": "2026-06-03",
+          "type": "primary",
+          "authenticityReason": "Publisher’s current schedule lists the November 30 product changes and records the June 3 notice; Evals is labeled read-only."
+        },
+        {
+          "title": "Claude API model deprecations",
+          "url": "https://platform.claude.com/docs/en/about-claude/model-deprecations",
+          "publisher": "Anthropic",
+          "publishedAt": "2026-09-30",
+          "type": "primary",
+          "authenticityReason": "Publisher’s current retirement table names the November 30 date, replacement, and undated alias; September 30 is the notice date."
+        }
+      ]
+    },
+    {
+      "id": "managed-marketplace-default-forecast-2026-12-07",
+      "section": "predictions",
+      "title": "December 7–13: a stable Claude Code release enables managed marketplace auto-update by default",
+      "summary": "We expect Anthropic to ship and document the previously flagged default in a stable Claude Code release during the week.",
+      "whyItMatters": "A default changes when organization-managed marketplace content can update without an extra opt-in, so evaluation and rollout timing matter for admins.",
+      "historicalContext": "The earlier v2.1.331 release warned about a future default no earlier than November 30; that warning alone is not a shipped change.",
+      "confidence": "low",
+      "confidenceReason": "Editorial inference from the announced intent, not a delivery commitment.",
+      "sources": [
+        {
+          "title": "Claude Code v2.1.331",
+          "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.331",
+          "publisher": "Anthropic",
+          "publishedAt": "2026-11-23",
+          "type": "primary",
+          "authenticityReason": "Publisher’s release note flags a future behavior change, not a default already enabled in this version."
+        }
+      ],
+      "horizon": "December 7–13, 2026 (UTC)",
+      "resolutionCriteria": "Pass only if official notes dated December 7–13 for a stable Claude Code release explicitly say extraKnownMarketplaces auto-update is now on by default. An announcement of a future change, opt-in-only behavior, or a release outside the window does not qualify. Otherwise fail at 23:59 UTC December 13.",
+      "counterarguments": "It may arrive in the current week instead, be delayed, or be phased without a stable release-note entry."
+    },
+    {
+      "id": "desktop-job-governance-forecast-2026-12-07",
+      "section": "predictions",
+      "title": "December 7–13: a desktop coding agent adds a control for unattended work",
+      "summary": "We expect a stable OpenCode Desktop, Codex app, or VS Code release to add a management or audit control for unattended coding jobs.",
+      "whyItMatters": "When jobs persist after the prompt, users need to know which run is active and be able to stop it or inspect its history.",
+      "historicalContext": "OpenCode 2.4.3 provides a November 29 baseline but cannot count for this forecast.",
+      "confidence": "low",
+      "confidenceReason": "Editorial inference from the recent move of automation controls into desktop surfaces, not a roadmap commitment.",
+      "sources": [
+        {
+          "title": "OpenCode v2.4.3",
+          "url": "https://github.com/anomalyco/opencode/releases/tag/v2.4.3",
+          "publisher": "OpenCode",
+          "publishedAt": "2026-11-29",
+          "type": "primary",
+          "authenticityReason": "Publisher’s immutable release entry, dated November 29 at 19:38 UTC, with the desktop controls and subprocess change."
+        }
+      ],
+      "horizon": "December 7–13, 2026 (UTC)",
+      "resolutionCriteria": "Pass if a named vendor’s stable release notes dated December 7–13 explicitly add or extend per-job cancellation, pause/resume, or a readable run history for scheduled or background coding jobs in the desktop UI. Existing features, generic logs, prereleases, and releases outside the window do not count; otherwise fail at 23:59 UTC December 13.",
+      "counterarguments": "Desktop teams may focus on stability or UI polish, while controls may ship on server or CLI surfaces only."
+    }
+  ],
+  "charts": [
+    {
+      "id": "nov30-release-timeline",
+      "type": "timeline",
+      "title": "Selected rollouts and policy dates",
+      "description": "Source dates are kept distinct from the date items were added to this edition.",
+      "points": [
+        {
+          "label": "OpenCode Desktop adds an automations view (late prior-week release)",
+          "date": "2026-11-29",
+          "sourceUrl": "https://github.com/anomalyco/opencode/releases/tag/v2.4.3",
+          "storyId": "opencode-243-desktop-automations-2026-11-29"
+        },
+        {
+          "label": "Anthropic announces a delay in next-model pretraining",
+          "date": "2026-11-30",
+          "sourceUrl": "https://darioamodei.com/post/we-must-pace-the-frontier-part-2",
+          "storyId": "anthropic-frontier-training-delay-2026-11-30"
+        },
+        {
+          "label": "GitHub details the Copilot review tier design",
+          "date": "2026-11-30",
+          "sourceUrl": "https://github.blog/ai-and-ml/github-copilot/more-agents-fewer-blind-spots-inside-github-copilot-code-review/",
+          "storyId": "copilot-review-ensemble-2026-11-30"
+        },
+        {
+          "label": "Anthropic marks Sonnet 4.5 retired on the Claude API",
+          "date": "2026-11-30",
+          "sourceUrl": "https://platform.claude.com/docs/en/about-claude/model-deprecations",
+          "storyId": "api-migration-checkpoint-2026-11-30"
+        },
+        {
+          "label": "OpenAI lists a migration date for Agent Builder, reusable prompts and Evals",
+          "date": "2026-11-30",
+          "sourceUrl": "https://developers.openai.com/api/docs/deprecations#current-deprecations",
+          "storyId": "api-migration-checkpoint-2026-11-30"
+        }
+      ]
+    },
+    {
+      "id": "copilot-review-duration-2026-11-30",
+      "type": "bar",
+      "title": "Copilot code review: median duration in GitHub’s study",
+      "description": "Median review duration in minutes, not maximum time or a promise of performance.",
+      "selectionCriteria": "All three tiers in GitHub’s November 30 median-duration plot, using the same metric.",
+      "unit": "min",
+      "domain": [
+        0,
+        15
+      ],
+      "sourceTitle": "More agents, fewer blind spots: Inside GitHub Copilot code review",
+      "sourceUrl": "https://github.blog/ai-and-ml/github-copilot/more-agents-fewer-blind-spots-inside-github-copilot-code-review/",
+      "publisher": "GitHub",
+      "publishedAt": "2026-11-30",
+      "storyId": "copilot-review-ensemble-2026-11-30",
+      "points": [
+        {
+          "label": "Lite",
+          "value": 3.8
+        },
+        {
+          "label": "Balanced",
+          "value": 3.9
+        },
+        {
+          "label": "Max",
+          "value": 12.4
+        }
+      ],
+      "caveat": "GitHub’s own measurements. Max used internal GitHub/Microsoft reviews; Lite and Balanced experiments included external PRs, so comparisons are descriptive."
+    }
+  ]
+}

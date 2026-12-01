@@ -1,14 +1,142 @@
 {
   "title": "The AI Ledger",
-  "issue": "Week of November 30–December 6, 2026 · through November 30",
+  "issue": "Week of November 30–December 6, 2026 · through December 1",
   "publishedAt": "2026-11-30",
-  "updatedAt": "2026-11-30T20:00:00Z",
+  "updatedAt": "2026-12-01T20:00:00Z",
   "issueStart": "2026-11-30",
   "issueEnd": "2026-12-06",
   "forecastStart": "2026-12-07",
   "forecastEnd": "2026-12-13",
-  "introduction": "Reviewed through November 30 at 20:00 UTC. Anthropic details the Claude Dispatch wind-down and pushes back pretraining of its next model; GitHub explains how its Copilot review tiers combine independent reviewers. The complete November 23–29 edition is archived. Its November 30–December 6 forecasts remain open through Sunday; the calls below cover December 7–13. No new rumor met the evidence threshold.",
+  "introduction": "Reviewed through December 1 at 20:00 UTC. Copilot CLI adds an explicit process restriction, Claude Code picks up default-branch review rules, and two Bedrock Managed Agents previews have separate availability. Late November 30 developments retain their original dates. The November 30 snapshot is archived unchanged, December 7–13 forecasts retain their criteria, and no new rumor met the evidence threshold.",
   "items": [
+    {
+      "id": "copilot-cli-10118-2026-12-01",
+      "section": "news",
+      "title": "Copilot CLI 1.0.118 can run without spawning child processes",
+      "summary": "Set COPILOT_ALLOW_PROCESS_SPAWN=0 before launching the CLI to prevent its runtime from starting child processes, including shell commands and Git. The terminal transcript now folds tool calls by default, and natural-language schedules work with Auto even before the first prompt.",
+      "whyItMatters": "This gives you a deliberate way to run the CLI without child processes; a workflow that needs shell or Git should not use that mode. It is not a blanket permission policy for every remaining tool.",
+      "historicalContext": "The November 27 release made unavailable provider pins fail explicitly. This release adds a separate process boundary and a more compact transcript.",
+      "confidence": "high",
+      "confidenceReason": "The setting and its scope are explicit in GitHub’s stable release notes.",
+      "sources": [
+        {
+          "title": "GitHub Copilot CLI 1.0.118",
+          "url": "https://github.com/github/copilot-cli/releases/tag/v1.0.118",
+          "publisher": "GitHub",
+          "publishedAt": "2026-12-01",
+          "type": "primary",
+          "authenticityReason": "Published stable GitHub release, with the exact environment variable and interaction changes."
+        }
+      ]
+    },
+    {
+      "id": "claude-code-21333-2026-11-30",
+      "section": "news",
+      "title": "Claude Code 2.1.333 follows REVIEW.md from the default branch",
+      "summary": "Local /code-review now uses the repository-root REVIEW.md from the default branch. Claude can also stop one running agent in a workflow while the other agents continue.",
+      "whyItMatters": "Teams can put local review rules in one known file without assuming edits on the branch under review change those rules. Selective cancellation avoids stopping a whole workflow for one worker.",
+      "historicalContext": "November 25’s 2.1.332 centered on beta MCP skills; this later stable release affects review instructions and workflow control. The published note does not specify that the selective stop applies to scheduled or event-driven work.",
+      "confidence": "high",
+      "confidenceReason": "Anthropic’s exact release notes confirm both changes; they do not establish broader scheduled-job coverage.",
+      "sources": [
+        {
+          "title": "Claude Code v2.1.333",
+          "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.333",
+          "publisher": "Anthropic",
+          "publishedAt": "2026-11-30",
+          "type": "primary",
+          "authenticityReason": "Published stable vendor release at 22:30 UTC, after the November 30 edition’s 20:00 UTC cutoff."
+        }
+      ]
+    },
+    {
+      "id": "managed-agents-bedrock-2026-12-01",
+      "section": "news",
+      "title": "OpenAI and Anthropic detail separate Bedrock Managed Agents previews",
+      "summary": "OpenAI says Amazon Bedrock Managed Agents for OpenAI is in public preview. Anthropic says Claude Managed Agents is in beta on Bedrock with AWS operating it, billing usage and controlling access through IAM.",
+      "whyItMatters": "If you evaluate a hosted agent runtime, check each integration’s access, operations and billing separately. These are two preview offerings, not evidence of compatible interfaces or shared availability.",
+      "historicalContext": "The December 1 OpenAI partnership post also says GPT-6.2 Cyber is coming to Bedrock, without a release date. This is an availability announcement, not a public launch of that model.",
+      "confidence": "high",
+      "confidenceReason": "Each vendor confirms its own status. We did not infer feature parity, regions or future release dates.",
+      "sources": [
+        {
+          "title": "OpenAI and AWS expand partnership at re:Invent",
+          "url": "https://openai.com/index/openai-aws-reinvent-2026/",
+          "publisher": "OpenAI",
+          "publishedAt": "2026-12-01",
+          "type": "primary",
+          "authenticityReason": "Direct announcement from OpenAI, which separates a public preview, existing eligible-customer access and future availability."
+        },
+        {
+          "title": "Claude Platform release notes: December 1",
+          "url": "https://platform.claude.com/docs/en/release-notes/overview#december-1-2026",
+          "publisher": "Anthropic",
+          "publishedAt": "2026-12-01",
+          "type": "primary",
+          "authenticityReason": "The current official notes date the Claude Managed Agents beta on Bedrock to December 1 and identify AWS operations, billing and IAM."
+        }
+      ]
+    },
+    {
+      "id": "copilot-jetbrains-automation-2026-11-30",
+      "section": "news",
+      "title": "Copilot previews recurring schedules in JetBrains IDEs",
+      "summary": "GitHub says Copilot for JetBrains can now create recurring automated tasks in preview. Its Copilot app can also open an existing session directly in IntelliJ IDEA. The built-in JetBrains MCP-server integration is generally available in supported IDE versions starting with 2026.1.",
+      "whyItMatters": "If your team works in IntelliJ, test what persists and what controls exist before moving a recurring task out of an established harness.",
+      "historicalContext": "The publisher dates this to November 30; it is an editor integration, separate from the Copilot CLI and from the November 30–December 6 CLI-focused forecast.",
+      "confidence": "high",
+      "confidenceReason": "GitHub distinguishes the scheduling preview from generally available MCP integration.",
+      "sources": [
+        {
+          "title": "Automation and more in GitHub Copilot for JetBrains",
+          "url": "https://blog.github.com/changelog/2026-11-30-automation-and-more-in-github-copilot-for-jetbrains/",
+          "publisher": "GitHub",
+          "publishedAt": "2026-11-30",
+          "type": "primary",
+          "authenticityReason": "GitHub’s own product changelog labels scheduling a preview and names IntelliJ IDEA as the destination for resuming Copilot app sessions."
+        }
+      ]
+    },
+    {
+      "id": "kiro-shared-crew-014-2026-11-30",
+      "section": "news",
+      "title": "Kiro Crew 0.14.0 adds a shared team host with named approvals",
+      "summary": "A team can now open the same Kiro Crew from their desktop apps while it runs on a machine the team chooses. It gets its own identity; session creation, messages and approvals show the person responsible. The AWS console shows health and presence, not session content.",
+      "whyItMatters": "A shared host can cut duplication without turning approvals anonymous. It is still a team-chosen host, not a move of all execution onto an AWS-managed machine.",
+      "historicalContext": "Kiro dates the feature to November 30. The team mode extends the existing single-host Crew rather than replacing it with a different agent runtime.",
+      "confidence": "high",
+      "confidenceReason": "Direct release notes identify what is shared and what the console exposes.",
+      "sources": [
+        {
+          "title": "Shared Kiro Crew 0.14.0",
+          "url": "https://kiro.dev/changelog/crew/0-14/",
+          "publisher": "Kiro",
+          "publishedAt": "2026-11-30",
+          "type": "primary",
+          "authenticityReason": "Kiro’s dated release notes distinguish shared host access, named approvals and console presence reporting."
+        }
+      ]
+    },
+    {
+      "id": "claude-opus48-fast-mode-2026-11-30",
+      "section": "news",
+      "title": "Claude Opus 4.8 remains available, but fast requests now error on the Claude API",
+      "summary": "Anthropic removed fast mode for claude-opus-4-8. Standard requests still work. Remove the speed option to stay on Opus 4.8, or move to Opus 5.5 to keep using fast mode where available.",
+      "whyItMatters": "Check request defaults and fallback entries as well as explicit model names. Changing the option can restore a request without changing models.",
+      "historicalContext": "This is separate from Sonnet 4.5’s November 30 API retirement. Here a request mode was removed, not the model.",
+      "confidence": "high",
+      "confidenceReason": "Anthropic explicitly confirms the error and the two migration options for the Claude API.",
+      "sources": [
+        {
+          "title": "Claude Platform release notes: November 30",
+          "url": "https://platform.claude.com/docs/en/release-notes/overview#november-30-2026",
+          "publisher": "Anthropic",
+          "publishedAt": "2026-11-30",
+          "type": "primary",
+          "authenticityReason": "The official Claude Platform notes confirm an error for the removed option and distinguish it from base-model retirement."
+        }
+      ]
+    },
     {
       "id": "claude-dispatch-sunset-2026-11-30",
       "section": "news",
@@ -208,6 +336,42 @@
           "date": "2026-11-30",
           "sourceUrl": "https://developers.openai.com/api/docs/deprecations#current-deprecations",
           "storyId": "api-migration-checkpoint-2026-11-30"
+        },
+        {
+          "label": "Claude Code 2.1.333 follows REVIEW.md from the default branch",
+          "date": "2026-11-30",
+          "sourceUrl": "https://github.com/anthropics/claude-code/releases/tag/v2.1.333",
+          "storyId": "claude-code-21333-2026-11-30"
+        },
+        {
+          "label": "Copilot previews recurring schedules in JetBrains IDEs",
+          "date": "2026-11-30",
+          "sourceUrl": "https://blog.github.com/changelog/2026-11-30-automation-and-more-in-github-copilot-for-jetbrains/",
+          "storyId": "copilot-jetbrains-automation-2026-11-30"
+        },
+        {
+          "label": "Kiro Crew 0.14.0 adds a shared team host with named approvals",
+          "date": "2026-11-30",
+          "sourceUrl": "https://kiro.dev/changelog/crew/0-14/",
+          "storyId": "kiro-shared-crew-014-2026-11-30"
+        },
+        {
+          "label": "Claude Opus 4.8 remains available, but fast requests now error on the Claude API",
+          "date": "2026-11-30",
+          "sourceUrl": "https://platform.claude.com/docs/en/release-notes/overview#november-30-2026",
+          "storyId": "claude-opus48-fast-mode-2026-11-30"
+        },
+        {
+          "label": "Copilot CLI 1.0.118 can run without spawning child processes",
+          "date": "2026-12-01",
+          "sourceUrl": "https://github.com/github/copilot-cli/releases/tag/v1.0.118",
+          "storyId": "copilot-cli-10118-2026-12-01"
+        },
+        {
+          "label": "OpenAI and Anthropic detail separate Bedrock Managed Agents previews",
+          "date": "2026-12-01",
+          "sourceUrl": "https://openai.com/index/openai-aws-reinvent-2026/",
+          "storyId": "managed-agents-bedrock-2026-12-01"
         }
       ]
     },
