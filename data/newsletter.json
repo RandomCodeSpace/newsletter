@@ -1,14 +1,82 @@
 {
   "title": "The AI Ledger",
-  "issue": "Week of November 30–December 6, 2026 · through December 1",
+  "issue": "Week of November 30–December 6, 2026 · through December 2",
   "publishedAt": "2026-11-30",
-  "updatedAt": "2026-12-01T20:00:00Z",
+  "updatedAt": "2026-12-02T20:00:00Z",
   "issueStart": "2026-11-30",
   "issueEnd": "2026-12-06",
   "forecastStart": "2026-12-07",
   "forecastEnd": "2026-12-13",
-  "introduction": "Reviewed through December 1 at 20:00 UTC. Copilot CLI adds an explicit process restriction, Claude Code picks up default-branch review rules, and two Bedrock Managed Agents previews have separate availability. Late November 30 developments retain their original dates. The November 30 snapshot is archived unchanged, December 7–13 forecasts retain their criteria, and no new rumor met the evidence threshold.",
+  "introduction": "Reviewed through December 2 at 20:00 UTC. The latest additions catch up on Cursor’s Grok Build rename, Claude Code’s post-cutoff compaction change, and GitHub’s targeted Copilot model-policy retirement. Announcement dates are retained. The December 1 snapshot is archived unchanged; both forecast windows keep their original criteria. No new rumor met the evidence threshold.",
   "items": [
+    {
+      "id": "cursor-grok-build-rename-2026-11-30",
+      "section": "news",
+      "title": "Cursor is now Grok Build; integration mentions switch December 7",
+      "summary": "Cursor becomes the Grok Build desktop app, with a redesigned Agents Window in open beta. The companion TUI now runs Cursor’s harness and supports third-party models; it can import Claude Code settings and resume prior Claude Code or Codex sessions. The vendor says existing IDE features and sessions continue to work.",
+      "whyItMatters": "Update tracked integrations from @Cursor to @Build starting December 7. The vendor says CLI and API automations that call agent continue unchanged; this is not a blanket migration for every integration.",
+      "historicalContext": "This catches up on the official November 30 announcement, not a December 2 launch. The terminal product keeps the original Grok Build TUI interface while adopting Cursor’s harness.",
+      "confidence": "high",
+      "confidenceReason": "The publisher distinguishes the branding and beta changes from the later cutoff for integration mentions.",
+      "sources": [
+        {
+          "title": "Cursor is now Grok Build",
+          "url": "https://forum.cursor.com/t/cursor-is-now-grok-build/179623",
+          "publisher": "Cursor / Grok Build",
+          "publishedAt": "2026-11-30",
+          "type": "primary",
+          "authenticityReason": "First-party forum announcement; the public post timestamp is November 30 at 18:38 UTC."
+        }
+      ]
+    },
+    {
+      "id": "claude-code-400k-autocompact-2026-12-01",
+      "section": "news",
+      "title": "Claude Code starts compacting most current native-1M models earlier",
+      "summary": "Claude Code 2.1.334 describes a rolling default around a 400K auto-compact window for most current native-1M models, including -p and SDK runs. Anthropic’s guide puts the actual trigger around 367K and the explicit 1M window’s trigger around 967K. The model still has its full 1M context capacity.",
+      "whyItMatters": "A long session can summarize its history much earlier without a model change. Check the effective setting with /autocompact; if a task needs more unsummarized history, compare with /autocompact 1M where supported.",
+      "historicalContext": "The new default is about when Claude Code summarizes, not a new model or token price. Scheduled tasks and self-hosted runner sessions on native-1M models can run past 400K by default; other exceptions and higher-priority settings are documented.",
+      "confidence": "high",
+      "confidenceReason": "Anthropic’s tag and configuration guide agree on scope. Trigger values are approximate, not promises for every session.",
+      "sources": [
+        {
+          "title": "Claude Code v2.1.334",
+          "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.334",
+          "publisher": "Anthropic",
+          "publishedAt": "2026-12-01",
+          "type": "primary",
+          "authenticityReason": "Official release was published at 22:12 UTC, after the December 1 edition cutoff."
+        },
+        {
+          "title": "Claude Code model configuration: compaction near 400K",
+          "url": "https://code.claude.com/docs/en/model-config#compaction-near-400k-on-a-1m-model",
+          "publisher": "Anthropic",
+          "publishedAt": "2026-12-02",
+          "type": "primary",
+          "authenticityReason": "First-party configuration guide checked December 2; it explains actual trigger levels, overrides and exceptions, not its original publish date."
+        }
+      ]
+    },
+    {
+      "id": "copilot-targeted-org-rules-2026-12-01",
+      "section": "news",
+      "title": "GitHub will retire Copilot’s targeted organization model rules on January 12",
+      "summary": "Enterprises not already using the preview cannot start using it as of December 1. On January 12, 2027, GitHub migrates remaining enabling rules into organization-level settings and removes all targeted rules, including rules that made a model optional. Enterprise-level settings may be adjusted as part of the migration.",
+      "whyItMatters": "Compare intended organization access with ordinary organization and enterprise model settings before January 12, especially where an optional rule mattered.",
+      "historicalContext": "This affects a policy preview for Copilot Business and Enterprise on GitHub.com and GHE.com, not the model catalog. Enterprises using the enterprise-teams model-policy preview have no action while it remains enabled, because targeted rules already have no effect there.",
+      "confidence": "high",
+      "confidenceReason": "The primary change notice includes both dates, the migration logic and the exception.",
+      "sources": [
+        {
+          "title": "Targeted organization model rules are closing down",
+          "url": "https://blog.github.com/changelog/2026-12-01-deprecation-of-org-model-targeting-rules-preview/",
+          "publisher": "GitHub",
+          "publishedAt": "2026-12-01",
+          "type": "primary",
+          "authenticityReason": "GitHub’s dated changelog defines the access freeze and the policy migration on January 12."
+        }
+      ]
+    },
     {
       "id": "copilot-cli-10118-2026-12-01",
       "section": "news",
@@ -362,6 +430,12 @@
           "storyId": "claude-opus48-fast-mode-2026-11-30"
         },
         {
+          "label": "Cursor announces Grok Build rename and opens Agents Window beta",
+          "date": "2026-11-30",
+          "sourceUrl": "https://forum.cursor.com/t/cursor-is-now-grok-build/179623",
+          "storyId": "cursor-grok-build-rename-2026-11-30"
+        },
+        {
           "label": "Copilot CLI 1.0.118 can run without spawning child processes",
           "date": "2026-12-01",
           "sourceUrl": "https://github.com/github/copilot-cli/releases/tag/v1.0.118",
@@ -372,6 +446,30 @@
           "date": "2026-12-01",
           "sourceUrl": "https://openai.com/index/openai-aws-reinvent-2026/",
           "storyId": "managed-agents-bedrock-2026-12-01"
+        },
+        {
+          "label": "Claude Code 2.1.334 documents earlier native-1M compaction",
+          "date": "2026-12-01",
+          "sourceUrl": "https://github.com/anthropics/claude-code/releases/tag/v2.1.334",
+          "storyId": "claude-code-400k-autocompact-2026-12-01"
+        },
+        {
+          "label": "GitHub closes targeted-model-rules preview to new enterprise users",
+          "date": "2026-12-01",
+          "sourceUrl": "https://blog.github.com/changelog/2026-12-01-deprecation-of-org-model-targeting-rules-preview/",
+          "storyId": "copilot-targeted-org-rules-2026-12-01"
+        },
+        {
+          "label": "Grok Build replaces @Cursor with @Build in integrations (scheduled)",
+          "date": "2026-12-07",
+          "sourceUrl": "https://forum.cursor.com/t/cursor-is-now-grok-build/179623",
+          "storyId": "cursor-grok-build-rename-2026-11-30"
+        },
+        {
+          "label": "GitHub removes remaining targeted organization model rules (scheduled)",
+          "date": "2027-01-12",
+          "sourceUrl": "https://blog.github.com/changelog/2026-12-01-deprecation-of-org-model-targeting-rules-preview/",
+          "storyId": "copilot-targeted-org-rules-2026-12-01"
         }
       ]
     },
@@ -406,6 +504,34 @@
         }
       ],
       "caveat": "GitHub’s own measurements. Max used internal GitHub/Microsoft reviews; Lite and Balanced experiments included external PRs, so comparisons are descriptive."
+    },
+    {
+      "id": "claude-code-auto-compact-trigger-2026-12-02",
+      "type": "bar",
+      "title": "Claude Code: approximate compaction triggers",
+      "description": "Trigger points documented for a native-1M model under the two window settings, in thousands of tokens.",
+      "selectionCriteria": "The publisher gives thresholds for both 400K auto and a manually set 1M window on current native-1M models.",
+      "unit": "K tokens",
+      "domain": [
+        0,
+        1000
+      ],
+      "sourceTitle": "Claude Code model configuration: compaction near 400K",
+      "sourceUrl": "https://code.claude.com/docs/en/model-config#compaction-near-400k-on-a-1m-model",
+      "publisher": "Anthropic",
+      "publishedAt": "2026-12-02",
+      "storyId": "claude-code-400k-autocompact-2026-12-01",
+      "points": [
+        {
+          "label": "Auto at 400K",
+          "value": 367
+        },
+        {
+          "label": "Explicit 1M window",
+          "value": 967
+        }
+      ],
+      "caveat": "Approximate documentation values, not measured costs or a change in model context capacity. Rollout, session exceptions and settings affect the actual trigger."
     }
   ]
 }
