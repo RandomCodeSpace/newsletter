@@ -1,14 +1,126 @@
 {
   "title": "The AI Ledger",
-  "issue": "Week of November 30–December 6, 2026 · through December 2",
+  "issue": "Week of November 30–December 6, 2026 · through December 3",
   "publishedAt": "2026-11-30",
-  "updatedAt": "2026-12-02T20:00:00Z",
+  "updatedAt": "2026-12-03T20:00:00Z",
   "issueStart": "2026-11-30",
   "issueEnd": "2026-12-06",
   "forecastStart": "2026-12-07",
   "forecastEnd": "2026-12-13",
-  "introduction": "Reviewed through December 2 at 20:00 UTC. The latest additions catch up on Cursor’s Grok Build rename, Claude Code’s post-cutoff compaction change, and GitHub’s targeted Copilot model-policy retirement. Announcement dates are retained. The December 1 snapshot is archived unchanged; both forecast windows keep their original criteria. No new rumor met the evidence threshold.",
+  "introduction": "Reviewed through December 3 at 20:00 UTC. OpenAI’s Grok Build agreement preserves access while keeping third-party usage separately billed; the OpenAI API adds health alerts, and AWS brings Claude and OpenAI inference to customer data centers. Original source dates are retained. The December 2 snapshot is preserved unchanged, forecast criteria are unchanged, and no new rumor met the evidence threshold.",
   "items": [
+    {
+      "id": "grok-build-openai-agreement-2026-12-02",
+      "section": "news",
+      "title": "OpenAI’s Grok Build agreement keeps GPT access and expands Astra eligibility",
+      "summary": "OpenAI’s December 2 update confirms a new agreement to keep its models available in Grok Build and expand Astra access. Grok Build’s current catalog lists GPT-6.2 Astra and Sol. On its current X subscription plans, Premium and above can use third-party models from prepaid credit at API list prices starting with the first request; Free and Plus do not include them.",
+      "whyItMatters": "Plan for separate prepaid usage rather than assuming a new model picker entry is part of the plan’s included pool. Legacy plans have separate terms.",
+      "historicalContext": "OpenAI previously planned to end the Cursor model arrangement. The November 30 rename was a separate development, and this agreement does not launch a new model.",
+      "confidence": "high",
+      "confidenceReason": "The provider confirms the deal, the platform documents catalog and billing, and Reuters corroborates. No blanket entitlement or future rollout date is inferred.",
+      "sources": [
+        {
+          "title": "Our decision on Cursor following its acquisition by SpaceX",
+          "url": "https://openai.com/index/our-decision-on-cursor-following-its-acquisition-by-spacex/",
+          "publisher": "OpenAI",
+          "publishedAt": "2026-12-02",
+          "type": "primary",
+          "authenticityReason": "OpenAI’s December 2 update atop its August 28 post confirms the agreement and distinguishes it from the earlier intended wind-down."
+        },
+        {
+          "title": "Grok Build models and pricing",
+          "url": "https://docs.grok.com/build/agents-window/models-and-pricing",
+          "publisher": "Grok Build",
+          "publishedAt": "2026-12-03",
+          "type": "primary",
+          "authenticityReason": "Current first-party catalog and terms checked December 3, not a claim about the page’s original publication date."
+        },
+        {
+          "title": "OpenAI reverses plan to cut SpaceX-owned Grok Build access to its models",
+          "url": "https://www.reuters.com/business/media-telecom/openai-spacex-reach-deal-bring-openai-models-grok-build-2026-12-03/",
+          "publisher": "Reuters",
+          "publishedAt": "2026-12-03",
+          "type": "reporting",
+          "authenticityReason": "Independent reporting published just after 00:00 UTC corroborates the December 2 agreement and Grok Build’s confirmation."
+        }
+      ]
+    },
+    {
+      "id": "openai-api-health-alerts-2026-12-03",
+      "section": "news",
+      "title": "OpenAI API adds configurable health alerts",
+      "summary": "OpenAI lists threshold alerts for error rate, prompt-cache hit rate, sustained rate-limit use and Fast-to-Standard service-tier spillover. Rules can notify via email or, subject to an organization’s allowance, webhooks.",
+      "whyItMatters": "Agent operators can detect falling cache reuse or growing fallback rates without waiting for a usage or latency surprise. Alerts notify; they do not raise limits or remediate the issue.",
+      "historicalContext": "The guide distinguishes custom health rules from default spend and API-key expiration alerts. This is an API organization/project feature, not a ChatGPT or Codex plan change.",
+      "confidence": "high",
+      "confidenceReason": "Official changelog gives the release date; the setup guide identifies exactly what each rule detects.",
+      "sources": [
+        {
+          "title": "OpenAI API changelog: December 3 Health alerts",
+          "url": "https://developers.openai.com/api/docs/changelog.md",
+          "publisher": "OpenAI",
+          "publishedAt": "2026-12-03",
+          "type": "primary",
+          "authenticityReason": "Dated first-party release note distinguishes the API feature from changes to the underlying models."
+        },
+        {
+          "title": "Health alerts guide",
+          "url": "https://developers.openai.com/api/docs/guides/health-alerts",
+          "publisher": "OpenAI",
+          "publishedAt": "2026-12-03",
+          "type": "primary",
+          "authenticityReason": "Current provider documentation checked December 3 explains alert scopes, notifications and allowance requirements."
+        }
+      ]
+    },
+    {
+      "id": "aws-ai-factories-frontier-models-2026-12-02",
+      "section": "news",
+      "title": "AWS AI Factories bring Claude and OpenAI inference into customer data centers",
+      "summary": "AWS says Claude and OpenAI models are available through Bedrock on dedicated AWS-managed infrastructure in customers’ data centers. Model availability varies by geography. Anthropic says the customer provides space, power and cooling; AWS builds and operates the Claude deployment.",
+      "whyItMatters": "For teams assessing data residency, this is hosted inference on customer premises, not downloadable weights or a generally available self-hosting package. Confirm location and model eligibility before planning a move.",
+      "historicalContext": "This is different from the Bedrock Managed Agents previews covered earlier this week. AI Factories change where inference runs, not the general Bedrock preview status.",
+      "confidence": "high",
+      "confidenceReason": "AWS announces current availability with geographic limits; Anthropic corroborates the Claude deployment model.",
+      "sources": [
+        {
+          "title": "AWS AI Factories now bring Anthropic and OpenAI models to customers’ own data centers",
+          "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/ai-factories-frontiermodels-on-premises/",
+          "publisher": "AWS",
+          "publishedAt": "2026-12-02",
+          "type": "primary",
+          "authenticityReason": "Direct cloud-provider availability notice identifies Bedrock, who runs the infrastructure and geography-dependent availability."
+        },
+        {
+          "title": "Run Claude on premises via AWS AI Factories",
+          "url": "https://claude.com/resources/articles/run-claude-on-premises-via-AWS-AI-factories",
+          "publisher": "Anthropic",
+          "publishedAt": "2026-12-02",
+          "type": "primary",
+          "authenticityReason": "Anthropic’s partner announcement specifies what runs on the customer site and which party operates it."
+        }
+      ]
+    },
+    {
+      "id": "gpt56-chat-work-codex-retirement-target-2026-12-23",
+      "section": "news",
+      "title": "OpenAI targets December 23 for GPT-5.6 Sol and Terra retirements on selected surfaces",
+      "summary": "OpenAI targets December 23 for GPT-5.6 Sol in Chat, and for GPT-5.6 Sol and Terra in ChatGPT Work and Codex. GPT-5.6 Luna stays in Work and Codex. The note says Sol stays available through Daybreak Blue and that workspaces with UAE inference residency keep Terra for now.",
+      "whyItMatters": "Check saved model selections and long-running harness defaults before the target date. Do not read this as a general OpenAI API shutdown or as a change for every workspace.",
+      "historicalContext": "This is a newly included lifecycle reminder from OpenAI’s November 23 release notes, not an announcement made December 3.",
+      "confidence": "high",
+      "confidenceReason": "The official notice names the affected surfaces and exceptions; the date is a target, not a confirmed completed shutdown.",
+      "sources": [
+        {
+          "title": "Model Release Notes: upcoming retirement of GPT-5.6 Sol and Terra",
+          "url": "https://help.openai.com/en/articles/9624314-model-release-notes",
+          "publisher": "OpenAI",
+          "publishedAt": "2026-11-23",
+          "type": "primary",
+          "authenticityReason": "The publisher places this notice under November 23 and explicitly says the December 23 date is a target, with named exceptions."
+        }
+      ]
+    },
     {
       "id": "cursor-grok-build-rename-2026-11-30",
       "section": "news",
@@ -460,10 +572,34 @@
           "storyId": "copilot-targeted-org-rules-2026-12-01"
         },
         {
+          "label": "OpenAI says Grok Build agreement preserves GPT model access",
+          "date": "2026-12-02",
+          "sourceUrl": "https://openai.com/index/our-decision-on-cursor-following-its-acquisition-by-spacex/",
+          "storyId": "grok-build-openai-agreement-2026-12-02"
+        },
+        {
+          "label": "AWS AI Factories add on-premises Claude and OpenAI inference",
+          "date": "2026-12-02",
+          "sourceUrl": "https://aws.amazon.com/about-aws/whats-new/2026/12/ai-factories-frontiermodels-on-premises/",
+          "storyId": "aws-ai-factories-frontier-models-2026-12-02"
+        },
+        {
+          "label": "OpenAI API releases Health alerts",
+          "date": "2026-12-03",
+          "sourceUrl": "https://developers.openai.com/api/docs/changelog.md",
+          "storyId": "openai-api-health-alerts-2026-12-03"
+        },
+        {
           "label": "Grok Build replaces @Cursor with @Build in integrations (scheduled)",
           "date": "2026-12-07",
           "sourceUrl": "https://forum.cursor.com/t/cursor-is-now-grok-build/179623",
           "storyId": "cursor-grok-build-rename-2026-11-30"
+        },
+        {
+          "label": "OpenAI target for selected GPT-5.6 retirements",
+          "date": "2026-12-23",
+          "sourceUrl": "https://help.openai.com/en/articles/9624314-model-release-notes",
+          "storyId": "gpt56-chat-work-codex-retirement-target-2026-12-23"
         },
         {
           "label": "GitHub removes remaining targeted organization model rules (scheduled)",
@@ -532,6 +668,34 @@
         }
       ],
       "caveat": "Approximate documentation values, not measured costs or a change in model context capacity. Rollout, session exceptions and settings affect the actual trigger."
+    },
+    {
+      "id": "grok-build-gpt62-output-2026-12-03",
+      "type": "bar",
+      "title": "Grok Build: listed GPT-6.2 output rates",
+      "description": "The current platform catalog’s output token rates for these two GPT-6.2 models, in US dollars per million output tokens.",
+      "selectionCriteria": "The Astra and Sol entries for GPT-6.2 in Grok Build’s third-party catalog, comparing the same output-rate column.",
+      "unit": "USD/M output tokens",
+      "domain": [
+        0,
+        50
+      ],
+      "sourceTitle": "Grok Build models and pricing",
+      "sourceUrl": "https://docs.grok.com/build/agents-window/models-and-pricing",
+      "publisher": "Grok Build",
+      "publishedAt": "2026-12-03",
+      "storyId": "grok-build-openai-agreement-2026-12-02",
+      "points": [
+        {
+          "label": "GPT-6.2 Astra",
+          "value": 40
+        },
+        {
+          "label": "GPT-6.2 Sol",
+          "value": 10
+        }
+      ],
+      "caveat": "Listed output rates only. Input, cache, usage and other pricing modes are not included; this is not a total task-cost comparison."
     }
   ]
 }
