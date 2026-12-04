@@ -1,14 +1,130 @@
 {
   "title": "The AI Ledger",
-  "issue": "Week of November 30–December 6, 2026 · through December 3",
+  "issue": "Week of November 30–December 6, 2026 · through December 4",
   "publishedAt": "2026-11-30",
-  "updatedAt": "2026-12-03T20:00:00Z",
+  "updatedAt": "2026-12-04T20:07:00Z",
   "issueStart": "2026-11-30",
   "issueEnd": "2026-12-06",
   "forecastStart": "2026-12-07",
   "forecastEnd": "2026-12-13",
-  "introduction": "Reviewed through December 3 at 20:00 UTC. OpenAI’s Grok Build agreement preserves access while keeping third-party usage separately billed; the OpenAI API adds health alerts, and AWS brings Claude and OpenAI inference to customer data centers. Original source dates are retained. The December 2 snapshot is preserved unchanged, forecast criteria are unchanged, and no new rumor met the evidence threshold.",
+  "introduction": "Reviewed through December 4. Qwen released a downloadable 35B checkpoint, Codex CLI now opens and resumes Cloud chats, and Claude Code fixed stopped background turns replaying after restart. The December 3 snapshot is preserved, next week’s forecast criteria are unchanged, and no new rumor met the evidence threshold.",
   "items": [
+    {
+      "section": "news",
+      "confidence": "high",
+      "id": "qwen4-35b-a3b-open-weights-2026-12-04",
+      "title": "Qwen releases the open-weight Qwen4-35B-A3B",
+      "summary": "The Qwen team lists December 4 for the Hugging Face and ModelScope release. It is an Apache 2.0 multimodal model with a native one-million-token context. The model card specifies 35B parameters with 3B activated, plus 20B n-gram embedding parameters and a 2B multi-token prediction component.",
+      "whyItMatters": "It gives local agent builders another model with image input and tool use. Do not size a deployment from the active parameter count: the weights, context cache and runtime all matter.",
+      "historicalContext": "Qwen4-Max arrived in November; this is a separate downloadable checkpoint, not the Max weights. The chart compares two Ollama packages of this checkpoint, not two models.",
+      "confidenceReason": "The Qwen release log and model card establish the release and architecture; Ollama independently lists the package sizes.",
+      "sources": [
+        {
+          "title": "Qwen4 release log",
+          "url": "https://github.com/QwenLM/Qwen4",
+          "publisher": "Qwen Team",
+          "publishedAt": "2026-12-04",
+          "type": "primary",
+          "authenticityReason": "The publisher’s repository records when the checkpoint became available."
+        },
+        {
+          "title": "Qwen4-35B-A3B model card",
+          "url": "https://huggingface.co/Qwen/Qwen4-35B-A3B",
+          "publisher": "Qwen Team",
+          "publishedAt": "2026-12-04",
+          "type": "primary",
+          "authenticityReason": "The publisher’s model card separates active parameters from embedding and prediction components."
+        },
+        {
+          "title": "Qwen4 package listing",
+          "url": "https://registry.ollama.com/library/qwen4",
+          "publisher": "Ollama",
+          "publishedAt": "2026-12-04",
+          "type": "primary",
+          "authenticityReason": "The distributor’s launch-day registry listing gives sizes for the named tags."
+        }
+      ]
+    },
+    {
+      "section": "news",
+      "confidence": "high",
+      "id": "codex-cli-01740-cloud-chats-2026-12-04",
+      "title": "Codex CLI 0.174.0 starts and resumes Cloud chats",
+      "summary": "The December 4 stable release adds `codex --cloud` and `codex resume --cloud`. New chats can select a Cloud environment with `--env`. The Agent Command Center combines local and Cloud tasks; with `features.tui_workspace` enabled it can dock the task list beside the conversation.",
+      "whyItMatters": "A terminal-first workflow can move between local and Cloud work without using the web UI to start or reopen the chat. The release also improves recovery of missed replies and drafts after a Cloud disconnect.",
+      "historicalContext": "Codex Cloud already existed. This adds terminal entry points and makes task switching easier, not a new scheduler or per-job approval control.",
+      "confidenceReason": "OpenAI’s release notes list the commands, feature flag, and disconnection fixes. We did not test an account’s Cloud access.",
+      "sources": [
+        {
+          "title": "Codex CLI 0.174.0",
+          "url": "https://github.com/openai/codex/releases/tag/rust-v0.174.0",
+          "publisher": "OpenAI",
+          "publishedAt": "2026-12-04",
+          "type": "primary",
+          "authenticityReason": "OpenAI’s dated stable release links to the implementing changes and distinguishes flagged UI from new commands."
+        }
+      ]
+    },
+    {
+      "section": "news",
+      "confidence": "high",
+      "id": "claude-code-21336-background-resume-2026-12-03",
+      "title": "Claude Code 2.1.336 fixes stopped work replaying after restart",
+      "summary": "Anthropic fixed a background-session bug that could replay a stopped turn or withdrawn prompt after restart. The release also fixes a delay of up to 25 seconds before tools appear for HTTP MCP servers that never acknowledge the change-notification stream.",
+      "whyItMatters": "If you stop a background turn, a restart should not undo the stop. The MCP fix is about tools becoming visible sooner under one failure mode, not broader MCP reliability.",
+      "historicalContext": "This settles both November 30–December 6 forecasts from the prior issue as passes: a fix that makes cancellation persist for background jobs, and a separate MCP tool-readiness fix. It is not a new scheduled-job control; the December 7–13 criteria remain unchanged.",
+      "confidenceReason": "The official stable release names both fixes and specifically identifies the first as affecting background sessions.",
+      "sources": [
+        {
+          "title": "Claude Code v2.1.336",
+          "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.336",
+          "publisher": "Anthropic",
+          "publishedAt": "2026-12-03",
+          "type": "primary",
+          "authenticityReason": "Anthropic’s dated stable release describes the stopped-turn replay bug and the specific MCP readiness failure."
+        }
+      ]
+    },
+    {
+      "section": "news",
+      "confidence": "high",
+      "id": "copilot-cli-10120-run-output-2026-12-03",
+      "title": "Copilot CLI 1.0.120 fixes two kinds of missing run output",
+      "summary": "After stopping Autopilot, the next message can show exit status for background commands that finish afterward, even if they print nothing. The release also fixes a case where prompt mode could exit before the final reply when a background agent finished first.",
+      "whyItMatters": "A silent command is not necessarily a successful command. For scripts using `copilot -p`, the second fix helps preserve the final reply when the main agent resumes work.",
+      "historicalContext": "These are follow-ups to an existing Autopilot and non-interactive CLI, not new controls for scheduled jobs. The release also adds approval scopes for user-installed extensions and `--blind` for model comparisons.",
+      "confidenceReason": "The official notes spell out the conditions for each fix; the wider behavior of downstream integrations was not tested.",
+      "sources": [
+        {
+          "title": "GitHub Copilot CLI v1.0.120",
+          "url": "https://github.com/github/copilot-cli/releases/tag/v1.0.120",
+          "publisher": "GitHub",
+          "publishedAt": "2026-12-03",
+          "type": "primary",
+          "authenticityReason": "The stable release documents both fixes and lists the extension and blind-evaluation options separately."
+        }
+      ]
+    },
+    {
+      "section": "news",
+      "confidence": "high",
+      "id": "anthropic-consumer-credits-dec7-expiration-2026-12-04",
+      "title": "New Claude consumer usage credits generally expire after 12 months from December 7",
+      "summary": "Under Anthropic’s consumer terms, usage credits bought on or after December 7 ordinarily expire 12 months after purchase, including auto-reloads. Earlier purchases generally do not expire. Japan has a six-month rule for purchases from September 10; Canada and Taiwan have no expiration under these terms.",
+      "whyItMatters": "If your Claude Code usage draws on consumer-plan overage credits, check auto-reload and expiration under Settings → Usage before carrying a large balance.",
+      "historicalContext": "December 7 is the purchase cutoff in terms already dated November 6, not a December 4 price announcement. The policy is for purchased consumer usage credits, not API credit or promotional balances.",
+      "confidenceReason": "Anthropic’s terms specify the cutoff, auto-reload treatment and regional exceptions.",
+      "sources": [
+        {
+          "title": "Supplemental Consumer Credit Terms",
+          "url": "https://www.anthropic.com/legal/consumer-credit-terms",
+          "publisher": "Anthropic",
+          "publishedAt": "2026-11-06",
+          "type": "primary",
+          "authenticityReason": "Anthropic’s terms carry the November 6 effective date and separately state the December 7 purchase cutoff."
+        }
+      ]
+    },
     {
       "id": "grok-build-openai-agreement-2026-12-02",
       "section": "news",
@@ -696,6 +812,34 @@
         }
       ],
       "caveat": "Listed output rates only. Input, cache, usage and other pricing modes are not included; this is not a total task-cost comparison."
+    },
+    {
+      "id": "qwen4-ollama-download-size-2026-12-04",
+      "type": "bar",
+      "title": "Qwen4-35B-A3B: two Ollama package sizes",
+      "description": "Registry listing for the same model at two precision settings, in GB.",
+      "selectionCriteria": "Compare the explicitly named Q4_K_M and BF16 tags from the same Ollama registry listing.",
+      "unit": "GB",
+      "domain": [
+        0,
+        120
+      ],
+      "sourceTitle": "Qwen4 package listing",
+      "sourceUrl": "https://registry.ollama.com/library/qwen4",
+      "publisher": "Ollama",
+      "publishedAt": "2026-12-04",
+      "storyId": "qwen4-35b-a3b-open-weights-2026-12-04",
+      "points": [
+        {
+          "label": "Q4_K_M",
+          "value": 37
+        },
+        {
+          "label": "BF16",
+          "value": 114
+        }
+      ],
+      "caveat": "Listed package sizes, not RAM, VRAM, speed or the memory needed for a one-million-token context."
     }
   ]
 }
