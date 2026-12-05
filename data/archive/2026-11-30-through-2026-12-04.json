@@ -1,0 +1,845 @@
+{
+  "title": "The AI Ledger",
+  "issue": "Week of November 30–December 6, 2026 · through December 4",
+  "publishedAt": "2026-11-30",
+  "updatedAt": "2026-12-04T20:07:00Z",
+  "issueStart": "2026-11-30",
+  "issueEnd": "2026-12-06",
+  "forecastStart": "2026-12-07",
+  "forecastEnd": "2026-12-13",
+  "introduction": "Reviewed through December 4. Qwen released a downloadable 35B checkpoint, Codex CLI now opens and resumes Cloud chats, and Claude Code fixed stopped background turns replaying after restart. The December 3 snapshot is preserved, next week’s forecast criteria are unchanged, and no new rumor met the evidence threshold.",
+  "items": [
+    {
+      "section": "news",
+      "confidence": "high",
+      "id": "qwen4-35b-a3b-open-weights-2026-12-04",
+      "title": "Qwen releases the open-weight Qwen4-35B-A3B",
+      "summary": "The Qwen team lists December 4 for the Hugging Face and ModelScope release. It is an Apache 2.0 multimodal model with a native one-million-token context. The model card specifies 35B parameters with 3B activated, plus 20B n-gram embedding parameters and a 2B multi-token prediction component.",
+      "whyItMatters": "It gives local agent builders another model with image input and tool use. Do not size a deployment from the active parameter count: the weights, context cache and runtime all matter.",
+      "historicalContext": "Qwen4-Max arrived in November; this is a separate downloadable checkpoint, not the Max weights. The chart compares two Ollama packages of this checkpoint, not two models.",
+      "confidenceReason": "The Qwen release log and model card establish the release and architecture; Ollama independently lists the package sizes.",
+      "sources": [
+        {
+          "title": "Qwen4 release log",
+          "url": "https://github.com/QwenLM/Qwen4",
+          "publisher": "Qwen Team",
+          "publishedAt": "2026-12-04",
+          "type": "primary",
+          "authenticityReason": "The publisher’s repository records when the checkpoint became available."
+        },
+        {
+          "title": "Qwen4-35B-A3B model card",
+          "url": "https://huggingface.co/Qwen/Qwen4-35B-A3B",
+          "publisher": "Qwen Team",
+          "publishedAt": "2026-12-04",
+          "type": "primary",
+          "authenticityReason": "The publisher’s model card separates active parameters from embedding and prediction components."
+        },
+        {
+          "title": "Qwen4 package listing",
+          "url": "https://registry.ollama.com/library/qwen4",
+          "publisher": "Ollama",
+          "publishedAt": "2026-12-04",
+          "type": "primary",
+          "authenticityReason": "The distributor’s launch-day registry listing gives sizes for the named tags."
+        }
+      ]
+    },
+    {
+      "section": "news",
+      "confidence": "high",
+      "id": "codex-cli-01740-cloud-chats-2026-12-04",
+      "title": "Codex CLI 0.174.0 starts and resumes Cloud chats",
+      "summary": "The December 4 stable release adds `codex --cloud` and `codex resume --cloud`. New chats can select a Cloud environment with `--env`. The Agent Command Center combines local and Cloud tasks; with `features.tui_workspace` enabled it can dock the task list beside the conversation.",
+      "whyItMatters": "A terminal-first workflow can move between local and Cloud work without using the web UI to start or reopen the chat. The release also improves recovery of missed replies and drafts after a Cloud disconnect.",
+      "historicalContext": "Codex Cloud already existed. This adds terminal entry points and makes task switching easier, not a new scheduler or per-job approval control.",
+      "confidenceReason": "OpenAI’s release notes list the commands, feature flag, and disconnection fixes. We did not test an account’s Cloud access.",
+      "sources": [
+        {
+          "title": "Codex CLI 0.174.0",
+          "url": "https://github.com/openai/codex/releases/tag/rust-v0.174.0",
+          "publisher": "OpenAI",
+          "publishedAt": "2026-12-04",
+          "type": "primary",
+          "authenticityReason": "OpenAI’s dated stable release links to the implementing changes and distinguishes flagged UI from new commands."
+        }
+      ]
+    },
+    {
+      "section": "news",
+      "confidence": "high",
+      "id": "claude-code-21336-background-resume-2026-12-03",
+      "title": "Claude Code 2.1.336 fixes stopped work replaying after restart",
+      "summary": "Anthropic fixed a background-session bug that could replay a stopped turn or withdrawn prompt after restart. The release also fixes a delay of up to 25 seconds before tools appear for HTTP MCP servers that never acknowledge the change-notification stream.",
+      "whyItMatters": "If you stop a background turn, a restart should not undo the stop. The MCP fix is about tools becoming visible sooner under one failure mode, not broader MCP reliability.",
+      "historicalContext": "This settles both November 30–December 6 forecasts from the prior issue as passes: a fix that makes cancellation persist for background jobs, and a separate MCP tool-readiness fix. It is not a new scheduled-job control; the December 7–13 criteria remain unchanged.",
+      "confidenceReason": "The official stable release names both fixes and specifically identifies the first as affecting background sessions.",
+      "sources": [
+        {
+          "title": "Claude Code v2.1.336",
+          "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.336",
+          "publisher": "Anthropic",
+          "publishedAt": "2026-12-03",
+          "type": "primary",
+          "authenticityReason": "Anthropic’s dated stable release describes the stopped-turn replay bug and the specific MCP readiness failure."
+        }
+      ]
+    },
+    {
+      "section": "news",
+      "confidence": "high",
+      "id": "copilot-cli-10120-run-output-2026-12-03",
+      "title": "Copilot CLI 1.0.120 fixes two kinds of missing run output",
+      "summary": "After stopping Autopilot, the next message can show exit status for background commands that finish afterward, even if they print nothing. The release also fixes a case where prompt mode could exit before the final reply when a background agent finished first.",
+      "whyItMatters": "A silent command is not necessarily a successful command. For scripts using `copilot -p`, the second fix helps preserve the final reply when the main agent resumes work.",
+      "historicalContext": "These are follow-ups to an existing Autopilot and non-interactive CLI, not new controls for scheduled jobs. The release also adds approval scopes for user-installed extensions and `--blind` for model comparisons.",
+      "confidenceReason": "The official notes spell out the conditions for each fix; the wider behavior of downstream integrations was not tested.",
+      "sources": [
+        {
+          "title": "GitHub Copilot CLI v1.0.120",
+          "url": "https://github.com/github/copilot-cli/releases/tag/v1.0.120",
+          "publisher": "GitHub",
+          "publishedAt": "2026-12-03",
+          "type": "primary",
+          "authenticityReason": "The stable release documents both fixes and lists the extension and blind-evaluation options separately."
+        }
+      ]
+    },
+    {
+      "section": "news",
+      "confidence": "high",
+      "id": "anthropic-consumer-credits-dec7-expiration-2026-12-04",
+      "title": "New Claude consumer usage credits generally expire after 12 months from December 7",
+      "summary": "Under Anthropic’s consumer terms, usage credits bought on or after December 7 ordinarily expire 12 months after purchase, including auto-reloads. Earlier purchases generally do not expire. Japan has a six-month rule for purchases from September 10; Canada and Taiwan have no expiration under these terms.",
+      "whyItMatters": "If your Claude Code usage draws on consumer-plan overage credits, check auto-reload and expiration under Settings → Usage before carrying a large balance.",
+      "historicalContext": "December 7 is the purchase cutoff in terms already dated November 6, not a December 4 price announcement. The policy is for purchased consumer usage credits, not API credit or promotional balances.",
+      "confidenceReason": "Anthropic’s terms specify the cutoff, auto-reload treatment and regional exceptions.",
+      "sources": [
+        {
+          "title": "Supplemental Consumer Credit Terms",
+          "url": "https://www.anthropic.com/legal/consumer-credit-terms",
+          "publisher": "Anthropic",
+          "publishedAt": "2026-11-06",
+          "type": "primary",
+          "authenticityReason": "Anthropic’s terms carry the November 6 effective date and separately state the December 7 purchase cutoff."
+        }
+      ]
+    },
+    {
+      "id": "grok-build-openai-agreement-2026-12-02",
+      "section": "news",
+      "title": "OpenAI’s Grok Build agreement keeps GPT access and expands Astra eligibility",
+      "summary": "OpenAI’s December 2 update confirms a new agreement to keep its models available in Grok Build and expand Astra access. Grok Build’s current catalog lists GPT-6.2 Astra and Sol. On its current X subscription plans, Premium and above can use third-party models from prepaid credit at API list prices starting with the first request; Free and Plus do not include them.",
+      "whyItMatters": "Plan for separate prepaid usage rather than assuming a new model picker entry is part of the plan’s included pool. Legacy plans have separate terms.",
+      "historicalContext": "OpenAI previously planned to end the Cursor model arrangement. The November 30 rename was a separate development, and this agreement does not launch a new model.",
+      "confidence": "high",
+      "confidenceReason": "The provider confirms the deal, the platform documents catalog and billing, and Reuters corroborates. No blanket entitlement or future rollout date is inferred.",
+      "sources": [
+        {
+          "title": "Our decision on Cursor following its acquisition by SpaceX",
+          "url": "https://openai.com/index/our-decision-on-cursor-following-its-acquisition-by-spacex/",
+          "publisher": "OpenAI",
+          "publishedAt": "2026-12-02",
+          "type": "primary",
+          "authenticityReason": "OpenAI’s December 2 update atop its August 28 post confirms the agreement and distinguishes it from the earlier intended wind-down."
+        },
+        {
+          "title": "Grok Build models and pricing",
+          "url": "https://docs.grok.com/build/agents-window/models-and-pricing",
+          "publisher": "Grok Build",
+          "publishedAt": "2026-12-03",
+          "type": "primary",
+          "authenticityReason": "Current first-party catalog and terms checked December 3, not a claim about the page’s original publication date."
+        },
+        {
+          "title": "OpenAI reverses plan to cut SpaceX-owned Grok Build access to its models",
+          "url": "https://www.reuters.com/business/media-telecom/openai-spacex-reach-deal-bring-openai-models-grok-build-2026-12-03/",
+          "publisher": "Reuters",
+          "publishedAt": "2026-12-03",
+          "type": "reporting",
+          "authenticityReason": "Independent reporting published just after 00:00 UTC corroborates the December 2 agreement and Grok Build’s confirmation."
+        }
+      ]
+    },
+    {
+      "id": "openai-api-health-alerts-2026-12-03",
+      "section": "news",
+      "title": "OpenAI API adds configurable health alerts",
+      "summary": "OpenAI lists threshold alerts for error rate, prompt-cache hit rate, sustained rate-limit use and Fast-to-Standard service-tier spillover. Rules can notify via email or, subject to an organization’s allowance, webhooks.",
+      "whyItMatters": "Agent operators can detect falling cache reuse or growing fallback rates without waiting for a usage or latency surprise. Alerts notify; they do not raise limits or remediate the issue.",
+      "historicalContext": "The guide distinguishes custom health rules from default spend and API-key expiration alerts. This is an API organization/project feature, not a ChatGPT or Codex plan change.",
+      "confidence": "high",
+      "confidenceReason": "Official changelog gives the release date; the setup guide identifies exactly what each rule detects.",
+      "sources": [
+        {
+          "title": "OpenAI API changelog: December 3 Health alerts",
+          "url": "https://developers.openai.com/api/docs/changelog.md",
+          "publisher": "OpenAI",
+          "publishedAt": "2026-12-03",
+          "type": "primary",
+          "authenticityReason": "Dated first-party release note distinguishes the API feature from changes to the underlying models."
+        },
+        {
+          "title": "Health alerts guide",
+          "url": "https://developers.openai.com/api/docs/guides/health-alerts",
+          "publisher": "OpenAI",
+          "publishedAt": "2026-12-03",
+          "type": "primary",
+          "authenticityReason": "Current provider documentation checked December 3 explains alert scopes, notifications and allowance requirements."
+        }
+      ]
+    },
+    {
+      "id": "aws-ai-factories-frontier-models-2026-12-02",
+      "section": "news",
+      "title": "AWS AI Factories bring Claude and OpenAI inference into customer data centers",
+      "summary": "AWS says Claude and OpenAI models are available through Bedrock on dedicated AWS-managed infrastructure in customers’ data centers. Model availability varies by geography. Anthropic says the customer provides space, power and cooling; AWS builds and operates the Claude deployment.",
+      "whyItMatters": "For teams assessing data residency, this is hosted inference on customer premises, not downloadable weights or a generally available self-hosting package. Confirm location and model eligibility before planning a move.",
+      "historicalContext": "This is different from the Bedrock Managed Agents previews covered earlier this week. AI Factories change where inference runs, not the general Bedrock preview status.",
+      "confidence": "high",
+      "confidenceReason": "AWS announces current availability with geographic limits; Anthropic corroborates the Claude deployment model.",
+      "sources": [
+        {
+          "title": "AWS AI Factories now bring Anthropic and OpenAI models to customers’ own data centers",
+          "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/ai-factories-frontiermodels-on-premises/",
+          "publisher": "AWS",
+          "publishedAt": "2026-12-02",
+          "type": "primary",
+          "authenticityReason": "Direct cloud-provider availability notice identifies Bedrock, who runs the infrastructure and geography-dependent availability."
+        },
+        {
+          "title": "Run Claude on premises via AWS AI Factories",
+          "url": "https://claude.com/resources/articles/run-claude-on-premises-via-AWS-AI-factories",
+          "publisher": "Anthropic",
+          "publishedAt": "2026-12-02",
+          "type": "primary",
+          "authenticityReason": "Anthropic’s partner announcement specifies what runs on the customer site and which party operates it."
+        }
+      ]
+    },
+    {
+      "id": "gpt56-chat-work-codex-retirement-target-2026-12-23",
+      "section": "news",
+      "title": "OpenAI targets December 23 for GPT-5.6 Sol and Terra retirements on selected surfaces",
+      "summary": "OpenAI targets December 23 for GPT-5.6 Sol in Chat, and for GPT-5.6 Sol and Terra in ChatGPT Work and Codex. GPT-5.6 Luna stays in Work and Codex. The note says Sol stays available through Daybreak Blue and that workspaces with UAE inference residency keep Terra for now.",
+      "whyItMatters": "Check saved model selections and long-running harness defaults before the target date. Do not read this as a general OpenAI API shutdown or as a change for every workspace.",
+      "historicalContext": "This is a newly included lifecycle reminder from OpenAI’s November 23 release notes, not an announcement made December 3.",
+      "confidence": "high",
+      "confidenceReason": "The official notice names the affected surfaces and exceptions; the date is a target, not a confirmed completed shutdown.",
+      "sources": [
+        {
+          "title": "Model Release Notes: upcoming retirement of GPT-5.6 Sol and Terra",
+          "url": "https://help.openai.com/en/articles/9624314-model-release-notes",
+          "publisher": "OpenAI",
+          "publishedAt": "2026-11-23",
+          "type": "primary",
+          "authenticityReason": "The publisher places this notice under November 23 and explicitly says the December 23 date is a target, with named exceptions."
+        }
+      ]
+    },
+    {
+      "id": "cursor-grok-build-rename-2026-11-30",
+      "section": "news",
+      "title": "Cursor is now Grok Build; integration mentions switch December 7",
+      "summary": "Cursor becomes the Grok Build desktop app, with a redesigned Agents Window in open beta. The companion TUI now runs Cursor’s harness and supports third-party models; it can import Claude Code settings and resume prior Claude Code or Codex sessions. The vendor says existing IDE features and sessions continue to work.",
+      "whyItMatters": "Update tracked integrations from @Cursor to @Build starting December 7. The vendor says CLI and API automations that call agent continue unchanged; this is not a blanket migration for every integration.",
+      "historicalContext": "This catches up on the official November 30 announcement, not a December 2 launch. The terminal product keeps the original Grok Build TUI interface while adopting Cursor’s harness.",
+      "confidence": "high",
+      "confidenceReason": "The publisher distinguishes the branding and beta changes from the later cutoff for integration mentions.",
+      "sources": [
+        {
+          "title": "Cursor is now Grok Build",
+          "url": "https://forum.cursor.com/t/cursor-is-now-grok-build/179623",
+          "publisher": "Cursor / Grok Build",
+          "publishedAt": "2026-11-30",
+          "type": "primary",
+          "authenticityReason": "First-party forum announcement; the public post timestamp is November 30 at 18:38 UTC."
+        }
+      ]
+    },
+    {
+      "id": "claude-code-400k-autocompact-2026-12-01",
+      "section": "news",
+      "title": "Claude Code starts compacting most current native-1M models earlier",
+      "summary": "Claude Code 2.1.334 describes a rolling default around a 400K auto-compact window for most current native-1M models, including -p and SDK runs. Anthropic’s guide puts the actual trigger around 367K and the explicit 1M window’s trigger around 967K. The model still has its full 1M context capacity.",
+      "whyItMatters": "A long session can summarize its history much earlier without a model change. Check the effective setting with /autocompact; if a task needs more unsummarized history, compare with /autocompact 1M where supported.",
+      "historicalContext": "The new default is about when Claude Code summarizes, not a new model or token price. Scheduled tasks and self-hosted runner sessions on native-1M models can run past 400K by default; other exceptions and higher-priority settings are documented.",
+      "confidence": "high",
+      "confidenceReason": "Anthropic’s tag and configuration guide agree on scope. Trigger values are approximate, not promises for every session.",
+      "sources": [
+        {
+          "title": "Claude Code v2.1.334",
+          "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.334",
+          "publisher": "Anthropic",
+          "publishedAt": "2026-12-01",
+          "type": "primary",
+          "authenticityReason": "Official release was published at 22:12 UTC, after the December 1 edition cutoff."
+        },
+        {
+          "title": "Claude Code model configuration: compaction near 400K",
+          "url": "https://code.claude.com/docs/en/model-config#compaction-near-400k-on-a-1m-model",
+          "publisher": "Anthropic",
+          "publishedAt": "2026-12-02",
+          "type": "primary",
+          "authenticityReason": "First-party configuration guide checked December 2; it explains actual trigger levels, overrides and exceptions, not its original publish date."
+        }
+      ]
+    },
+    {
+      "id": "copilot-targeted-org-rules-2026-12-01",
+      "section": "news",
+      "title": "GitHub will retire Copilot’s targeted organization model rules on January 12",
+      "summary": "Enterprises not already using the preview cannot start using it as of December 1. On January 12, 2027, GitHub migrates remaining enabling rules into organization-level settings and removes all targeted rules, including rules that made a model optional. Enterprise-level settings may be adjusted as part of the migration.",
+      "whyItMatters": "Compare intended organization access with ordinary organization and enterprise model settings before January 12, especially where an optional rule mattered.",
+      "historicalContext": "This affects a policy preview for Copilot Business and Enterprise on GitHub.com and GHE.com, not the model catalog. Enterprises using the enterprise-teams model-policy preview have no action while it remains enabled, because targeted rules already have no effect there.",
+      "confidence": "high",
+      "confidenceReason": "The primary change notice includes both dates, the migration logic and the exception.",
+      "sources": [
+        {
+          "title": "Targeted organization model rules are closing down",
+          "url": "https://blog.github.com/changelog/2026-12-01-deprecation-of-org-model-targeting-rules-preview/",
+          "publisher": "GitHub",
+          "publishedAt": "2026-12-01",
+          "type": "primary",
+          "authenticityReason": "GitHub’s dated changelog defines the access freeze and the policy migration on January 12."
+        }
+      ]
+    },
+    {
+      "id": "copilot-cli-10118-2026-12-01",
+      "section": "news",
+      "title": "Copilot CLI 1.0.118 can run without spawning child processes",
+      "summary": "Set COPILOT_ALLOW_PROCESS_SPAWN=0 before launching the CLI to prevent its runtime from starting child processes, including shell commands and Git. The terminal transcript now folds tool calls by default, and natural-language schedules work with Auto even before the first prompt.",
+      "whyItMatters": "This gives you a deliberate way to run the CLI without child processes; a workflow that needs shell or Git should not use that mode. It is not a blanket permission policy for every remaining tool.",
+      "historicalContext": "The November 27 release made unavailable provider pins fail explicitly. This release adds a separate process boundary and a more compact transcript.",
+      "confidence": "high",
+      "confidenceReason": "The setting and its scope are explicit in GitHub’s stable release notes.",
+      "sources": [
+        {
+          "title": "GitHub Copilot CLI 1.0.118",
+          "url": "https://github.com/github/copilot-cli/releases/tag/v1.0.118",
+          "publisher": "GitHub",
+          "publishedAt": "2026-12-01",
+          "type": "primary",
+          "authenticityReason": "Published stable GitHub release, with the exact environment variable and interaction changes."
+        }
+      ]
+    },
+    {
+      "id": "claude-code-21333-2026-11-30",
+      "section": "news",
+      "title": "Claude Code 2.1.333 follows REVIEW.md from the default branch",
+      "summary": "Local /code-review now uses the repository-root REVIEW.md from the default branch. Claude can also stop one running agent in a workflow while the other agents continue.",
+      "whyItMatters": "Teams can put local review rules in one known file without assuming edits on the branch under review change those rules. Selective cancellation avoids stopping a whole workflow for one worker.",
+      "historicalContext": "November 25’s 2.1.332 centered on beta MCP skills; this later stable release affects review instructions and workflow control. The published note does not specify that the selective stop applies to scheduled or event-driven work.",
+      "confidence": "high",
+      "confidenceReason": "Anthropic’s exact release notes confirm both changes; they do not establish broader scheduled-job coverage.",
+      "sources": [
+        {
+          "title": "Claude Code v2.1.333",
+          "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.333",
+          "publisher": "Anthropic",
+          "publishedAt": "2026-11-30",
+          "type": "primary",
+          "authenticityReason": "Published stable vendor release at 22:30 UTC, after the November 30 edition’s 20:00 UTC cutoff."
+        }
+      ]
+    },
+    {
+      "id": "managed-agents-bedrock-2026-12-01",
+      "section": "news",
+      "title": "OpenAI and Anthropic detail separate Bedrock Managed Agents previews",
+      "summary": "OpenAI says Amazon Bedrock Managed Agents for OpenAI is in public preview. Anthropic says Claude Managed Agents is in beta on Bedrock with AWS operating it, billing usage and controlling access through IAM.",
+      "whyItMatters": "If you evaluate a hosted agent runtime, check each integration’s access, operations and billing separately. These are two preview offerings, not evidence of compatible interfaces or shared availability.",
+      "historicalContext": "The December 1 OpenAI partnership post also says GPT-6.2 Cyber is coming to Bedrock, without a release date. This is an availability announcement, not a public launch of that model.",
+      "confidence": "high",
+      "confidenceReason": "Each vendor confirms its own status. We did not infer feature parity, regions or future release dates.",
+      "sources": [
+        {
+          "title": "OpenAI and AWS expand partnership at re:Invent",
+          "url": "https://openai.com/index/openai-aws-reinvent-2026/",
+          "publisher": "OpenAI",
+          "publishedAt": "2026-12-01",
+          "type": "primary",
+          "authenticityReason": "Direct announcement from OpenAI, which separates a public preview, existing eligible-customer access and future availability."
+        },
+        {
+          "title": "Claude Platform release notes: December 1",
+          "url": "https://platform.claude.com/docs/en/release-notes/overview#december-1-2026",
+          "publisher": "Anthropic",
+          "publishedAt": "2026-12-01",
+          "type": "primary",
+          "authenticityReason": "The current official notes date the Claude Managed Agents beta on Bedrock to December 1 and identify AWS operations, billing and IAM."
+        }
+      ]
+    },
+    {
+      "id": "copilot-jetbrains-automation-2026-11-30",
+      "section": "news",
+      "title": "Copilot previews recurring schedules in JetBrains IDEs",
+      "summary": "GitHub says Copilot for JetBrains can now create recurring automated tasks in preview. Its Copilot app can also open an existing session directly in IntelliJ IDEA. The built-in JetBrains MCP-server integration is generally available in supported IDE versions starting with 2026.1.",
+      "whyItMatters": "If your team works in IntelliJ, test what persists and what controls exist before moving a recurring task out of an established harness.",
+      "historicalContext": "The publisher dates this to November 30; it is an editor integration, separate from the Copilot CLI and from the November 30–December 6 CLI-focused forecast.",
+      "confidence": "high",
+      "confidenceReason": "GitHub distinguishes the scheduling preview from generally available MCP integration.",
+      "sources": [
+        {
+          "title": "Automation and more in GitHub Copilot for JetBrains",
+          "url": "https://blog.github.com/changelog/2026-11-30-automation-and-more-in-github-copilot-for-jetbrains/",
+          "publisher": "GitHub",
+          "publishedAt": "2026-11-30",
+          "type": "primary",
+          "authenticityReason": "GitHub’s own product changelog labels scheduling a preview and names IntelliJ IDEA as the destination for resuming Copilot app sessions."
+        }
+      ]
+    },
+    {
+      "id": "kiro-shared-crew-014-2026-11-30",
+      "section": "news",
+      "title": "Kiro Crew 0.14.0 adds a shared team host with named approvals",
+      "summary": "A team can now open the same Kiro Crew from their desktop apps while it runs on a machine the team chooses. It gets its own identity; session creation, messages and approvals show the person responsible. The AWS console shows health and presence, not session content.",
+      "whyItMatters": "A shared host can cut duplication without turning approvals anonymous. It is still a team-chosen host, not a move of all execution onto an AWS-managed machine.",
+      "historicalContext": "Kiro dates the feature to November 30. The team mode extends the existing single-host Crew rather than replacing it with a different agent runtime.",
+      "confidence": "high",
+      "confidenceReason": "Direct release notes identify what is shared and what the console exposes.",
+      "sources": [
+        {
+          "title": "Shared Kiro Crew 0.14.0",
+          "url": "https://kiro.dev/changelog/crew/0-14/",
+          "publisher": "Kiro",
+          "publishedAt": "2026-11-30",
+          "type": "primary",
+          "authenticityReason": "Kiro’s dated release notes distinguish shared host access, named approvals and console presence reporting."
+        }
+      ]
+    },
+    {
+      "id": "claude-opus48-fast-mode-2026-11-30",
+      "section": "news",
+      "title": "Claude Opus 4.8 remains available, but fast requests now error on the Claude API",
+      "summary": "Anthropic removed fast mode for claude-opus-4-8. Standard requests still work. Remove the speed option to stay on Opus 4.8, or move to Opus 5.5 to keep using fast mode where available.",
+      "whyItMatters": "Check request defaults and fallback entries as well as explicit model names. Changing the option can restore a request without changing models.",
+      "historicalContext": "This is separate from Sonnet 4.5’s November 30 API retirement. Here a request mode was removed, not the model.",
+      "confidence": "high",
+      "confidenceReason": "Anthropic explicitly confirms the error and the two migration options for the Claude API.",
+      "sources": [
+        {
+          "title": "Claude Platform release notes: November 30",
+          "url": "https://platform.claude.com/docs/en/release-notes/overview#november-30-2026",
+          "publisher": "Anthropic",
+          "publishedAt": "2026-11-30",
+          "type": "primary",
+          "authenticityReason": "The official Claude Platform notes confirm an error for the removed option and distinguish it from base-model retirement."
+        }
+      ]
+    },
+    {
+      "id": "claude-dispatch-sunset-2026-11-30",
+      "section": "news",
+      "title": "Claude Dispatch is retiring account by account",
+      "summary": "Anthropic says Dispatch turns off in stages; the in-app notice appears seven days before an account loses access. Desktop’s options to copy or download data, depending on plan and policy, remain available for at least 30 days after the notice appears. Dispatch schedules still stored on the computer stop at the account cutoff; schedules already moved to the cloud continue.",
+      "whyItMatters": "Check where scheduled tasks run before recreating them, and save needed memory, history and the task list while Desktop still offers those options.",
+      "historicalContext": "Dispatch paired a phone with a desktop Cowork session. Projects beta is rolling out and can use linked desktop folders when the computer is awake and connected, but it is not feature-for-feature parity. Claude Code Remote Control is unaffected.",
+      "confidence": "high",
+      "confidenceReason": "Public help confirms the change, not individual cutoff dates.",
+      "sources": [
+        {
+          "title": "Assign tasks from anywhere in Claude Cowork",
+          "url": "https://support.claude.com/en/articles/13947068-assign-tasks-from-anywhere-in-claude-cowork",
+          "publisher": "Anthropic",
+          "publishedAt": "2026-11-30",
+          "type": "primary",
+          "authenticityReason": "Anthropic’s public migration instructions, checked November 30; the article does not specify a universal cutoff or exact publication date."
+        }
+      ]
+    },
+    {
+      "id": "anthropic-frontier-training-delay-2026-11-30",
+      "section": "news",
+      "title": "Anthropic pushes next model’s pretraining back at least six weeks",
+      "summary": "Anthropic CEO Dario Amodei says the company moved the start of pretraining from November to January to improve alignment and protect model weights. It could delay again if the work is not ready. January is a training milestone, not a release date or an identified Claude SKU.",
+      "whyItMatters": "Do not plan a migration around a January launch: the essay announces neither model availability nor API access.",
+      "historicalContext": "Separate from the pretraining delay, Amodei says Anthropic has paused general release of new frontier models for now and will wait 14 days before using new frontier models to improve future-model capabilities internally. Smaller-scale research continues.",
+      "confidence": "high",
+      "confidenceReason": "The CEO’s public statement is corroborated by Reuters; it confirms intent and timing, not future access.",
+      "sources": [
+        {
+          "title": "We Must Pace the Frontier, Part 2",
+          "url": "https://darioamodei.com/post/we-must-pace-the-frontier-part-2",
+          "publisher": "Dario Amodei",
+          "publishedAt": "2026-11-30",
+          "type": "primary",
+          "authenticityReason": "The Anthropic CEO’s signed account of the internal policy and the training schedule; dated to November 30 by concurrent reporting."
+        },
+        {
+          "title": "Anthropic CEO Amodei outlines plan to put ‘speed limit’ on AI improving itself",
+          "url": "https://www.reuters.com/business/anthropic-adopt-waiting-period-before-using-frontier-ai-improve-future-ai-models-2026-11-30/",
+          "publisher": "Reuters",
+          "publishedAt": "2026-11-30",
+          "type": "reporting",
+          "authenticityReason": "Contemporaneous reporting corroborates the dates and distinguishes pretraining from internal use."
+        }
+      ]
+    },
+    {
+      "id": "copilot-review-ensemble-2026-11-30",
+      "section": "news",
+      "title": "How GitHub’s Copilot review tiers trade speed for coverage",
+      "summary": "GitHub engineers describe how Lite, Balanced and Max combine independent reviewers and merge their findings. GitHub’s study found median times of 3.8, 3.9 and 12.4 minutes respectively. Max used a separate internal GitHub/Microsoft cohort; the results are vendor measurements, not a controlled same-repository comparison or a service guarantee.",
+      "whyItMatters": "The figures are useful for deciding where in a pipeline a slower review belongs. Test time and actionable findings on your own PR mix before making Max the default.",
+      "historicalContext": "The November 30 engineering post explains the design of review tiers rather than announcing a new model or changing the organization billing rule covered last week.",
+      "confidence": "high",
+      "confidenceReason": "Primary engineering report with explicit sampling boundaries; comparative generalization to other repositories is unverified.",
+      "sources": [
+        {
+          "title": "More agents, fewer blind spots: Inside GitHub Copilot code review",
+          "url": "https://github.blog/ai-and-ml/github-copilot/more-agents-fewer-blind-spots-inside-github-copilot-code-review/",
+          "publisher": "GitHub",
+          "publishedAt": "2026-11-30",
+          "type": "primary",
+          "authenticityReason": "GitHub engineers describe the implementation, evaluation cohorts, and measured distributions for all three review tiers."
+        }
+      ]
+    },
+    {
+      "id": "opencode-243-desktop-automations-2026-11-29",
+      "section": "news",
+      "title": "OpenCode Desktop can now manage server automations",
+      "summary": "The late-November 29 v2.4.3 release adds a Desktop view of scheduled and event-driven automations across connected servers. It shows the session each wakes and lets you pause, resume, or delete an automation. The release also stops Claude Agent subagent processes when they go idle.",
+      "whyItMatters": "Operators can check which session will wake or pause jobs from the Desktop UI without visiting each server separately.",
+      "historicalContext": "OpenCode added scheduled and event-triggered automations in 2.4.0. This is Desktop management of those automations, not a new scheduler or a statement about CLI parity.",
+      "confidence": "high",
+      "confidenceReason": "Direct publisher release notes separate the Desktop feature from Core changes.",
+      "sources": [
+        {
+          "title": "OpenCode v2.4.3",
+          "url": "https://github.com/anomalyco/opencode/releases/tag/v2.4.3",
+          "publisher": "OpenCode",
+          "publishedAt": "2026-11-29",
+          "type": "primary",
+          "authenticityReason": "Publisher’s immutable release entry, dated November 29 at 19:38 UTC, with the desktop controls and subprocess change."
+        }
+      ]
+    },
+    {
+      "id": "api-migration-checkpoint-2026-11-30",
+      "section": "news",
+      "title": "November 30 API migration checkpoint: OpenAI workflows and Sonnet 4.5",
+      "summary": "OpenAI’s schedule lists November 30 for deprecating Agent Builder and /v1/prompts reusable objects, with the Evals dashboard, API and workflow graders listed as read-only. ChatKit remains available. Anthropic marks claude-sonnet-4-5-20250929 and its undated alias retired on the Claude API and recommends claude-sonnet-5-5.",
+      "whyItMatters": "Move prompt content into code, choose the appropriate agent/eval replacement, and check pinned model strings and migration compatibility. The OpenAI docs describe the effective schedule; we did not test endpoint responses.",
+      "historicalContext": "Both milestones were announced earlier. This is distinct from OpenAI’s December 15 restriction on creating new self-serve fine-tuning jobs and should not be generalized to other providers’ Sonnet deployments.",
+      "confidence": "high",
+      "confidenceReason": "Both policies are documented by their providers; actual account-level endpoint responses were not probed.",
+      "sources": [
+        {
+          "title": "OpenAI API deprecations",
+          "url": "https://developers.openai.com/api/docs/deprecations#current-deprecations",
+          "publisher": "OpenAI",
+          "publishedAt": "2026-06-03",
+          "type": "primary",
+          "authenticityReason": "Publisher’s current schedule lists the November 30 product changes and records the June 3 notice; Evals is labeled read-only."
+        },
+        {
+          "title": "Claude API model deprecations",
+          "url": "https://platform.claude.com/docs/en/about-claude/model-deprecations",
+          "publisher": "Anthropic",
+          "publishedAt": "2026-09-30",
+          "type": "primary",
+          "authenticityReason": "Publisher’s current retirement table names the November 30 date, replacement, and undated alias; September 30 is the notice date."
+        }
+      ]
+    },
+    {
+      "id": "managed-marketplace-default-forecast-2026-12-07",
+      "section": "predictions",
+      "title": "December 7–13: a stable Claude Code release enables managed marketplace auto-update by default",
+      "summary": "We expect Anthropic to ship and document the previously flagged default in a stable Claude Code release during the week.",
+      "whyItMatters": "A default changes when organization-managed marketplace content can update without an extra opt-in, so evaluation and rollout timing matter for admins.",
+      "historicalContext": "The earlier v2.1.331 release warned about a future default no earlier than November 30; that warning alone is not a shipped change.",
+      "confidence": "low",
+      "confidenceReason": "Editorial inference from the announced intent, not a delivery commitment.",
+      "sources": [
+        {
+          "title": "Claude Code v2.1.331",
+          "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.331",
+          "publisher": "Anthropic",
+          "publishedAt": "2026-11-23",
+          "type": "primary",
+          "authenticityReason": "Publisher’s release note flags a future behavior change, not a default already enabled in this version."
+        }
+      ],
+      "horizon": "December 7–13, 2026 (UTC)",
+      "resolutionCriteria": "Pass only if official notes dated December 7–13 for a stable Claude Code release explicitly say extraKnownMarketplaces auto-update is now on by default. An announcement of a future change, opt-in-only behavior, or a release outside the window does not qualify. Otherwise fail at 23:59 UTC December 13.",
+      "counterarguments": "It may arrive in the current week instead, be delayed, or be phased without a stable release-note entry."
+    },
+    {
+      "id": "desktop-job-governance-forecast-2026-12-07",
+      "section": "predictions",
+      "title": "December 7–13: a desktop coding agent adds a control for unattended work",
+      "summary": "We expect a stable OpenCode Desktop, Codex app, or VS Code release to add a management or audit control for unattended coding jobs.",
+      "whyItMatters": "When jobs persist after the prompt, users need to know which run is active and be able to stop it or inspect its history.",
+      "historicalContext": "OpenCode 2.4.3 provides a November 29 baseline but cannot count for this forecast.",
+      "confidence": "low",
+      "confidenceReason": "Editorial inference from the recent move of automation controls into desktop surfaces, not a roadmap commitment.",
+      "sources": [
+        {
+          "title": "OpenCode v2.4.3",
+          "url": "https://github.com/anomalyco/opencode/releases/tag/v2.4.3",
+          "publisher": "OpenCode",
+          "publishedAt": "2026-11-29",
+          "type": "primary",
+          "authenticityReason": "Publisher’s immutable release entry, dated November 29 at 19:38 UTC, with the desktop controls and subprocess change."
+        }
+      ],
+      "horizon": "December 7–13, 2026 (UTC)",
+      "resolutionCriteria": "Pass if a named vendor’s stable release notes dated December 7–13 explicitly add or extend per-job cancellation, pause/resume, or a readable run history for scheduled or background coding jobs in the desktop UI. Existing features, generic logs, prereleases, and releases outside the window do not count; otherwise fail at 23:59 UTC December 13.",
+      "counterarguments": "Desktop teams may focus on stability or UI polish, while controls may ship on server or CLI surfaces only."
+    }
+  ],
+  "charts": [
+    {
+      "id": "nov30-release-timeline",
+      "type": "timeline",
+      "title": "Selected rollouts and policy dates",
+      "description": "Source dates are kept distinct from the date items were added to this edition.",
+      "points": [
+        {
+          "label": "OpenCode Desktop adds an automations view (late prior-week release)",
+          "date": "2026-11-29",
+          "sourceUrl": "https://github.com/anomalyco/opencode/releases/tag/v2.4.3",
+          "storyId": "opencode-243-desktop-automations-2026-11-29"
+        },
+        {
+          "label": "Anthropic announces a delay in next-model pretraining",
+          "date": "2026-11-30",
+          "sourceUrl": "https://darioamodei.com/post/we-must-pace-the-frontier-part-2",
+          "storyId": "anthropic-frontier-training-delay-2026-11-30"
+        },
+        {
+          "label": "GitHub details the Copilot review tier design",
+          "date": "2026-11-30",
+          "sourceUrl": "https://github.blog/ai-and-ml/github-copilot/more-agents-fewer-blind-spots-inside-github-copilot-code-review/",
+          "storyId": "copilot-review-ensemble-2026-11-30"
+        },
+        {
+          "label": "Anthropic marks Sonnet 4.5 retired on the Claude API",
+          "date": "2026-11-30",
+          "sourceUrl": "https://platform.claude.com/docs/en/about-claude/model-deprecations",
+          "storyId": "api-migration-checkpoint-2026-11-30"
+        },
+        {
+          "label": "OpenAI lists a migration date for Agent Builder, reusable prompts and Evals",
+          "date": "2026-11-30",
+          "sourceUrl": "https://developers.openai.com/api/docs/deprecations#current-deprecations",
+          "storyId": "api-migration-checkpoint-2026-11-30"
+        },
+        {
+          "label": "Claude Code 2.1.333 follows REVIEW.md from the default branch",
+          "date": "2026-11-30",
+          "sourceUrl": "https://github.com/anthropics/claude-code/releases/tag/v2.1.333",
+          "storyId": "claude-code-21333-2026-11-30"
+        },
+        {
+          "label": "Copilot previews recurring schedules in JetBrains IDEs",
+          "date": "2026-11-30",
+          "sourceUrl": "https://blog.github.com/changelog/2026-11-30-automation-and-more-in-github-copilot-for-jetbrains/",
+          "storyId": "copilot-jetbrains-automation-2026-11-30"
+        },
+        {
+          "label": "Kiro Crew 0.14.0 adds a shared team host with named approvals",
+          "date": "2026-11-30",
+          "sourceUrl": "https://kiro.dev/changelog/crew/0-14/",
+          "storyId": "kiro-shared-crew-014-2026-11-30"
+        },
+        {
+          "label": "Claude Opus 4.8 remains available, but fast requests now error on the Claude API",
+          "date": "2026-11-30",
+          "sourceUrl": "https://platform.claude.com/docs/en/release-notes/overview#november-30-2026",
+          "storyId": "claude-opus48-fast-mode-2026-11-30"
+        },
+        {
+          "label": "Cursor announces Grok Build rename and opens Agents Window beta",
+          "date": "2026-11-30",
+          "sourceUrl": "https://forum.cursor.com/t/cursor-is-now-grok-build/179623",
+          "storyId": "cursor-grok-build-rename-2026-11-30"
+        },
+        {
+          "label": "Copilot CLI 1.0.118 can run without spawning child processes",
+          "date": "2026-12-01",
+          "sourceUrl": "https://github.com/github/copilot-cli/releases/tag/v1.0.118",
+          "storyId": "copilot-cli-10118-2026-12-01"
+        },
+        {
+          "label": "OpenAI and Anthropic detail separate Bedrock Managed Agents previews",
+          "date": "2026-12-01",
+          "sourceUrl": "https://openai.com/index/openai-aws-reinvent-2026/",
+          "storyId": "managed-agents-bedrock-2026-12-01"
+        },
+        {
+          "label": "Claude Code 2.1.334 documents earlier native-1M compaction",
+          "date": "2026-12-01",
+          "sourceUrl": "https://github.com/anthropics/claude-code/releases/tag/v2.1.334",
+          "storyId": "claude-code-400k-autocompact-2026-12-01"
+        },
+        {
+          "label": "GitHub closes targeted-model-rules preview to new enterprise users",
+          "date": "2026-12-01",
+          "sourceUrl": "https://blog.github.com/changelog/2026-12-01-deprecation-of-org-model-targeting-rules-preview/",
+          "storyId": "copilot-targeted-org-rules-2026-12-01"
+        },
+        {
+          "label": "OpenAI says Grok Build agreement preserves GPT model access",
+          "date": "2026-12-02",
+          "sourceUrl": "https://openai.com/index/our-decision-on-cursor-following-its-acquisition-by-spacex/",
+          "storyId": "grok-build-openai-agreement-2026-12-02"
+        },
+        {
+          "label": "AWS AI Factories add on-premises Claude and OpenAI inference",
+          "date": "2026-12-02",
+          "sourceUrl": "https://aws.amazon.com/about-aws/whats-new/2026/12/ai-factories-frontiermodels-on-premises/",
+          "storyId": "aws-ai-factories-frontier-models-2026-12-02"
+        },
+        {
+          "label": "OpenAI API releases Health alerts",
+          "date": "2026-12-03",
+          "sourceUrl": "https://developers.openai.com/api/docs/changelog.md",
+          "storyId": "openai-api-health-alerts-2026-12-03"
+        },
+        {
+          "label": "Grok Build replaces @Cursor with @Build in integrations (scheduled)",
+          "date": "2026-12-07",
+          "sourceUrl": "https://forum.cursor.com/t/cursor-is-now-grok-build/179623",
+          "storyId": "cursor-grok-build-rename-2026-11-30"
+        },
+        {
+          "label": "OpenAI target for selected GPT-5.6 retirements",
+          "date": "2026-12-23",
+          "sourceUrl": "https://help.openai.com/en/articles/9624314-model-release-notes",
+          "storyId": "gpt56-chat-work-codex-retirement-target-2026-12-23"
+        },
+        {
+          "label": "GitHub removes remaining targeted organization model rules (scheduled)",
+          "date": "2027-01-12",
+          "sourceUrl": "https://blog.github.com/changelog/2026-12-01-deprecation-of-org-model-targeting-rules-preview/",
+          "storyId": "copilot-targeted-org-rules-2026-12-01"
+        }
+      ]
+    },
+    {
+      "id": "copilot-review-duration-2026-11-30",
+      "type": "bar",
+      "title": "Copilot code review: median duration in GitHub’s study",
+      "description": "Median review duration in minutes, not maximum time or a promise of performance.",
+      "selectionCriteria": "All three tiers in GitHub’s November 30 median-duration plot, using the same metric.",
+      "unit": "min",
+      "domain": [
+        0,
+        15
+      ],
+      "sourceTitle": "More agents, fewer blind spots: Inside GitHub Copilot code review",
+      "sourceUrl": "https://github.blog/ai-and-ml/github-copilot/more-agents-fewer-blind-spots-inside-github-copilot-code-review/",
+      "publisher": "GitHub",
+      "publishedAt": "2026-11-30",
+      "storyId": "copilot-review-ensemble-2026-11-30",
+      "points": [
+        {
+          "label": "Lite",
+          "value": 3.8
+        },
+        {
+          "label": "Balanced",
+          "value": 3.9
+        },
+        {
+          "label": "Max",
+          "value": 12.4
+        }
+      ],
+      "caveat": "GitHub’s own measurements. Max used internal GitHub/Microsoft reviews; Lite and Balanced experiments included external PRs, so comparisons are descriptive."
+    },
+    {
+      "id": "claude-code-auto-compact-trigger-2026-12-02",
+      "type": "bar",
+      "title": "Claude Code: approximate compaction triggers",
+      "description": "Trigger points documented for a native-1M model under the two window settings, in thousands of tokens.",
+      "selectionCriteria": "The publisher gives thresholds for both 400K auto and a manually set 1M window on current native-1M models.",
+      "unit": "K tokens",
+      "domain": [
+        0,
+        1000
+      ],
+      "sourceTitle": "Claude Code model configuration: compaction near 400K",
+      "sourceUrl": "https://code.claude.com/docs/en/model-config#compaction-near-400k-on-a-1m-model",
+      "publisher": "Anthropic",
+      "publishedAt": "2026-12-02",
+      "storyId": "claude-code-400k-autocompact-2026-12-01",
+      "points": [
+        {
+          "label": "Auto at 400K",
+          "value": 367
+        },
+        {
+          "label": "Explicit 1M window",
+          "value": 967
+        }
+      ],
+      "caveat": "Approximate documentation values, not measured costs or a change in model context capacity. Rollout, session exceptions and settings affect the actual trigger."
+    },
+    {
+      "id": "grok-build-gpt62-output-2026-12-03",
+      "type": "bar",
+      "title": "Grok Build: listed GPT-6.2 output rates",
+      "description": "The current platform catalog’s output token rates for these two GPT-6.2 models, in US dollars per million output tokens.",
+      "selectionCriteria": "The Astra and Sol entries for GPT-6.2 in Grok Build’s third-party catalog, comparing the same output-rate column.",
+      "unit": "USD/M output tokens",
+      "domain": [
+        0,
+        50
+      ],
+      "sourceTitle": "Grok Build models and pricing",
+      "sourceUrl": "https://docs.grok.com/build/agents-window/models-and-pricing",
+      "publisher": "Grok Build",
+      "publishedAt": "2026-12-03",
+      "storyId": "grok-build-openai-agreement-2026-12-02",
+      "points": [
+        {
+          "label": "GPT-6.2 Astra",
+          "value": 40
+        },
+        {
+          "label": "GPT-6.2 Sol",
+          "value": 10
+        }
+      ],
+      "caveat": "Listed output rates only. Input, cache, usage and other pricing modes are not included; this is not a total task-cost comparison."
+    },
+    {
+      "id": "qwen4-ollama-download-size-2026-12-04",
+      "type": "bar",
+      "title": "Qwen4-35B-A3B: two Ollama package sizes",
+      "description": "Registry listing for the same model at two precision settings, in GB.",
+      "selectionCriteria": "Compare the explicitly named Q4_K_M and BF16 tags from the same Ollama registry listing.",
+      "unit": "GB",
+      "domain": [
+        0,
+        120
+      ],
+      "sourceTitle": "Qwen4 package listing",
+      "sourceUrl": "https://registry.ollama.com/library/qwen4",
+      "publisher": "Ollama",
+      "publishedAt": "2026-12-04",
+      "storyId": "qwen4-35b-a3b-open-weights-2026-12-04",
+      "points": [
+        {
+          "label": "Q4_K_M",
+          "value": 37
+        },
+        {
+          "label": "BF16",
+          "value": 114
+        }
+      ],
+      "caveat": "Listed package sizes, not RAM, VRAM, speed or the memory needed for a one-million-token context."
+    }
+  ]
+}

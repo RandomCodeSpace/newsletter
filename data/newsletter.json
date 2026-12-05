@@ -1,14 +1,130 @@
 {
   "title": "The AI Ledger",
-  "issue": "Week of November 30–December 6, 2026 · through December 4",
+  "issue": "Week of November 30–December 6, 2026 · through December 5",
   "publishedAt": "2026-11-30",
-  "updatedAt": "2026-12-04T20:07:00Z",
+  "updatedAt": "2026-12-05T19:59:46Z",
   "issueStart": "2026-11-30",
   "issueEnd": "2026-12-06",
   "forecastStart": "2026-12-07",
   "forecastEnd": "2026-12-13",
-  "introduction": "Reviewed through December 4. Qwen released a downloadable 35B checkpoint, Codex CLI now opens and resumes Cloud chats, and Claude Code fixed stopped background turns replaying after restart. The December 3 snapshot is preserved, next week’s forecast criteria are unchanged, and no new rumor met the evidence threshold.",
+  "introduction": "Reviewed through December 5. OpenCode and Copilot hardened MCP recovery, NVIDIA released a small local model for tool use, and a release-cache benchmark shows what is worth measuring. Claude checkpoint reports remain unconfirmed. The December 4 snapshot and next week’s forecast criteria are preserved.",
   "items": [
+    {
+      "id": "opencode-245-mcp-reconnect-2026-12-04",
+      "section": "news",
+      "title": "OpenCode keeps MCP tools listed through disconnects",
+      "summary": "OpenCode 2.4.5 reconnects to a dropped MCP server on the next tool call and uses cached tool lists when starting sessions. Desktop adds Run now for active timer automations without shifting their schedule.",
+      "whyItMatters": "A transient MCP outage no longer means tools must disappear from a session. Test a dropped connection with a read-only tool before relying on recovery in unattended work.",
+      "historicalContext": "The December 3 v2.4.4 release changed long shell output: the preview keeps both ends and full output remains available at fullOutputPath, even after the command is evicted. That is separate from connection recovery.",
+      "confidence": "high",
+      "confidenceReason": "Both changes are in dated, stable publisher release notes; no recovery or latency benchmark was run.",
+      "sources": [
+        {
+          "title": "OpenCode v2.4.5",
+          "url": "https://github.com/anomalyco/opencode/releases/tag/v2.4.5",
+          "publisher": "OpenCode",
+          "publishedAt": "2026-12-04",
+          "type": "primary",
+          "authenticityReason": "Immutable publisher release records saved tool listings, reconnect behavior, and Run now."
+        },
+        {
+          "title": "OpenCode v2.4.4",
+          "url": "https://github.com/anomalyco/opencode/releases/tag/v2.4.4",
+          "publisher": "OpenCode",
+          "publishedAt": "2026-12-03",
+          "type": "primary",
+          "authenticityReason": "Immutable prior release records the shell output preview, field rename, and retention."
+        }
+      ]
+    },
+    {
+      "id": "nemotron-35-bolt-e2b-2026-12-04",
+      "section": "news",
+      "title": "NVIDIA releases a small Nemotron Bolt model for local tool use",
+      "summary": "NVIDIA’s December 4 Nemotron 3.5 Bolt E2B release is built on Gemma 4 E2B, with 5B total and 2B effective parameters. The model card lists up to 64K input tokens and downloadable weights under the NVIDIA Open Model License.",
+      "whyItMatters": "It gives device-assistant builders a compact candidate for tool routing and short multi-turn tasks. Measure full runtime memory and tool-call accuracy on your own device; 2GB in the name is not a measured RAM requirement at 64K context.",
+      "historicalContext": "This is the smaller E2B variant, not the earlier Bolt E4B, and not a general-purpose code benchmark result.",
+      "confidence": "high",
+      "confidenceReason": "The publisher’s model card identifies the architecture, release date, license and local inference formats.",
+      "sources": [
+        {
+          "title": "NVIDIA Nemotron 3.5 Bolt E2B model card",
+          "url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Bolt-E2B-2GB",
+          "publisher": "NVIDIA",
+          "publishedAt": "2026-12-04",
+          "type": "primary",
+          "authenticityReason": "NVIDIA’s own Hugging Face repository provides weights and the release and architecture details."
+        }
+      ]
+    },
+    {
+      "id": "copilot-cli-10121-mcp-and-wake-2026-12-04",
+      "section": "news",
+      "title": "Copilot CLI 1.0.121 fixes MCP recovery and Mac wake scheduling",
+      "summary": "A server that refuses recovery of an MCP tool-list subscription now stays connected. The CLI also restores sessions with process-substitution MCP configuration and keeps recurring /every schedules on time after a Mac wakes.",
+      "whyItMatters": "Check tool availability after a refused subscription and validate one scheduled task across sleep and wake if you run unattended work from a laptop.",
+      "historicalContext": "This follows 1.0.120’s changes to CLI run output. It is an MCP and automation reliability update, not a model rollout.",
+      "confidence": "high",
+      "confidenceReason": "GitHub’s tagged release identifies the exact recovery and scheduling cases; behavior has not been independently benchmarked.",
+      "sources": [
+        {
+          "title": "GitHub Copilot CLI 1.0.121",
+          "url": "https://github.com/github/copilot-cli/releases/tag/v1.0.121",
+          "publisher": "GitHub",
+          "publishedAt": "2026-12-04",
+          "type": "primary",
+          "authenticityReason": "The publisher’s stable release tag documents the exact fixes and publication date."
+        }
+      ]
+    },
+    {
+      "id": "uam-release-cache-snapshot-2026-12-05",
+      "section": "news",
+      "title": "Release build case study: reuse a main-branch Go build cache",
+      "summary": "UAM switched its tag workflow to reuse main’s per-job Go caches. In the repository’s GitHub Actions A/B run, the snapshot publish job took 155 seconds on the prior cache and 66–67 seconds on the new release cache.",
+      "whyItMatters": "Cache the outputs of the actual release build, not just downloaded dependencies. Benchmark with both changed and unchanged frontend assets, and keep signing and registry publication out of the test.",
+      "historicalContext": "The dry run follows a change that separated coverage, race and release caches on main. It tests GoReleaser snapshots and SBOM generation, not actual signing or publishing.",
+      "confidence": "high",
+      "confidenceReason": "The merged PR provides measured durations and the linked Actions run verifies all benchmark variants completed; one run is not a long-run average.",
+      "sources": [
+        {
+          "title": "UAM release-cache change and benchmark",
+          "url": "https://github.com/RandomCodeSpace/unified-agent-manager/pull/1025",
+          "publisher": "Unified Agent Manager",
+          "publishedAt": "2026-12-05",
+          "type": "primary",
+          "authenticityReason": "Public merged PR describes the cache changes, comparison variants and measured totals."
+        },
+        {
+          "title": "GitHub Actions A/B snapshot run",
+          "url": "https://github.com/RandomCodeSpace/unified-agent-manager/actions/runs/47523925149",
+          "publisher": "Unified Agent Manager",
+          "publishedAt": "2026-12-05",
+          "type": "primary",
+          "authenticityReason": "First-party CI run exposes the baseline and both release-cache publish jobs."
+        }
+      ]
+    },
+    {
+      "id": "chatgpt-mcp-widget-origin-cutover-2026-11-30",
+      "section": "news",
+      "title": "ChatGPT MCP widgets: update dependent origin rules before December 15",
+      "summary": "ChatGPT is moving remote MCP widgets to origins derived from the exact configured server URL. Applications that depend on the current origin should add the generated origin before December 15 and prepare for empty browser storage.",
+      "whyItMatters": "Check API CORS rules, embedded pages’ frame-ancestors policies and third-party allowlists. Test first load and one complete interaction without relying on storage from the old origin.",
+      "historicalContext": "The November 30 notice is a migration deadline, not a new model or a generic change to MCP transport. The widget domain metadata remains relevant to Open in app and links.",
+      "confidence": "high",
+      "confidenceReason": "OpenAI’s dated plugin changelog and migration guide document scope, deadline and verification.",
+      "sources": [
+        {
+          "title": "OpenAI Plugin UI changelog",
+          "url": "https://developers.openai.com/plugins/changelog",
+          "publisher": "OpenAI",
+          "publishedAt": "2026-11-30",
+          "type": "primary",
+          "authenticityReason": "The dated publisher entry establishes the change and December 15 preparation deadline."
+        }
+      ]
+    },
     {
       "section": "news",
       "confidence": "high",
@@ -550,6 +666,44 @@
       ]
     },
     {
+      "id": "claude-next-checkpoint-reports-2026-12-05",
+      "section": "rumors",
+      "title": "Testers report updated Claude checkpoints; launch timing is unverified",
+      "summary": "TestingCatalog reports that pseudonymous testers saw updated checkpoints they call Opus Next and Sonnet Next. Anthropic’s public catalog still lists Opus 5.5 and Sonnet 5.5. The rumored 5.6 names, broader access and timing are not confirmed.",
+      "whyItMatters": "Treat these as possible testing activity, not a rollout or a reason to change model IDs.",
+      "historicalContext": "The December 5 joint cryptography statement separately refers to unnamed unreleased models tested in recent months. It does not link them to these reports or provide a release window.",
+      "confidence": "low",
+      "confidenceReason": "The tester reports are public but do not establish model identity or a release date; the official catalog is evidence only for what is publicly listed.",
+      "sources": [
+        {
+          "title": "TestingCatalog report on Opus Next and Sonnet Next",
+          "url": "https://www.testingcatalog.com/anthropic-tests-new-opus-next-and-sonnet-next-checkpoints/",
+          "publisher": "TestingCatalog",
+          "publishedAt": "2026-12-05",
+          "type": "reporting",
+          "authenticityReason": "Dated specialist reporting links dated social posts from pseudonymous testers. It is not independent verification of Anthropic’s routing."
+        },
+        {
+          "title": "Anthropic’s public model overview",
+          "url": "https://platform.claude.com/docs/en/models/overview",
+          "publisher": "Anthropic",
+          "publishedAt": "2026-12-05",
+          "type": "primary",
+          "authenticityReason": "Official living catalog checked December 5, not a dated launch announcement; the linked page lists current public models."
+        },
+        {
+          "title": "Joint statement on recent advances in cryptography",
+          "url": "https://openai.com/index/joint-statement-recent-advances-cryptography/",
+          "publisher": "OpenAI and Anthropic",
+          "publishedAt": "2026-12-05",
+          "type": "primary",
+          "authenticityReason": "The companies’ dated statement refers to unnamed models and gives no release timing."
+        }
+      ],
+      "resolutionCriteria": "An Anthropic release note or model catalog entry identifies a successor and documents actual access.",
+      "counterarguments": "Checkpoints, model names and who has access can all change before release; illustrative demos cannot reliably identify a model."
+    },
+    {
       "id": "managed-marketplace-default-forecast-2026-12-07",
       "section": "predictions",
       "title": "December 7–13: a stable Claude Code release enables managed marketplace auto-update by default",
@@ -840,6 +994,38 @@
         }
       ],
       "caveat": "Listed package sizes, not RAM, VRAM, speed or the memory needed for a one-million-token context."
+    },
+    {
+      "id": "uam-release-cache-snapshot-seconds-2026-12-05",
+      "type": "bar",
+      "title": "UAM release cache: snapshot publish job duration",
+      "description": "Total job duration from one GitHub Actions A/B run, in seconds.",
+      "selectionCriteria": "Use the three published total publish-job times: previous cache, release cache with changed web assets, and release cache with unchanged web assets.",
+      "unit": "seconds",
+      "domain": [
+        0,
+        160
+      ],
+      "sourceTitle": "UAM release-cache change and benchmark",
+      "sourceUrl": "https://github.com/RandomCodeSpace/unified-agent-manager/pull/1025",
+      "publisher": "Unified Agent Manager",
+      "publishedAt": "2026-12-05",
+      "storyId": "uam-release-cache-snapshot-2026-12-05",
+      "points": [
+        {
+          "label": "Previous cache",
+          "value": 155
+        },
+        {
+          "label": "Release cache, changed web",
+          "value": 67
+        },
+        {
+          "label": "Release cache, unchanged web",
+          "value": 66
+        }
+      ],
+      "caveat": "One run, with GoReleaser snapshots and SBOM generation. These jobs skipped signing and publishing."
     }
   ]
 }
