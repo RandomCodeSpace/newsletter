@@ -1,14 +1,102 @@
 {
   "title": "The AI Ledger",
-  "issue": "Week of December 7–13, 2026 · through December 7",
+  "issue": "Week of December 7–13, 2026 · through December 8",
   "publishedAt": "2026-12-07",
-  "updatedAt": "2026-12-07T20:05:28.924Z",
+  "updatedAt": "2026-12-08T20:02:38.498Z",
   "issueStart": "2026-12-07",
   "issueEnd": "2026-12-13",
   "forecastStart": "2026-12-14",
   "forecastEnd": "2026-12-20",
-  "introduction": "Copilot CLI’s newest stable release fixes tool availability and cancellation. UAM’s separately pinned release gives us two concrete Stop tests to rerun before upgrading. A weekend Qwen Code release adds session-local JavaScript and opt-in hosted isolation. No new frontier-model rumor met the evidence threshold. The complete November 30–December 6 issue is archived, including the unchanged criteria for the two forecasts still open through December 13.",
+  "introduction": "This update follows the cost of tool discovery and the behavior of hosted sessions when a worker disappears. UAM makes MCP and skill descriptions on-demand and drops macOS release builds. Qwen Code tightens hosted recovery, while Anthropic adds cloud picker support for an existing model in Claude Code and previews workload identity in Managed Agents. No new frontier-model rumor met the evidence threshold.",
   "items": [
+    {
+      "id": "uam-02431-on-demand-2026-12-08",
+      "section": "news",
+      "title": "UAM 0.24.31 loads MCP definitions and skill descriptions on demand",
+      "summary": "The release keeps names in the request and loads MCP definitions after a tool is found. A single skill search looks across names and descriptions, including skills omitted from the name list. Individual MCP servers can stay always loaded. Release archives now target Linux amd64 and arm64 only.",
+      "whyItMatters": "A long catalog need not put every tool definition and skill description into every call. Compare cold discovery, repeat turns and task success on your own catalog. Review permission settings separately: Allow all no longer stops for permission cards.",
+      "historicalContext": "This builds on Copilot’s native tool search. UAM also replaced the 0.24.30 Mind map star chart with a focused concept view in this release.",
+      "confidence": "high",
+      "confidenceReason": "The release notes identify the opt-out and report browser coverage with 300 skills and one live-model check. That does not establish production token savings or broad model reliability.",
+      "sources": [
+        {
+          "title": "Unified Agent Manager v0.24.31",
+          "url": "https://github.com/RandomCodeSpace/unified-agent-manager/releases/tag/v0.24.31",
+          "publisher": "Unified Agent Manager",
+          "publishedAt": "2026-12-08",
+          "type": "primary",
+          "authenticityReason": "The versioned publisher release describes the packaged changes, verification, and removed macOS builds."
+        },
+        {
+          "title": "UAM skill discovery and settings, PR #1054",
+          "url": "https://github.com/RandomCodeSpace/unified-agent-manager/pull/1054",
+          "publisher": "Unified Agent Manager",
+          "publishedAt": "2026-12-08",
+          "type": "primary",
+          "authenticityReason": "The merged patch describes search behavior, scope, and the browser tests."
+        }
+      ]
+    },
+    {
+      "id": "claude-code-21339-cloud-picker-2026-12-07",
+      "section": "news",
+      "title": "Claude Code 2.1.339 adds Haiku 5.5 to more cloud model pickers",
+      "summary": "Claude Code lists Haiku 5.5 in its model picker for Bedrock, Vertex and Foundry. The same patch adds a live output view for running commands in Remote Control.",
+      "whyItMatters": "Cloud-backed teams can check whether their deployment exposes the smaller model without guessing a picker alias. Remote operators can read command output while it runs instead of waiting for completion.",
+      "historicalContext": "Published late December 7 UTC, after the previous Ledger snapshot. This is a client availability change for an existing model, not a new model launch.",
+      "confidence": "high",
+      "confidenceReason": "The official Claude Code tag names the three providers and Remote Control change. Access for any particular cloud account was not tested.",
+      "sources": [
+        {
+          "title": "Claude Code v2.1.339",
+          "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.339",
+          "publisher": "Anthropic",
+          "publishedAt": "2026-12-07",
+          "type": "primary",
+          "authenticityReason": "Anthropic’s versioned release links the picker and Remote Control changes to the shipped CLI."
+        }
+      ]
+    },
+    {
+      "id": "qwen-code-0296-hosted-recovery-2026-12-07",
+      "section": "news",
+      "title": "Qwen Code 0.29.6 closes stranded hosted prompts sooner",
+      "summary": "The hosted harness closes queued prompts when their session holder dies and rejects late replies after ownership changes. The same release lets extension subagents declare a per-turn limit on model rounds.",
+      "whyItMatters": "For hosted work, test a lost worker and a late reply before upgrading. For extension authors, a per-turn limit bounds one kind of work but is not a token or spending cap.",
+      "historicalContext": "This patch follows 0.29.5’s QuickJS and hosted isolation changes. It predates the December 14–20 forecast window and does not count toward its resolution.",
+      "confidence": "high",
+      "confidenceReason": "The stable release names the changed failure paths and links the patches. The Ledger did not run a live failover test.",
+      "sources": [
+        {
+          "title": "Qwen Code v0.29.6",
+          "url": "https://github.com/QwenLM/qwen-code/releases/tag/v0.29.6",
+          "publisher": "Qwen",
+          "publishedAt": "2026-12-07",
+          "type": "primary",
+          "authenticityReason": "The stable publisher tag lists the recovery fixes and the separately scoped extension limit."
+        }
+      ]
+    },
+    {
+      "id": "claude-managed-agents-workload-auth-2026-12-08",
+      "section": "news",
+      "title": "Claude Managed Agents previews workload grants for OAuth-protected MCP",
+      "summary": "Anthropic opened a beta that lets an eligible Managed Agent access an OAuth-protected MCP server under the agent’s own identity. Access requires a request.",
+      "whyItMatters": "Teams evaluating hosted agent identity can separate a workload’s access from a developer’s personal credentials. Confirm what can be granted and revoked in a test organization before moving a production connector.",
+      "historicalContext": "The change belongs to the Managed Agents API, not Claude Code’s local MCP configuration. No model version changed.",
+      "confidence": "high",
+      "confidenceReason": "Anthropic’s dated API release note names the beta and the access request. The Ledger did not get beta access or test interoperability.",
+      "sources": [
+        {
+          "title": "Anthropic API release notes, December 8",
+          "url": "https://platform.claude.com/docs/en/release-notes/overview",
+          "publisher": "Anthropic",
+          "publishedAt": "2026-12-08",
+          "type": "primary",
+          "authenticityReason": "The official dated changelog identifies the beta, product, and gated access."
+        }
+      ]
+    },
     {
       "id": "copilot-cli-10122-2026-12-07",
       "section": "news",
@@ -182,10 +270,10 @@
   ],
   "charts": [
     {
-      "id": "dec7-2026-harness-timeline",
+      "id": "dec8-2026-harness-timeline",
       "type": "timeline",
       "title": "Selected stable harness releases",
-      "description": "Publisher timestamps shown in UTC. The December 6 Qwen item is a weekend catch-up.",
+      "description": "Selected publisher release dates in UTC. The December 6 Qwen item is a weekend catch-up.",
       "points": [
         {
           "label": "Qwen Code 0.29.5: session-local QuickJS and opt-in hosted confinement",
@@ -210,6 +298,24 @@
           "date": "2026-12-07",
           "sourceUrl": "https://github.com/github/copilot-cli/releases/tag/v1.0.122",
           "storyId": "copilot-cli-10122-2026-12-07"
+        },
+        {
+          "label": "Qwen Code 0.29.6: hosted request recovery",
+          "date": "2026-12-07",
+          "sourceUrl": "https://github.com/QwenLM/qwen-code/releases/tag/v0.29.6",
+          "storyId": "qwen-code-0296-hosted-recovery-2026-12-07"
+        },
+        {
+          "label": "Claude Code 2.1.339: Haiku picker and live output",
+          "date": "2026-12-07",
+          "sourceUrl": "https://github.com/anthropics/claude-code/releases/tag/v2.1.339",
+          "storyId": "claude-code-21339-cloud-picker-2026-12-07"
+        },
+        {
+          "label": "UAM 0.24.31: on-demand tools and skills",
+          "date": "2026-12-08",
+          "sourceUrl": "https://github.com/RandomCodeSpace/unified-agent-manager/releases/tag/v0.24.31",
+          "storyId": "uam-02431-on-demand-2026-12-08"
         }
       ]
     },
