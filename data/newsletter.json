@@ -1,14 +1,118 @@
 {
   "title": "The AI Ledger",
-  "issue": "Week of December 7–13, 2026 · through December 8",
+  "issue": "Week of December 7–13, 2026 · through December 9",
   "publishedAt": "2026-12-07",
-  "updatedAt": "2026-12-08T20:02:38.498Z",
+  "updatedAt": "2026-12-09T20:03:28.183Z",
   "issueStart": "2026-12-07",
   "issueEnd": "2026-12-13",
   "forecastStart": "2026-12-14",
   "forecastEnd": "2026-12-20",
-  "introduction": "This update follows the cost of tool discovery and the behavior of hosted sessions when a worker disappears. UAM makes MCP and skill descriptions on-demand and drops macOS release builds. Qwen Code tightens hosted recovery, while Anthropic adds cloud picker support for an existing model in Claude Code and previews workload identity in Managed Agents. No new frontier-model rumor met the evidence threshold.",
+  "introduction": "This update follows what happens after an agent starts work: Copilot CLI repairs what you see after resuming, UAM brings new worktrees inside the project, and self-hosted Claude agents gain a pause control. Claude Tag leaves beta in Slack. None of these updates is a new frontier model.",
   "items": [
+    {
+      "id": "uam-02433-worktrees-2026-12-09",
+      "section": "news",
+      "title": "UAM 0.24.33 moves new worktrees inside the repository",
+      "summary": "New worktrees default to a self-ignored .worktrees directory inside the repository. Existing worktrees stay put and a Copilot path override still wins. The release removes UAM’s separate subagent model list and upgrades the Copilot SDK to 2.0.10.",
+      "whyItMatters": "Root Git status no longer tells you where all of your agent edits are. Inventory linked worktrees before migrating a project, and check the model named by an agent rather than looking for the old list.",
+      "historicalContext": "The earlier 0.24.32 release started including budget information in prompts for budgeted threads. The new release tests Copilot CLI 1.0.123 in CI and retains 1.0.121 as the minimum.",
+      "confidence": "high",
+      "confidenceReason": "Both publisher tags describe the shipped behavior. The budget change did not measure whether agents pace work differently.",
+      "sources": [
+        {
+          "title": "Unified Agent Manager v0.24.33",
+          "url": "https://github.com/RandomCodeSpace/unified-agent-manager/releases/tag/v0.24.33",
+          "publisher": "Unified Agent Manager",
+          "publishedAt": "2026-12-09",
+          "type": "primary",
+          "authenticityReason": "The tagged release identifies the path migration boundary, settings change and SDK versions."
+        },
+        {
+          "title": "Unified Agent Manager v0.24.32",
+          "url": "https://github.com/RandomCodeSpace/unified-agent-manager/releases/tag/v0.24.32",
+          "publisher": "Unified Agent Manager",
+          "publishedAt": "2026-12-09",
+          "type": "primary",
+          "authenticityReason": "The earlier tagged release explains when prompts include budget or quota context."
+        }
+      ]
+    },
+    {
+      "id": "copilot-cli-10124-resume-2026-12-09",
+      "section": "news",
+      "title": "Copilot CLI 1.0.124 fixes resumed background-command status",
+      "summary": "The transcript stops showing finished background commands as running after their exit status is reported, including after resume. The release also aligns live reasoning and commentary order with the resumed timeline and adds a Linux desktop computer-use option.",
+      "whyItMatters": "For long-running jobs, distinguish transcript accuracy from whether the process itself survived. Test a completed background command and a resumed session separately.",
+      "historicalContext": "The preceding UAM release pins Copilot CLI 1.0.123 in CI; the upstream 1.0.124 release is not evidence that UAM has tested or bundled it.",
+      "confidence": "high",
+      "confidenceReason": "GitHub’s versioned notes describe these specific fixes; they do not establish universal recovery or headless Linux desktop support.",
+      "sources": [
+        {
+          "title": "Copilot CLI 1.0.124 release",
+          "url": "https://github.com/github/copilot-cli/releases/tag/v1.0.124",
+          "publisher": "GitHub",
+          "publishedAt": "2026-12-09",
+          "type": "primary",
+          "authenticityReason": "GitHub’s own versioned release lists the transcript and Linux changes."
+        },
+        {
+          "title": "UAM 0.24.33 compatibility notes",
+          "url": "https://github.com/RandomCodeSpace/unified-agent-manager/releases/tag/v0.24.33",
+          "publisher": "Unified Agent Manager",
+          "publishedAt": "2026-12-09",
+          "type": "primary",
+          "authenticityReason": "The downstream release states its CI and minimum CLI versions."
+        }
+      ]
+    },
+    {
+      "id": "claude-tag-slack-ga-2026-12-08",
+      "section": "news",
+      "title": "Claude Tag in Slack reaches general availability",
+      "summary": "On Claude Team and Enterprise, an organization owner can set up Claude Tag. In a channel it has joined, tagging Claude in a thread can start work and surface a checklist and result in that thread.",
+      "whyItMatters": "The shared thread makes drafting and triage visible to teammates without assuming permission to change connected apps. Check organization access and integration settings first.",
+      "historicalContext": "The December 8 release moves Claude Tag beyond its public beta; it does not add a new underlying model.",
+      "confidence": "high",
+      "confidenceReason": "Anthropic’s dated product changelog specifies both plan and channel prerequisites.",
+      "sources": [
+        {
+          "title": "Claude Tag is generally available in Slack",
+          "url": "https://claude.com/changelog/claude-tag-in-slack-is-generally-available",
+          "publisher": "Anthropic",
+          "publishedAt": "2026-12-08",
+          "type": "primary",
+          "authenticityReason": "The dated product announcement is the publisher’s account of availability and setup."
+        }
+      ]
+    },
+    {
+      "id": "claude-managed-agents-self-hosted-2026-12-09",
+      "section": "news",
+      "title": "Self-hosted Claude Managed Agents add pause and workload identity",
+      "summary": "Operators can pause a self-hosted agent to interrupt its running sessions and block new work until unpaused. Anthropic also adds beta workload authorization grants for self-hosted agents to obtain access tokens for protected MCP servers.",
+      "whyItMatters": "Pause and connector identity are separate controls. Test what pause stops in your deployment and what each agent can access before relying on it for operations.",
+      "historicalContext": "The December 8 platform update introduced workload grants for hosted Managed Agents. The December 9 notes explicitly extend the option to self-hosted deployments.",
+      "confidence": "high",
+      "confidenceReason": "Anthropic documents the pause behavior separately and labels the self-hosted grant feature beta.",
+      "sources": [
+        {
+          "title": "Claude Platform release notes for December 9",
+          "url": "https://platform.claude.com/docs/en/release-notes/overview#december-9-2026",
+          "publisher": "Anthropic",
+          "publishedAt": "2026-12-09",
+          "type": "primary",
+          "authenticityReason": "The dated API release notes identify both self-hosted changes and the beta status."
+        },
+        {
+          "title": "Pause an agent on your server",
+          "url": "https://platform.claude.com/docs/en/managed-agents/self-hosted/pause-an-agent",
+          "publisher": "Anthropic",
+          "publishedAt": "2026-12-09",
+          "type": "primary",
+          "authenticityReason": "The first-party manual explains the scope and limits of pausing an agent."
+        }
+      ]
+    },
     {
       "id": "uam-02431-on-demand-2026-12-08",
       "section": "news",
@@ -270,7 +374,7 @@
   ],
   "charts": [
     {
-      "id": "dec8-2026-harness-timeline",
+      "id": "dec9-2026-harness-timeline",
       "type": "timeline",
       "title": "Selected stable harness releases",
       "description": "Selected publisher release dates in UTC. The December 6 Qwen item is a weekend catch-up.",
@@ -316,6 +420,24 @@
           "date": "2026-12-08",
           "sourceUrl": "https://github.com/RandomCodeSpace/unified-agent-manager/releases/tag/v0.24.31",
           "storyId": "uam-02431-on-demand-2026-12-08"
+        },
+        {
+          "label": "UAM 0.24.32: thread budget in agent prompts",
+          "date": "2026-12-09",
+          "sourceUrl": "https://github.com/RandomCodeSpace/unified-agent-manager/releases/tag/v0.24.32",
+          "storyId": "uam-02433-worktrees-2026-12-09"
+        },
+        {
+          "label": "Copilot CLI 1.0.124: resumed transcript fixes",
+          "date": "2026-12-09",
+          "sourceUrl": "https://github.com/github/copilot-cli/releases/tag/v1.0.124",
+          "storyId": "copilot-cli-10124-resume-2026-12-09"
+        },
+        {
+          "label": "UAM 0.24.33: nested worktrees and SDK 2.0.10",
+          "date": "2026-12-09",
+          "sourceUrl": "https://github.com/RandomCodeSpace/unified-agent-manager/releases/tag/v0.24.33",
+          "storyId": "uam-02433-worktrees-2026-12-09"
         }
       ]
     },
