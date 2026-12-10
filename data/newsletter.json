@@ -1,14 +1,98 @@
 {
   "title": "The AI Ledger",
-  "issue": "Week of December 7–13, 2026 · through December 9",
+  "issue": "Week of December 7–13, 2026 · through December 10",
   "publishedAt": "2026-12-07",
-  "updatedAt": "2026-12-09T20:03:28.183Z",
+  "updatedAt": "2026-12-10T20:02:35.678Z",
   "issueStart": "2026-12-07",
   "issueEnd": "2026-12-13",
   "forecastStart": "2026-12-14",
   "forecastEnd": "2026-12-20",
-  "introduction": "This update follows what happens after an agent starts work: Copilot CLI repairs what you see after resuming, UAM brings new worktrees inside the project, and self-hosted Claude agents gain a pause control. Claude Tag leaves beta in Slack. None of these updates is a new frontier model.",
+  "introduction": "This update follows three changes to the machinery around models: Codex makes Cloud tasks scriptable, LangSmith packages the runtime for persistent agents, and MiniMax measures how much token use can vary even when the model stays fixed.",
   "items": [
+    {
+      "id": "codex-01750-cloud-exec-2026-12-09",
+      "section": "news",
+      "title": "Codex CLI puts Cloud tasks under exec",
+      "summary": "Codex 0.175.0 can start or resume Cloud tasks from scripts and emit JSON results. The standalone cloud and apply commands were removed.",
+      "whyItMatters": "Update scripts that use the removed commands. Treat a zero usage record from this Cloud JSONL path as unknown, not free compute: the tagged transcript mapping does not emit usage updates and the formatter falls back to zero. This is a source-code reading, not a live billing test.",
+      "historicalContext": "The 0.174-to-0.175 upgrade changes the scripted Cloud entry point. Local exec and hosted execution should be measured separately.",
+      "confidence": "high",
+      "confidenceReason": "The release documents the command change; the version-pinned implementation supports the narrower telemetry caveat.",
+      "sources": [
+        {
+          "title": "Codex CLI 0.175.0",
+          "url": "https://github.com/openai/codex/releases/tag/rust-v0.175.0",
+          "publisher": "OpenAI",
+          "publishedAt": "2026-12-09",
+          "type": "primary",
+          "authenticityReason": "The stable tag names the new Cloud workflow and the two removed commands."
+        },
+        {
+          "title": "Cloud transcript event mapping at 0.175.0",
+          "url": "https://github.com/openai/codex/blob/rust-v0.175.0/codex-rs/app-server-client/src/cloud_backend/events.rs#L37-L91",
+          "publisher": "OpenAI",
+          "publishedAt": "2026-12-09",
+          "type": "primary",
+          "authenticityReason": "Tagged source shows which Cloud transcript items become CLI events."
+        },
+        {
+          "title": "JSONL usage handling at 0.175.0",
+          "url": "https://github.com/openai/codex/blob/rust-v0.175.0/codex-rs/exec/src/event_processor_with_jsonl_output.rs#L120-L131",
+          "publisher": "OpenAI",
+          "publishedAt": "2026-12-09",
+          "type": "primary",
+          "authenticityReason": "Tagged formatter shows the default usage value when no update was received."
+        }
+      ]
+    },
+    {
+      "id": "minimax-harness-report-2026-12-08",
+      "section": "news",
+      "title": "Same model, eight coding harnesses, very different token counts",
+      "summary": "MiniMax’s report ran one M4 checkpoint across eight harnesses and 230 assigned tasks. MiniMax Code recorded 20.68 million raw tokens per task versus Claude Code’s 48.23 million, with scores of 57.59% and 58.18% at the reported snapshot.",
+      "whyItMatters": "If you compare harnesses, hold the model and tasks fixed and report raw tokens, cache-weighted cost and task success separately. On the authors’ weighting, the comparison is 5.01 million versus 11.16 million weighted token units per task, not an invoice or a subscription saving.",
+      "historicalContext": "This compares the harnesses on M4, not the usual Claude Code or Codex models. The paired score interval spans zero, and the authors disclose two unfinished runs at snapshot capture.",
+      "confidence": "medium",
+      "confidenceReason": "The report is primary evidence of MiniMax’s own benchmark, not independently replicated and not a verdict across providers.",
+      "sources": [
+        {
+          "title": "MiniMax Code technical report, §6.5 and Table 15",
+          "url": "https://arxiv.org/html/2612.13801v1#S6.SS5",
+          "publisher": "MiniMax",
+          "publishedAt": "2026-12-08",
+          "type": "primary",
+          "authenticityReason": "The authors publish the common checkpoint, harness versions, task count and token denominators."
+        },
+        {
+          "title": "MiniMax Code source repository",
+          "url": "https://github.com/MiniMax-AI/minimax-code",
+          "publisher": "MiniMax",
+          "publishedAt": "2026-12-09",
+          "type": "primary",
+          "authenticityReason": "The publisher repository links the implementation and report and identifies the MIT license."
+        }
+      ]
+    },
+    {
+      "id": "langsmith-managed-agents-2026-12-09",
+      "section": "news",
+      "title": "LangSmith bundles the harness and runtime for persistent agents",
+      "summary": "LangSmith Managed Agents combines the Deep Agents harness with LangSmith Agent Server. Teams can prototype in Studio, export to Python or TypeScript, and deploy to LangSmith Cloud, their own cloud or self-hosted LangSmith.",
+      "whyItMatters": "Schedules, webhooks and durable memory can be configured alongside the agent. Before moving a workflow, check which state survives restarts and who can see its traces; self-hosting alone does not answer either question.",
+      "historicalContext": "The launch packages the existing Deep Agents and Agent Server components together. It is a runtime release, not a model launch.",
+      "confidence": "high",
+      "confidenceReason": "LangChain’s announcement describes what ships and how it can be deployed; operational performance has not been independently checked.",
+      "sources": [
+        {
+          "title": "Build persistent agents with LangSmith Managed Agents",
+          "url": "https://www.langchain.com/blog/langsmith-managed-agents",
+          "publisher": "LangChain",
+          "publishedAt": "2026-12-09",
+          "type": "primary",
+          "authenticityReason": "The first-party launch describes Studio export, deployment options and runtime features."
+        }
+      ]
+    },
     {
       "id": "uam-02433-worktrees-2026-12-09",
       "section": "news",
@@ -370,11 +454,42 @@
       "horizon": "December 14–20, 2026 (UTC)",
       "resolutionCriteria": "Pass only if stable Qwen Code release notes published December 14–20 UTC explicitly name a new fix for a stuck or incorrectly resumed Hosted Harness turn, a lost event or reply, or lease/worker recovery after interruption. Generic stability claims, local CLI fixes, previews, and fixes already shipped in v0.29.5 do not count. Otherwise fail at 23:59 UTC December 20.",
       "counterarguments": "The team may focus on new features or ship hosted fixes without a public stable release note."
+    },
+    {
+      "id": "codex-cloud-usage-forecast-2026-12-14",
+      "section": "predictions",
+      "title": "Codex Cloud’s scripted usage reporting stays undocumented next week",
+      "summary": "For December 14–20, expect no stable Codex CLI release or official documentation that explicitly guarantees populated per-turn token usage in JSONL for both newly started and resumed Cloud tasks.",
+      "whyItMatters": "A script that reports cost needs a documented or independently verified usage source rather than interpreting zero as free.",
+      "historicalContext": "Version 0.175.0 added scripted Cloud runs and resumption without documenting a Cloud usage guarantee. Its tagged Cloud event mapping and JSONL fallback show why that distinction matters.",
+      "confidence": "low",
+      "confidenceReason": "This is a prediction based on the current release, not a roadmap signal.",
+      "horizon": "December 14–20, 2026 (UTC)",
+      "resolutionCriteria": "False if OpenAI publishes a stable tag or official documentation dated within the window explicitly confirming populated per-turn token usage in both Cloud modes; alpha-only changes and local exec do not count.",
+      "counterarguments": "The existing JSONL format already has a usage field, so a follow-up release could document and populate it without changing the interface.",
+      "sources": [
+        {
+          "title": "Codex CLI 0.175.0",
+          "url": "https://github.com/openai/codex/releases/tag/rust-v0.175.0",
+          "publisher": "OpenAI",
+          "publishedAt": "2026-12-09",
+          "type": "primary",
+          "authenticityReason": "The stable tag names the new Cloud workflow and the two removed commands."
+        },
+        {
+          "title": "Cloud transcript event mapping at 0.175.0",
+          "url": "https://github.com/openai/codex/blob/rust-v0.175.0/codex-rs/app-server-client/src/cloud_backend/events.rs#L37-L91",
+          "publisher": "OpenAI",
+          "publishedAt": "2026-12-09",
+          "type": "primary",
+          "authenticityReason": "Tagged source shows which Cloud transcript items become CLI events."
+        }
+      ]
     }
   ],
   "charts": [
     {
-      "id": "dec9-2026-harness-timeline",
+      "id": "dec10-2026-harness-timeline",
       "type": "timeline",
       "title": "Selected stable harness releases",
       "description": "Selected publisher release dates in UTC. The December 6 Qwen item is a weekend catch-up.",
@@ -434,6 +549,12 @@
           "storyId": "copilot-cli-10124-resume-2026-12-09"
         },
         {
+          "label": "Codex 0.175.0: scripted Cloud tasks and JSON output",
+          "date": "2026-12-09",
+          "sourceUrl": "https://github.com/openai/codex/releases/tag/rust-v0.175.0",
+          "storyId": "codex-01750-cloud-exec-2026-12-09"
+        },
+        {
           "label": "UAM 0.24.33: nested worktrees and SDK 2.0.10",
           "date": "2026-12-09",
           "sourceUrl": "https://github.com/RandomCodeSpace/unified-agent-manager/releases/tag/v0.24.33",
@@ -472,6 +593,57 @@
         }
       ],
       "caveat": "Parameter count is not download size, memory required, or a measure of task success."
+    },
+    {
+      "id": "minimax-m4-harness-raw-tokens",
+      "type": "bar",
+      "title": "Raw tokens per assigned task on the same M4 checkpoint",
+      "description": "MiniMax’s single 230-task benchmark, Table 15. These counts include cached reads and are not billed units.",
+      "sourceUrl": "https://arxiv.org/html/2612.13801v1#S6.SS5",
+      "publishedAt": "2026-12-08",
+      "publisher": "MiniMax",
+      "selectionCriteria": "All eight harnesses reported in Table 15, ordered by raw tokens per assigned task.",
+      "caveat": "Vendor-run, one checkpoint. Not a ranking of native models, quality or subscription cost.",
+      "domain": [
+        0,
+        50
+      ],
+      "unit": "million tokens",
+      "points": [
+        {
+          "label": "Claude Code",
+          "value": 48.23
+        },
+        {
+          "label": "OpenCode",
+          "value": 25.7
+        },
+        {
+          "label": "DeepSeek Harness",
+          "value": 24.01
+        },
+        {
+          "label": "Oh My Pi",
+          "value": 23.82
+        },
+        {
+          "label": "Hermes",
+          "value": 23.62
+        },
+        {
+          "label": "Codex",
+          "value": 21.31
+        },
+        {
+          "label": "MiniMax Code",
+          "value": 20.68
+        },
+        {
+          "label": "pi",
+          "value": 17.35
+        }
+      ],
+      "storyId": "minimax-harness-report-2026-12-08"
     }
   ]
 }
