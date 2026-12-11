@@ -1,14 +1,82 @@
 {
   "title": "The AI Ledger",
-  "issue": "Week of December 7–13, 2026 · through December 10",
+  "issue": "Week of December 7–13, 2026 · through December 11",
   "publishedAt": "2026-12-07",
-  "updatedAt": "2026-12-10T20:02:35.678Z",
+  "updatedAt": "2026-12-11T19:59:28.338Z",
   "issueStart": "2026-12-07",
   "issueEnd": "2026-12-13",
   "forecastStart": "2026-12-14",
   "forecastEnd": "2026-12-20",
-  "introduction": "This update follows three changes to the machinery around models: Codex makes Cloud tasks scriptable, LangSmith packages the runtime for persistent agents, and MiniMax measures how much token use can vary even when the model stays fixed.",
+  "introduction": "GPT-6.3 Astra is the week’s biggest model release. The practical changes are more included Codex usage at Standard speed, a wider set of input types in the API, and a limited rollout to check before switching. Elsewhere, UAM improves restart recovery in beta and Grafana offers a specialized observability model.",
   "items": [
+    {
+      "section": "news",
+      "confidence": "high",
+      "id": "openai-gpt-63-astra-2026-12-11",
+      "title": "GPT-6.3 Astra lands in the API and begins rolling out in Codex",
+      "summary": "OpenAI released GPT-6.3 Astra for complex coding, design, and research. The Responses API adds direct audio input, selective video inspection, and an opt-in persistent reasoning beta with up to 24 hours per turn.",
+      "whyItMatters": "For the same Plus or Pro plan at Standard speed, OpenAI says included GPT-6.3 Astra usage is roughly three times that of 6.2 Astra. That is an allowance comparison, not a speed result or a claim about purchased credits. Work and Codex access may arrive separately; ChatGPT sign-in on the CLI requires 0.177.1 or later.",
+      "historicalContext": "GPT-6.2 Astra arrived on November 17. The new rollout changes both the model and the amount of included work it can do; compare those separately when testing a real coding workload.",
+      "confidenceReason": "The dated API changelog confirms availability and features; product help describes plan usage and the staged rollout.",
+      "sources": [
+        {
+          "title": "December 11 API changelog",
+          "url": "https://developers.openai.com/api/docs/changelog",
+          "publisher": "OpenAI",
+          "publishedAt": "2026-12-11",
+          "type": "primary",
+          "authenticityReason": "Publisher changelog confirms the model ID, endpoints, and beta features."
+        },
+        {
+          "title": "Work and Codex availability",
+          "url": "https://help.openai.com/en/articles/20001275-chatgpt-work-and-codex",
+          "publisher": "OpenAI",
+          "publishedAt": "2026-12-11",
+          "type": "primary",
+          "authenticityReason": "Updated product documentation lists CLI and rollout requirements and the allowance comparison."
+        }
+      ]
+    },
+    {
+      "section": "news",
+      "confidence": "high",
+      "id": "uam-02440-beta-restart-rerun-2026-12-11",
+      "title": "UAM beta can rerun a tool call interrupted by a restart",
+      "summary": "In v0.24.40-beta.1, Run again sends the interrupted call immediately, without putting its details into the composer as if the user had typed them.",
+      "whyItMatters": "Recovery keeps the thread’s budget limit and leaves a distinct, timestamped rerun record. This is a beta feature, not part of stable v0.24.39.",
+      "historicalContext": "Earlier UAM releases focused on resuming sessions and preserving worktree state. This changes the recovery action for an individual interrupted call.",
+      "confidenceReason": "The tagged release describes the interaction and reports restart coverage. This is not an independent end-to-end test.",
+      "sources": [
+        {
+          "title": "UAM v0.24.40-beta.1",
+          "url": "https://github.com/RandomCodeSpace/unified-agent-manager/releases/tag/v0.24.40-beta.1",
+          "publisher": "RandomCodeSpace",
+          "publishedAt": "2026-12-11",
+          "type": "primary",
+          "authenticityReason": "The project’s versioned prerelease states when the control is available and how it is recorded."
+        }
+      ]
+    },
+    {
+      "section": "news",
+      "confidence": "high",
+      "id": "grafana-o11y-1-flash-2026-12-10",
+      "title": "Grafana tunes a 27B model for observability work",
+      "summary": "Grafana released O11y-1 Flash, an open-weight Qwen3.8-27B fine-tune for dashboards, queries, and investigations. In Grafana’s evaluation it passed all three attempts on 52 of 64 tasks, versus 41 of 64 for the top Qwen3.8-27B leaderboard entry.",
+      "whyItMatters": "The result is evidence for a specialized observability setup, not general coding superiority, production incident reliability, or adequate CPU-only performance.",
+      "historicalContext": "This starts from an existing vision-language model rather than a new foundation model, and targets workflows using the Grafana stack.",
+      "confidenceReason": "The release and model card establish what shipped; the developer’s own benchmark constrains the comparison.",
+      "sources": [
+        {
+          "title": "O11y-1 Flash announcement",
+          "url": "https://grafana.com/blog/introducing-grafana-o11y-1-flash/",
+          "publisher": "Grafana Labs",
+          "publishedAt": "2026-12-10",
+          "type": "primary",
+          "authenticityReason": "The publisher links the weights and specifies the benchmark protocol and comparator."
+        }
+      ]
+    },
     {
       "id": "codex-01750-cloud-exec-2026-12-09",
       "section": "news",
@@ -644,6 +712,34 @@
         }
       ],
       "storyId": "minimax-harness-report-2026-12-08"
+    },
+    {
+      "id": "dec11-grafana-observability-repeatability",
+      "type": "bar",
+      "title": "Observability tasks passed in all three attempts",
+      "description": "Grafana’s reported results on o11y-bench 1.1.",
+      "selectionCriteria": "Grafana O11y-1 Flash and the highest-ranking Qwen3.8-27B result cited in the release.",
+      "unit": "tasks out of 64",
+      "domain": [
+        0,
+        64
+      ],
+      "sourceTitle": "Introducing Grafana O11y-1 Flash",
+      "sourceUrl": "https://grafana.com/blog/introducing-grafana-o11y-1-flash/",
+      "publisher": "Grafana Labs",
+      "publishedAt": "2026-12-10",
+      "storyId": "grafana-o11y-1-flash-2026-12-10",
+      "points": [
+        {
+          "label": "O11y-1 Flash",
+          "value": 52
+        },
+        {
+          "label": "Qwen3.8-27B",
+          "value": 41
+        }
+      ],
+      "caveat": "Publisher benchmark, comparing evaluated configurations. Not a measure of general coding, live incident outcomes, latency, or hardware requirements."
     }
   ]
 }
