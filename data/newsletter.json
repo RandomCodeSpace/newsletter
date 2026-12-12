@@ -1,13 +1,13 @@
 {
   "title": "The AI Ledger",
-  "issue": "Week of December 7–13, 2026 · through December 11",
+  "issue": "Week of December 7–13, 2026 · through December 12",
   "publishedAt": "2026-12-07",
-  "updatedAt": "2026-12-11T19:59:28.338Z",
+  "updatedAt": "2026-12-12T20:06:12.871Z",
   "issueStart": "2026-12-07",
   "issueEnd": "2026-12-13",
   "forecastStart": "2026-12-14",
   "forecastEnd": "2026-12-20",
-  "introduction": "GPT-6.3 Astra is the week’s biggest model release. The practical changes are more included Codex usage at Standard speed, a wider set of input types in the API, and a limited rollout to check before switching. Elsewhere, UAM improves restart recovery in beta and Grafana offers a specialized observability model.",
+  "introduction": "Codex now defaults to GPT-6.3 Astra in its bundled model catalog. Copilot CLI can take a follow-up without interrupting an active turn in compatible clients, while Claude Code can resume a failed workflow without repeating agents that finished.",
   "items": [
     {
       "section": "news",
@@ -16,7 +16,7 @@
       "title": "GPT-6.3 Astra lands in the API and begins rolling out in Codex",
       "summary": "OpenAI released GPT-6.3 Astra for complex coding, design, and research. The Responses API adds direct audio input, selective video inspection, and an opt-in persistent reasoning beta with up to 24 hours per turn.",
       "whyItMatters": "For the same Plus or Pro plan at Standard speed, OpenAI says included GPT-6.3 Astra usage is roughly three times that of 6.2 Astra. That is an allowance comparison, not a speed result or a claim about purchased credits. Work and Codex access may arrive separately; ChatGPT sign-in on the CLI requires 0.177.1 or later.",
-      "historicalContext": "GPT-6.2 Astra arrived on November 17. The new rollout changes both the model and the amount of included work it can do; compare those separately when testing a real coding workload.",
+      "historicalContext": "GPT-6.2 Astra arrived on November 17. The new rollout changes both the model and the amount of included work it can do; compare those separately when testing a real coding workload. Codex CLI 0.177.3 later made 6.3 Astra the bundled default and added Bedrock and Vertex AI availability. Its release notes say the CLI hides Persistent reasoning on both cloud providers and Fast mode on Vertex AI; the OpenAI API beta is separate.",
       "confidenceReason": "The dated API changelog confirms availability and features; product help describes plan usage and the staged rollout.",
       "sources": [
         {
@@ -34,6 +34,54 @@
           "publishedAt": "2026-12-11",
           "type": "primary",
           "authenticityReason": "Updated product documentation lists CLI and rollout requirements and the allowance comparison."
+        },
+        {
+          "title": "Codex CLI 0.177.3 release",
+          "url": "https://github.com/openai/codex/releases/tag/rust-v0.177.3",
+          "publisher": "OpenAI",
+          "publishedAt": "2026-12-11",
+          "type": "primary",
+          "authenticityReason": "The tagged release identifies the default model and provider-specific option limits."
+        }
+      ]
+    },
+    {
+      "id": "copilot-cli-10125-2026-12-11",
+      "section": "news",
+      "title": "Copilot CLI can take a follow-up during an active ACP turn",
+      "summary": "Copilot CLI 1.0.125 lets clients using the Agent Client Protocol send a follow-up without canceling or restarting the current turn. The same release adds a sessions list command with JSON output for local and remote sessions.",
+      "whyItMatters": "An editor or session manager can pass along a correction while work continues, if it supports the new behavior. Test that path before treating a follow-up as a stop command or assuming the client exposes it.",
+      "historicalContext": "Copilot CLI 1.0.124 improved transcript state after resuming. The new change concerns a turn that is still running, not recovery after a restart.",
+      "confidence": "high",
+      "confidenceReason": "The tagged release documents both functions; client compatibility and turn behavior were not tested independently.",
+      "sources": [
+        {
+          "title": "Copilot CLI 1.0.125 release",
+          "url": "https://github.com/github/copilot-cli/releases/tag/v1.0.125",
+          "publisher": "GitHub",
+          "publishedAt": "2026-12-11",
+          "type": "primary",
+          "authenticityReason": "GitHub’s versioned release notes specify the ACP behavior and session listing flags."
+        }
+      ]
+    },
+    {
+      "id": "claude-code-21345-workflow-resume-2026-12-10",
+      "section": "news",
+      "title": "Claude Code resumes workflows without rerunning finished agents",
+      "summary": "Claude Code 2.1.345 adds a resume option for failed or manually stopped workflows. In /workflows, press p to resume; agents that already finished do not run again.",
+      "whyItMatters": "For a multi-step run, this avoids repeating the completed work just to recover from a failed step. Before resuming work that writes to other systems, check what the interrupted step already did. Skipping finished agents does not guarantee exactly-once side effects.",
+      "historicalContext": "This December 10 catch-up is workflow-level recovery. UAM’s beta rerun control covers a single interrupted tool call instead.",
+      "confidence": "high",
+      "confidenceReason": "The official versioned release gives the exact control and states what is skipped. The release does not establish how an interrupted external write is recovered.",
+      "sources": [
+        {
+          "title": "Claude Code 2.1.345 release",
+          "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.345",
+          "publisher": "Anthropic",
+          "publishedAt": "2026-12-10",
+          "type": "primary",
+          "authenticityReason": "Anthropic’s tagged notes document the workflow resume control and its scope."
         }
       ]
     },
@@ -627,6 +675,24 @@
           "date": "2026-12-09",
           "sourceUrl": "https://github.com/RandomCodeSpace/unified-agent-manager/releases/tag/v0.24.33",
           "storyId": "uam-02433-worktrees-2026-12-09"
+        },
+        {
+          "label": "Claude Code 2.1.345: resumes failed or stopped workflows",
+          "date": "2026-12-10",
+          "sourceUrl": "https://github.com/anthropics/claude-code/releases/tag/v2.1.345",
+          "storyId": "claude-code-21345-workflow-resume-2026-12-10"
+        },
+        {
+          "label": "Copilot CLI 1.0.125: follow-ups during active ACP turns",
+          "date": "2026-12-11",
+          "sourceUrl": "https://github.com/github/copilot-cli/releases/tag/v1.0.125",
+          "storyId": "copilot-cli-10125-2026-12-11"
+        },
+        {
+          "label": "Codex CLI 0.177.3: Astra default and cloud availability",
+          "date": "2026-12-11",
+          "sourceUrl": "https://github.com/openai/codex/releases/tag/rust-v0.177.3",
+          "storyId": "openai-gpt-63-astra-2026-12-11"
         }
       ]
     },
