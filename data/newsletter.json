@@ -1,14 +1,82 @@
 {
   "title": "The AI Ledger",
-  "issue": "Week of December 7–13, 2026 · through December 12",
+  "issue": "Week of December 7–13, 2026",
   "publishedAt": "2026-12-07",
-  "updatedAt": "2026-12-12T20:06:12.871Z",
+  "updatedAt": "2026-12-13T20:03:07.665Z",
   "issueStart": "2026-12-07",
   "issueEnd": "2026-12-13",
   "forecastStart": "2026-12-14",
   "forecastEnd": "2026-12-20",
-  "introduction": "Codex now defaults to GPT-6.3 Astra in its bundled model catalog. Copilot CLI can take a follow-up without interrupting an active turn in compatible clients, while Claude Code can resume a failed workflow without repeating agents that finished.",
+  "introduction": "GitHub Copilot opened its decision-model preview to scripts on every plan. Claude Code now files large background MCP results rather than returning them inline, and OpenHands can set a default budget for new conversations. This closes the December 7–13 edition; the forecasts cover December 14–20.",
   "items": [
+    {
+      "id": "copilot-decision-models-preview-2026-12-12",
+      "section": "news",
+      "title": "GitHub Copilot previews decision models for scripts",
+      "summary": "GitHub opened programmatic and headless access to GPT-6 Luna Decisions and Microsoft Decision 1.1 across Copilot plans. The SDK can ask up to 32 structured questions about the same input in one request. These models do not appear in interactive model pickers.",
+      "whyItMatters": "For classification or scoring, a script can get structured answers without parsing a chat response. Test on labeled examples before routing work based on the scores; the launch does not establish accuracy, latency or cost savings on a particular workload.",
+      "historicalContext": "The December 11 Copilot CLI update made it possible for compatible ACP clients to send a follow-up to a running turn. This is a different interface: a decision request rather than a follow-up to chat.",
+      "confidence": "high",
+      "confidenceReason": "GitHub’s dated changelog names the preview, scope and SDK request limit.",
+      "sources": [
+        {
+          "title": "Decision models in GitHub Copilot CLI and SDK",
+          "url": "https://blog.github.com/changelog/2026-12-12-decision-models-in-github-copilot-cli-and-sdk/",
+          "publisher": "GitHub",
+          "publishedAt": "2026-12-12",
+          "type": "primary",
+          "authenticityReason": "GitHub announces the preview and documents the model discovery and request paths."
+        }
+      ]
+    },
+    {
+      "id": "claude-code-21346-background-mcp-2026-12-11",
+      "section": "news",
+      "title": "Claude Code writes large background MCP results to disk",
+      "summary": "Claude Code 2.1.346 saves background MCP results over 50,000 characters to a file by default. Tools can raise that threshold with anthropic/maxResultSizeChars.",
+      "whyItMatters": "Agents can read back the relevant part instead of bringing the full result into the conversation. The threshold counts characters, not tokens. Reading the whole file later may reduce or erase the context savings, and the release does not quantify them.",
+      "historicalContext": "The previous release changed workflow recovery. This change deals with how background tool output is stored, not which agents rerun after a failure.",
+      "confidence": "high",
+      "confidenceReason": "The tagged release and the publisher’s changelog describe the same default and override.",
+      "sources": [
+        {
+          "title": "Claude Code 2.1.346 release",
+          "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.346",
+          "publisher": "Anthropic",
+          "publishedAt": "2026-12-11",
+          "type": "primary",
+          "authenticityReason": "Anthropic’s tagged release describes the background output behavior."
+        }
+      ]
+    },
+    {
+      "id": "openhands-1540-conversation-budget-2026-12-12",
+      "section": "news",
+      "title": "OpenHands adds a default budget for new conversations",
+      "summary": "OpenHands 1.54.0 adds a Conversation limits settings page. On a compatible agent server, a configured USD budget is copied to new Canvas conversations; changing the default does not alter existing runs.",
+      "whyItMatters": "This gives self-hosters a default guardrail before new runs start. The server checks cost after each step, so a run can go past the threshold by one model call. The setting does not govern ACP provider consumption.",
+      "historicalContext": "The agent server already accepted a per-run budget; this release gives the Canvas UI a way to persist and pass a default automatically.",
+      "confidence": "high",
+      "confidenceReason": "The tagged release includes the change; the merged implementation documents server compatibility and the possible overshoot.",
+      "sources": [
+        {
+          "title": "OpenHands 1.54.0 release",
+          "url": "https://github.com/OpenHands/OpenHands/releases/tag/v1.54.0",
+          "publisher": "OpenHands",
+          "publishedAt": "2026-12-12",
+          "type": "primary",
+          "authenticityReason": "Maintainer release lists the Conversation limits feature."
+        },
+        {
+          "title": "Default conversation budget implementation",
+          "url": "https://github.com/OpenHands/OpenHands/pull/19741",
+          "publisher": "OpenHands",
+          "publishedAt": "2026-12-12",
+          "type": "primary",
+          "authenticityReason": "Merged implementation and test notes describe when the limit applies and how it is checked."
+        }
+      ]
+    },
     {
       "section": "news",
       "confidence": "high",
@@ -693,6 +761,18 @@
           "date": "2026-12-11",
           "sourceUrl": "https://github.com/openai/codex/releases/tag/rust-v0.177.3",
           "storyId": "openai-gpt-63-astra-2026-12-11"
+        },
+        {
+          "label": "Claude Code 2.1.346: writes large background MCP results to disk",
+          "date": "2026-12-11",
+          "sourceUrl": "https://github.com/anthropics/claude-code/releases/tag/v2.1.346",
+          "storyId": "claude-code-21346-background-mcp-2026-12-11"
+        },
+        {
+          "label": "OpenHands 1.54.0: default conversation budget",
+          "date": "2026-12-12",
+          "sourceUrl": "https://github.com/OpenHands/OpenHands/releases/tag/v1.54.0",
+          "storyId": "openhands-1540-conversation-budget-2026-12-12"
         }
       ]
     },
