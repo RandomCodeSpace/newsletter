@@ -1,891 +1,150 @@
 {
   "title": "The AI Ledger",
-  "issue": "Week of December 7–13, 2026",
-  "publishedAt": "2026-12-07",
-  "updatedAt": "2026-12-13T20:03:07.665Z",
-  "issueStart": "2026-12-07",
-  "issueEnd": "2026-12-13",
-  "forecastStart": "2026-12-14",
-  "forecastEnd": "2026-12-20",
-  "introduction": "GitHub Copilot opened its decision-model preview to scripts on every plan. Claude Code now files large background MCP results rather than returning them inline, and OpenHands can set a default budget for new conversations. This closes the December 7–13 edition; the forecasts cover December 14–20.",
+  "issue": "Week of December 14–20, 2026",
+  "publishedAt": "2026-12-14",
+  "updatedAt": "2026-12-14T20:03:45Z",
+  "issueStart": "2026-12-14",
+  "issueEnd": "2026-12-20",
+  "forecastStart": "2026-12-21",
+  "forecastEnd": "2026-12-27",
+  "introduction": "OpenAI’s Skydive puts live desktop control in ChatGPT for Mac, using the existing Terra model and drawing from the same allowance as Codex. December 14 is also the retirement date for six older Copilot models; check pinned IDs before your next automated run.",
   "items": [
     {
-      "id": "copilot-decision-models-preview-2026-12-12",
+      "id": "skydive-macos-2026-12-14",
       "section": "news",
-      "title": "GitHub Copilot previews decision models for scripts",
-      "summary": "GitHub opened programmatic and headless access to GPT-6 Luna Decisions and Microsoft Decision 1.1 across Copilot plans. The SDK can ask up to 32 structured questions about the same input in one request. These models do not appear in interactive model pickers.",
-      "whyItMatters": "For classification or scoring, a script can get structured answers without parsing a chat response. Test on labeled examples before routing work based on the scores; the launch does not establish accuracy, latency or cost savings on a particular workload.",
-      "historicalContext": "The December 11 Copilot CLI update made it possible for compatible ACP clients to send a follow-up to a running turn. This is a different interface: a decision request rather than a follow-up to chat.",
+      "title": "Skydive brings live desktop control to ChatGPT for Mac",
+      "summary": "OpenAI began rolling out Skydive to ChatGPT Pro users on macOS outside the EEA, UK and Switzerland, and to Business Premium globally. It can follow live screen and voice input while clicking and typing, with on-screen guidance and the ability to interrupt. It uses GPT-6.1 Terra; this is a new interface, not a new model.",
+      "whyItMatters": "Try it on a disposable desktop task first. It shares ChatGPT and Codex limits: OpenAI estimates five hours on Pro 100 only if the entire weekly allowance goes to Skydive.",
+      "historicalContext": "The earlier ChatGPT computer-use implementation acted on screenshots in steps. OpenAI measured about two minutes per OSWorld 2.1 task versus eleven with its previous implementation using the same model. That is a vendor benchmark, not a speed guarantee for every app.",
       "confidence": "high",
-      "confidenceReason": "GitHub’s dated changelog names the preview, scope and SDK request limit.",
+      "confidenceReason": "OpenAI published the rollout scope and the comparison baseline; availability is gradual.",
       "sources": [
         {
-          "title": "Decision models in GitHub Copilot CLI and SDK",
-          "url": "https://blog.github.com/changelog/2026-12-12-decision-models-in-github-copilot-cli-and-sdk/",
+          "title": "Meet Skydive",
+          "url": "https://openai.com/index/meet-skydive/",
+          "publisher": "OpenAI",
+          "publishedAt": "2026-12-14",
+          "type": "primary",
+          "authenticityReason": "The launch post names the supported plans and platform, the shared allowance and the benchmark baseline."
+        }
+      ]
+    },
+    {
+      "id": "copilot-six-model-retirements-2026-12-14",
+      "section": "news",
+      "title": "Six older Copilot models reach their retirement date",
+      "summary": "GitHub’s December 14 date covers the original Claude Fable 5, Haiku 4.5, Gemini 3.8 Flash, Gemini 4 Argon, Grok 4.6 and Kimi K3. Haiku 4.5 remains available on annual individual plans. GitHub recommends Fable 5.2 instead of Fable 5 and lists no replacement for Kimi K3 in this notice.",
+      "whyItMatters": "Check pinned model IDs in scripts and agent settings, then confirm replacements are enabled for the relevant plan or organization. Do not assume the new ID costs the same.",
+      "historicalContext": "GitHub published the notice on November 13. December 14 is the effective date, not the date of a new model announcement. Fable 5.2 is not on the retirement list.",
+      "confidence": "high",
+      "confidenceReason": "GitHub lists the effective date and affected models; actual availability was not tested on individual accounts.",
+      "sources": [
+        {
+          "title": "December Copilot model retirements",
+          "url": "https://blog.github.com/changelog/2026-11-13-upcoming-deprecation-of-selected-github-copilot-models-in-december/",
           "publisher": "GitHub",
-          "publishedAt": "2026-12-12",
+          "publishedAt": "2026-11-13",
           "type": "primary",
-          "authenticityReason": "GitHub announces the preview and documents the model discovery and request paths."
+          "authenticityReason": "GitHub’s own retirement notice specifies the effective date, replacements and exception for annual individual plans."
         }
       ]
     },
     {
-      "id": "claude-code-21346-background-mcp-2026-12-11",
-      "section": "news",
-      "title": "Claude Code writes large background MCP results to disk",
-      "summary": "Claude Code 2.1.346 saves background MCP results over 50,000 characters to a file by default. Tools can raise that threshold with anthropic/maxResultSizeChars.",
-      "whyItMatters": "Agents can read back the relevant part instead of bringing the full result into the conversation. The threshold counts characters, not tokens. Reading the whole file later may reduce or erase the context savings, and the release does not quantify them.",
-      "historicalContext": "The previous release changed workflow recovery. This change deals with how background tool output is stored, not which agents rerun after a failure.",
-      "confidence": "high",
-      "confidenceReason": "The tagged release and the publisher’s changelog describe the same default and override.",
+      "id": "skydive-windows-forecast-2026-12-21",
+      "section": "predictions",
+      "title": "Skydive stays Mac-only through December 27",
+      "summary": "We expect no official Windows rollout for Skydive during December 21–27.",
+      "whyItMatters": "Windows users should not make a desktop automation plan conditional on a release without a date.",
+      "historicalContext": "At launch OpenAI put Skydive in the Mac app and said it was working on Windows without giving a date.",
+      "confidence": "low",
+      "confidenceReason": "OpenAI gave no schedule; this is an editorial forecast, not an inside signal.",
       "sources": [
         {
-          "title": "Claude Code 2.1.346 release",
-          "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.346",
-          "publisher": "Anthropic",
-          "publishedAt": "2026-12-11",
-          "type": "primary",
-          "authenticityReason": "Anthropic’s tagged release describes the background output behavior."
-        }
-      ]
-    },
-    {
-      "id": "openhands-1540-conversation-budget-2026-12-12",
-      "section": "news",
-      "title": "OpenHands adds a default budget for new conversations",
-      "summary": "OpenHands 1.54.0 adds a Conversation limits settings page. On a compatible agent server, a configured USD budget is copied to new Canvas conversations; changing the default does not alter existing runs.",
-      "whyItMatters": "This gives self-hosters a default guardrail before new runs start. The server checks cost after each step, so a run can go past the threshold by one model call. The setting does not govern ACP provider consumption.",
-      "historicalContext": "The agent server already accepted a per-run budget; this release gives the Canvas UI a way to persist and pass a default automatically.",
-      "confidence": "high",
-      "confidenceReason": "The tagged release includes the change; the merged implementation documents server compatibility and the possible overshoot.",
-      "sources": [
-        {
-          "title": "OpenHands 1.54.0 release",
-          "url": "https://github.com/OpenHands/OpenHands/releases/tag/v1.54.0",
-          "publisher": "OpenHands",
-          "publishedAt": "2026-12-12",
-          "type": "primary",
-          "authenticityReason": "Maintainer release lists the Conversation limits feature."
-        },
-        {
-          "title": "Default conversation budget implementation",
-          "url": "https://github.com/OpenHands/OpenHands/pull/19741",
-          "publisher": "OpenHands",
-          "publishedAt": "2026-12-12",
-          "type": "primary",
-          "authenticityReason": "Merged implementation and test notes describe when the limit applies and how it is checked."
-        }
-      ]
-    },
-    {
-      "section": "news",
-      "confidence": "high",
-      "id": "openai-gpt-63-astra-2026-12-11",
-      "title": "GPT-6.3 Astra lands in the API and begins rolling out in Codex",
-      "summary": "OpenAI released GPT-6.3 Astra for complex coding, design, and research. The Responses API adds direct audio input, selective video inspection, and an opt-in persistent reasoning beta with up to 24 hours per turn.",
-      "whyItMatters": "For the same Plus or Pro plan at Standard speed, OpenAI says included GPT-6.3 Astra usage is roughly three times that of 6.2 Astra. That is an allowance comparison, not a speed result or a claim about purchased credits. Work and Codex access may arrive separately; ChatGPT sign-in on the CLI requires 0.177.1 or later.",
-      "historicalContext": "GPT-6.2 Astra arrived on November 17. The new rollout changes both the model and the amount of included work it can do; compare those separately when testing a real coding workload. Codex CLI 0.177.3 later made 6.3 Astra the bundled default and added Bedrock and Vertex AI availability. Its release notes say the CLI hides Persistent reasoning on both cloud providers and Fast mode on Vertex AI; the OpenAI API beta is separate.",
-      "confidenceReason": "The dated API changelog confirms availability and features; product help describes plan usage and the staged rollout.",
-      "sources": [
-        {
-          "title": "December 11 API changelog",
-          "url": "https://developers.openai.com/api/docs/changelog",
+          "title": "Meet Skydive",
+          "url": "https://openai.com/index/meet-skydive/",
           "publisher": "OpenAI",
-          "publishedAt": "2026-12-11",
+          "publishedAt": "2026-12-14",
           "type": "primary",
-          "authenticityReason": "Publisher changelog confirms the model ID, endpoints, and beta features."
-        },
-        {
-          "title": "Work and Codex availability",
-          "url": "https://help.openai.com/en/articles/20001275-chatgpt-work-and-codex",
-          "publisher": "OpenAI",
-          "publishedAt": "2026-12-11",
-          "type": "primary",
-          "authenticityReason": "Updated product documentation lists CLI and rollout requirements and the allowance comparison."
-        },
-        {
-          "title": "Codex CLI 0.177.3 release",
-          "url": "https://github.com/openai/codex/releases/tag/rust-v0.177.3",
-          "publisher": "OpenAI",
-          "publishedAt": "2026-12-11",
-          "type": "primary",
-          "authenticityReason": "The tagged release identifies the default model and provider-specific option limits."
+          "authenticityReason": "The launch post names the supported plans and platform, the shared allowance and the benchmark baseline."
         }
-      ]
+      ],
+      "horizon": "December 21–27, 2026 (UTC)",
+      "resolutionCriteria": "False if OpenAI makes Skydive available to at least one paying Windows cohort by 23:59 UTC December 27, confirmed by an official post or release note. A teaser, waitlist or internal demo does not count. An earlier rollout also invalidates the forecast.",
+      "counterarguments": "Windows already has a ChatGPT desktop app, and OpenAI said support is coming soon."
     },
     {
-      "id": "copilot-cli-10125-2026-12-11",
-      "section": "news",
-      "title": "Copilot CLI can take a follow-up during an active ACP turn",
-      "summary": "Copilot CLI 1.0.125 lets clients using the Agent Client Protocol send a follow-up without canceling or restarting the current turn. The same release adds a sessions list command with JSON output for local and remote sessions.",
-      "whyItMatters": "An editor or session manager can pass along a correction while work continues, if it supports the new behavior. Test that path before treating a follow-up as a stop command or assuming the client exposes it.",
-      "historicalContext": "Copilot CLI 1.0.124 improved transcript state after resuming. The new change concerns a turn that is still running, not recovery after a restart.",
-      "confidence": "high",
-      "confidenceReason": "The tagged release documents both functions; client compatibility and turn behavior were not tested independently.",
-      "sources": [
-        {
-          "title": "Copilot CLI 1.0.125 release",
-          "url": "https://github.com/github/copilot-cli/releases/tag/v1.0.125",
-          "publisher": "GitHub",
-          "publishedAt": "2026-12-11",
-          "type": "primary",
-          "authenticityReason": "GitHub’s versioned release notes specify the ACP behavior and session listing flags."
-        }
-      ]
-    },
-    {
-      "id": "claude-code-21345-workflow-resume-2026-12-10",
-      "section": "news",
-      "title": "Claude Code resumes workflows without rerunning finished agents",
-      "summary": "Claude Code 2.1.345 adds a resume option for failed or manually stopped workflows. In /workflows, press p to resume; agents that already finished do not run again.",
-      "whyItMatters": "For a multi-step run, this avoids repeating the completed work just to recover from a failed step. Before resuming work that writes to other systems, check what the interrupted step already did. Skipping finished agents does not guarantee exactly-once side effects.",
-      "historicalContext": "This December 10 catch-up is workflow-level recovery. UAM’s beta rerun control covers a single interrupted tool call instead.",
-      "confidence": "high",
-      "confidenceReason": "The official versioned release gives the exact control and states what is skipped. The release does not establish how an interrupted external write is recovered.",
-      "sources": [
-        {
-          "title": "Claude Code 2.1.345 release",
-          "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.345",
-          "publisher": "Anthropic",
-          "publishedAt": "2026-12-10",
-          "type": "primary",
-          "authenticityReason": "Anthropic’s tagged notes document the workflow resume control and its scope."
-        }
-      ]
-    },
-    {
-      "section": "news",
-      "confidence": "high",
-      "id": "uam-02440-beta-restart-rerun-2026-12-11",
-      "title": "UAM beta can rerun a tool call interrupted by a restart",
-      "summary": "In v0.24.40-beta.1, Run again sends the interrupted call immediately, without putting its details into the composer as if the user had typed them.",
-      "whyItMatters": "Recovery keeps the thread’s budget limit and leaves a distinct, timestamped rerun record. This is a beta feature, not part of stable v0.24.39.",
-      "historicalContext": "Earlier UAM releases focused on resuming sessions and preserving worktree state. This changes the recovery action for an individual interrupted call.",
-      "confidenceReason": "The tagged release describes the interaction and reports restart coverage. This is not an independent end-to-end test.",
-      "sources": [
-        {
-          "title": "UAM v0.24.40-beta.1",
-          "url": "https://github.com/RandomCodeSpace/unified-agent-manager/releases/tag/v0.24.40-beta.1",
-          "publisher": "RandomCodeSpace",
-          "publishedAt": "2026-12-11",
-          "type": "primary",
-          "authenticityReason": "The project’s versioned prerelease states when the control is available and how it is recorded."
-        }
-      ]
-    },
-    {
-      "section": "news",
-      "confidence": "high",
-      "id": "grafana-o11y-1-flash-2026-12-10",
-      "title": "Grafana tunes a 27B model for observability work",
-      "summary": "Grafana released O11y-1 Flash, an open-weight Qwen3.8-27B fine-tune for dashboards, queries, and investigations. In Grafana’s evaluation it passed all three attempts on 52 of 64 tasks, versus 41 of 64 for the top Qwen3.8-27B leaderboard entry.",
-      "whyItMatters": "The result is evidence for a specialized observability setup, not general coding superiority, production incident reliability, or adequate CPU-only performance.",
-      "historicalContext": "This starts from an existing vision-language model rather than a new foundation model, and targets workflows using the Grafana stack.",
-      "confidenceReason": "The release and model card establish what shipped; the developer’s own benchmark constrains the comparison.",
-      "sources": [
-        {
-          "title": "O11y-1 Flash announcement",
-          "url": "https://grafana.com/blog/introducing-grafana-o11y-1-flash/",
-          "publisher": "Grafana Labs",
-          "publishedAt": "2026-12-10",
-          "type": "primary",
-          "authenticityReason": "The publisher links the weights and specifies the benchmark protocol and comparator."
-        }
-      ]
-    },
-    {
-      "id": "codex-01750-cloud-exec-2026-12-09",
-      "section": "news",
-      "title": "Codex CLI puts Cloud tasks under exec",
-      "summary": "Codex 0.175.0 can start or resume Cloud tasks from scripts and emit JSON results. The standalone cloud and apply commands were removed.",
-      "whyItMatters": "Update scripts that use the removed commands. Treat a zero usage record from this Cloud JSONL path as unknown, not free compute: the tagged transcript mapping does not emit usage updates and the formatter falls back to zero. This is a source-code reading, not a live billing test.",
-      "historicalContext": "The 0.174-to-0.175 upgrade changes the scripted Cloud entry point. Local exec and hosted execution should be measured separately.",
-      "confidence": "high",
-      "confidenceReason": "The release documents the command change; the version-pinned implementation supports the narrower telemetry caveat.",
-      "sources": [
-        {
-          "title": "Codex CLI 0.175.0",
-          "url": "https://github.com/openai/codex/releases/tag/rust-v0.175.0",
-          "publisher": "OpenAI",
-          "publishedAt": "2026-12-09",
-          "type": "primary",
-          "authenticityReason": "The stable tag names the new Cloud workflow and the two removed commands."
-        },
-        {
-          "title": "Cloud transcript event mapping at 0.175.0",
-          "url": "https://github.com/openai/codex/blob/rust-v0.175.0/codex-rs/app-server-client/src/cloud_backend/events.rs#L37-L91",
-          "publisher": "OpenAI",
-          "publishedAt": "2026-12-09",
-          "type": "primary",
-          "authenticityReason": "Tagged source shows which Cloud transcript items become CLI events."
-        },
-        {
-          "title": "JSONL usage handling at 0.175.0",
-          "url": "https://github.com/openai/codex/blob/rust-v0.175.0/codex-rs/exec/src/event_processor_with_jsonl_output.rs#L120-L131",
-          "publisher": "OpenAI",
-          "publishedAt": "2026-12-09",
-          "type": "primary",
-          "authenticityReason": "Tagged formatter shows the default usage value when no update was received."
-        }
-      ]
-    },
-    {
-      "id": "minimax-harness-report-2026-12-08",
-      "section": "news",
-      "title": "Same model, eight coding harnesses, very different token counts",
-      "summary": "MiniMax’s report ran one M4 checkpoint across eight harnesses and 230 assigned tasks. MiniMax Code recorded 20.68 million raw tokens per task versus Claude Code’s 48.23 million, with scores of 57.59% and 58.18% at the reported snapshot.",
-      "whyItMatters": "If you compare harnesses, hold the model and tasks fixed and report raw tokens, cache-weighted cost and task success separately. On the authors’ weighting, the comparison is 5.01 million versus 11.16 million weighted token units per task, not an invoice or a subscription saving.",
-      "historicalContext": "This compares the harnesses on M4, not the usual Claude Code or Codex models. The paired score interval spans zero, and the authors disclose two unfinished runs at snapshot capture.",
+      "id": "codex-stable-series-forecast-2026-12-21",
+      "section": "predictions",
+      "title": "A stable Codex CLI release reaches the 0.178 series or later",
+      "summary": "By December 27, we expect OpenAI to publish a stable Codex CLI release numbered 0.178.0 or higher.",
+      "whyItMatters": "Teams that pin stable binaries can plan for an upgrade without treating alpha builds as supported releases.",
+      "historicalContext": "OpenAI had already tagged a 0.178.0 alpha by December 14. The tag establishes activity in that series, not its readiness.",
       "confidence": "medium",
-      "confidenceReason": "The report is primary evidence of MiniMax’s own benchmark, not independently replicated and not a verdict across providers.",
+      "confidenceReason": "There is a public prerelease of the next minor series but no promised release date.",
       "sources": [
         {
-          "title": "MiniMax Code technical report, §6.5 and Table 15",
-          "url": "https://arxiv.org/html/2612.13801v1#S6.SS5",
-          "publisher": "MiniMax",
-          "publishedAt": "2026-12-08",
+          "title": "Codex CLI 0.178.0-alpha.6",
+          "url": "https://github.com/openai/codex/releases/tag/rust-v0.178.0-alpha.6",
+          "publisher": "OpenAI",
+          "publishedAt": "2026-12-14",
           "type": "primary",
-          "authenticityReason": "The authors publish the common checkpoint, harness versions, task count and token denominators."
-        },
-        {
-          "title": "MiniMax Code source repository",
-          "url": "https://github.com/MiniMax-AI/minimax-code",
-          "publisher": "MiniMax",
-          "publishedAt": "2026-12-09",
-          "type": "primary",
-          "authenticityReason": "The publisher repository links the implementation and report and identifies the MIT license."
-        }
-      ]
-    },
-    {
-      "id": "langsmith-managed-agents-2026-12-09",
-      "section": "news",
-      "title": "LangSmith bundles the harness and runtime for persistent agents",
-      "summary": "LangSmith Managed Agents combines the Deep Agents harness with LangSmith Agent Server. Teams can prototype in Studio, export to Python or TypeScript, and deploy to LangSmith Cloud, their own cloud or self-hosted LangSmith.",
-      "whyItMatters": "Schedules, webhooks and durable memory can be configured alongside the agent. Before moving a workflow, check which state survives restarts and who can see its traces; self-hosting alone does not answer either question.",
-      "historicalContext": "The launch packages the existing Deep Agents and Agent Server components together. It is a runtime release, not a model launch.",
-      "confidence": "high",
-      "confidenceReason": "LangChain’s announcement describes what ships and how it can be deployed; operational performance has not been independently checked.",
-      "sources": [
-        {
-          "title": "Build persistent agents with LangSmith Managed Agents",
-          "url": "https://www.langchain.com/blog/langsmith-managed-agents",
-          "publisher": "LangChain",
-          "publishedAt": "2026-12-09",
-          "type": "primary",
-          "authenticityReason": "The first-party launch describes Studio export, deployment options and runtime features."
-        }
-      ]
-    },
-    {
-      "id": "uam-02433-worktrees-2026-12-09",
-      "section": "news",
-      "title": "UAM 0.24.33 moves new worktrees inside the repository",
-      "summary": "New worktrees default to a self-ignored .worktrees directory inside the repository. Existing worktrees stay put and a Copilot path override still wins. The release removes UAM’s separate subagent model list and upgrades the Copilot SDK to 2.0.10.",
-      "whyItMatters": "Root Git status no longer tells you where all of your agent edits are. Inventory linked worktrees before migrating a project, and check the model named by an agent rather than looking for the old list.",
-      "historicalContext": "The earlier 0.24.32 release started including budget information in prompts for budgeted threads. The new release tests Copilot CLI 1.0.123 in CI and retains 1.0.121 as the minimum.",
-      "confidence": "high",
-      "confidenceReason": "Both publisher tags describe the shipped behavior. The budget change did not measure whether agents pace work differently.",
-      "sources": [
-        {
-          "title": "Unified Agent Manager v0.24.33",
-          "url": "https://github.com/RandomCodeSpace/unified-agent-manager/releases/tag/v0.24.33",
-          "publisher": "Unified Agent Manager",
-          "publishedAt": "2026-12-09",
-          "type": "primary",
-          "authenticityReason": "The tagged release identifies the path migration boundary, settings change and SDK versions."
-        },
-        {
-          "title": "Unified Agent Manager v0.24.32",
-          "url": "https://github.com/RandomCodeSpace/unified-agent-manager/releases/tag/v0.24.32",
-          "publisher": "Unified Agent Manager",
-          "publishedAt": "2026-12-09",
-          "type": "primary",
-          "authenticityReason": "The earlier tagged release explains when prompts include budget or quota context."
-        }
-      ]
-    },
-    {
-      "id": "copilot-cli-10124-resume-2026-12-09",
-      "section": "news",
-      "title": "Copilot CLI 1.0.124 fixes resumed background-command status",
-      "summary": "The transcript stops showing finished background commands as running after their exit status is reported, including after resume. The release also aligns live reasoning and commentary order with the resumed timeline and adds a Linux desktop computer-use option.",
-      "whyItMatters": "For long-running jobs, distinguish transcript accuracy from whether the process itself survived. Test a completed background command and a resumed session separately.",
-      "historicalContext": "The preceding UAM release pins Copilot CLI 1.0.123 in CI; the upstream 1.0.124 release is not evidence that UAM has tested or bundled it.",
-      "confidence": "high",
-      "confidenceReason": "GitHub’s versioned notes describe these specific fixes; they do not establish universal recovery or headless Linux desktop support.",
-      "sources": [
-        {
-          "title": "Copilot CLI 1.0.124 release",
-          "url": "https://github.com/github/copilot-cli/releases/tag/v1.0.124",
-          "publisher": "GitHub",
-          "publishedAt": "2026-12-09",
-          "type": "primary",
-          "authenticityReason": "GitHub’s own versioned release lists the transcript and Linux changes."
-        },
-        {
-          "title": "UAM 0.24.33 compatibility notes",
-          "url": "https://github.com/RandomCodeSpace/unified-agent-manager/releases/tag/v0.24.33",
-          "publisher": "Unified Agent Manager",
-          "publishedAt": "2026-12-09",
-          "type": "primary",
-          "authenticityReason": "The downstream release states its CI and minimum CLI versions."
-        }
-      ]
-    },
-    {
-      "id": "claude-tag-slack-ga-2026-12-08",
-      "section": "news",
-      "title": "Claude Tag in Slack reaches general availability",
-      "summary": "On Claude Team and Enterprise, an organization owner can set up Claude Tag. In a channel it has joined, tagging Claude in a thread can start work and surface a checklist and result in that thread.",
-      "whyItMatters": "The shared thread makes drafting and triage visible to teammates without assuming permission to change connected apps. Check organization access and integration settings first.",
-      "historicalContext": "The December 8 release moves Claude Tag beyond its public beta; it does not add a new underlying model.",
-      "confidence": "high",
-      "confidenceReason": "Anthropic’s dated product changelog specifies both plan and channel prerequisites.",
-      "sources": [
-        {
-          "title": "Claude Tag is generally available in Slack",
-          "url": "https://claude.com/changelog/claude-tag-in-slack-is-generally-available",
-          "publisher": "Anthropic",
-          "publishedAt": "2026-12-08",
-          "type": "primary",
-          "authenticityReason": "The dated product announcement is the publisher’s account of availability and setup."
-        }
-      ]
-    },
-    {
-      "id": "claude-managed-agents-self-hosted-2026-12-09",
-      "section": "news",
-      "title": "Self-hosted Claude Managed Agents add pause and workload identity",
-      "summary": "Operators can pause a self-hosted agent to interrupt its running sessions and block new work until unpaused. Anthropic also adds beta workload authorization grants for self-hosted agents to obtain access tokens for protected MCP servers.",
-      "whyItMatters": "Pause and connector identity are separate controls. Test what pause stops in your deployment and what each agent can access before relying on it for operations.",
-      "historicalContext": "The December 8 platform update introduced workload grants for hosted Managed Agents. The December 9 notes explicitly extend the option to self-hosted deployments.",
-      "confidence": "high",
-      "confidenceReason": "Anthropic documents the pause behavior separately and labels the self-hosted grant feature beta.",
-      "sources": [
-        {
-          "title": "Claude Platform release notes for December 9",
-          "url": "https://platform.claude.com/docs/en/release-notes/overview#december-9-2026",
-          "publisher": "Anthropic",
-          "publishedAt": "2026-12-09",
-          "type": "primary",
-          "authenticityReason": "The dated API release notes identify both self-hosted changes and the beta status."
-        },
-        {
-          "title": "Pause an agent on your server",
-          "url": "https://platform.claude.com/docs/en/managed-agents/self-hosted/pause-an-agent",
-          "publisher": "Anthropic",
-          "publishedAt": "2026-12-09",
-          "type": "primary",
-          "authenticityReason": "The first-party manual explains the scope and limits of pausing an agent."
-        }
-      ]
-    },
-    {
-      "id": "uam-02431-on-demand-2026-12-08",
-      "section": "news",
-      "title": "UAM 0.24.31 loads MCP definitions and skill descriptions on demand",
-      "summary": "The release keeps names in the request and loads MCP definitions after a tool is found. A single skill search looks across names and descriptions, including skills omitted from the name list. Individual MCP servers can stay always loaded. Release archives now target Linux amd64 and arm64 only.",
-      "whyItMatters": "A long catalog need not put every tool definition and skill description into every call. Compare cold discovery, repeat turns and task success on your own catalog. Review permission settings separately: Allow all no longer stops for permission cards.",
-      "historicalContext": "This builds on Copilot’s native tool search. UAM also replaced the 0.24.30 Mind map star chart with a focused concept view in this release.",
-      "confidence": "high",
-      "confidenceReason": "The release notes identify the opt-out and report browser coverage with 300 skills and one live-model check. That does not establish production token savings or broad model reliability.",
-      "sources": [
-        {
-          "title": "Unified Agent Manager v0.24.31",
-          "url": "https://github.com/RandomCodeSpace/unified-agent-manager/releases/tag/v0.24.31",
-          "publisher": "Unified Agent Manager",
-          "publishedAt": "2026-12-08",
-          "type": "primary",
-          "authenticityReason": "The versioned publisher release describes the packaged changes, verification, and removed macOS builds."
-        },
-        {
-          "title": "UAM skill discovery and settings, PR #1054",
-          "url": "https://github.com/RandomCodeSpace/unified-agent-manager/pull/1054",
-          "publisher": "Unified Agent Manager",
-          "publishedAt": "2026-12-08",
-          "type": "primary",
-          "authenticityReason": "The merged patch describes search behavior, scope, and the browser tests."
-        }
-      ]
-    },
-    {
-      "id": "claude-code-21339-cloud-picker-2026-12-07",
-      "section": "news",
-      "title": "Claude Code 2.1.339 adds Haiku 5.5 to more cloud model pickers",
-      "summary": "Claude Code lists Haiku 5.5 in its model picker for Bedrock, Vertex and Foundry. The same patch adds a live output view for running commands in Remote Control.",
-      "whyItMatters": "Cloud-backed teams can check whether their deployment exposes the smaller model without guessing a picker alias. Remote operators can read command output while it runs instead of waiting for completion.",
-      "historicalContext": "Published late December 7 UTC, after the previous Ledger snapshot. This is a client availability change for an existing model, not a new model launch.",
-      "confidence": "high",
-      "confidenceReason": "The official Claude Code tag names the three providers and Remote Control change. Access for any particular cloud account was not tested.",
-      "sources": [
-        {
-          "title": "Claude Code v2.1.339",
-          "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.339",
-          "publisher": "Anthropic",
-          "publishedAt": "2026-12-07",
-          "type": "primary",
-          "authenticityReason": "Anthropic’s versioned release links the picker and Remote Control changes to the shipped CLI."
-        }
-      ]
-    },
-    {
-      "id": "qwen-code-0296-hosted-recovery-2026-12-07",
-      "section": "news",
-      "title": "Qwen Code 0.29.6 closes stranded hosted prompts sooner",
-      "summary": "The hosted harness closes queued prompts when their session holder dies and rejects late replies after ownership changes. The same release lets extension subagents declare a per-turn limit on model rounds.",
-      "whyItMatters": "For hosted work, test a lost worker and a late reply before upgrading. For extension authors, a per-turn limit bounds one kind of work but is not a token or spending cap.",
-      "historicalContext": "This patch follows 0.29.5’s QuickJS and hosted isolation changes. It predates the December 14–20 forecast window and does not count toward its resolution.",
-      "confidence": "high",
-      "confidenceReason": "The stable release names the changed failure paths and links the patches. The Ledger did not run a live failover test.",
-      "sources": [
-        {
-          "title": "Qwen Code v0.29.6",
-          "url": "https://github.com/QwenLM/qwen-code/releases/tag/v0.29.6",
-          "publisher": "Qwen",
-          "publishedAt": "2026-12-07",
-          "type": "primary",
-          "authenticityReason": "The stable publisher tag lists the recovery fixes and the separately scoped extension limit."
-        }
-      ]
-    },
-    {
-      "id": "claude-managed-agents-workload-auth-2026-12-08",
-      "section": "news",
-      "title": "Claude Managed Agents previews workload grants for OAuth-protected MCP",
-      "summary": "Anthropic opened a beta that lets an eligible Managed Agent access an OAuth-protected MCP server under the agent’s own identity. Access requires a request.",
-      "whyItMatters": "Teams evaluating hosted agent identity can separate a workload’s access from a developer’s personal credentials. Confirm what can be granted and revoked in a test organization before moving a production connector.",
-      "historicalContext": "The change belongs to the Managed Agents API, not Claude Code’s local MCP configuration. No model version changed.",
-      "confidence": "high",
-      "confidenceReason": "Anthropic’s dated API release note names the beta and the access request. The Ledger did not get beta access or test interoperability.",
-      "sources": [
-        {
-          "title": "Anthropic API release notes, December 8",
-          "url": "https://platform.claude.com/docs/en/release-notes/overview",
-          "publisher": "Anthropic",
-          "publishedAt": "2026-12-08",
-          "type": "primary",
-          "authenticityReason": "The official dated changelog identifies the beta, product, and gated access."
-        }
-      ]
-    },
-    {
-      "id": "copilot-cli-10122-2026-12-07",
-      "section": "news",
-      "title": "Copilot CLI 1.0.122 improves MCP tool reuse and Stop behavior",
-      "summary": "The stable release adds an opt-in workspaceIndependent setting for eligible local MCP servers. It also fixes loaded tools being reported unavailable later in GPT-model sessions and marks a stopped foreground subagent’s tool calls as interrupted, including after resume.",
-      "whyItMatters": "If you switch repositories or attach to long-running sessions, test whether tools stay visible and a cancelled task stays stopped before changing your team’s pinned CLI. Keep workspace-specific servers scoped to those workspaces.",
-      "historicalContext": "Version 1.0.121 addressed tool visibility after a declined subscription recovery; 1.0.122 addresses a different case involving tools already loaded by search.",
-      "confidence": "high",
-      "confidenceReason": "GitHub’s release notes describe the fixes. The Ledger has not independently measured discovery speed or token savings.",
-      "sources": [
-        {
-          "title": "GitHub Copilot CLI v1.0.122",
-          "url": "https://github.com/github/copilot-cli/releases/tag/v1.0.122",
-          "publisher": "GitHub",
-          "publishedAt": "2026-12-07",
-          "type": "primary",
-          "authenticityReason": "Publisher’s stable release record lists the local MCP option, orchestration fixes and organization policy change."
-        }
-      ]
-    },
-    {
-      "id": "uam-copilot-02427-2026-12-07",
-      "section": "news",
-      "title": "UAM ships Copilot CLI 1.0.121 with targeted Stop regression coverage",
-      "summary": "UAM 0.24.27 includes Copilot SDK 2.0.8 and CLI 1.0.121. Its merge-queue browser job passed two stopped-thread scenarios: a detached shell finishing after Stop and a command interrupted mid-turn.",
-      "whyItMatters": "There is a concrete baseline for comparing UAM against upstream CLI 1.0.122. Running the same two cases is more useful than assuming the newer CLI is compatible.",
-      "historicalContext": "UAM’s 0.24.27 pin and GitHub’s independently released 1.0.122 are separate version tracks.",
-      "confidence": "high",
-      "confidenceReason": "The release and merge-queue logs identify the versions and exercised cases. The tests used the real CLI with scripted model replies; they do not cover live model behavior or Safari.",
-      "sources": [
-        {
-          "title": "Unified Agent Manager v0.24.27",
-          "url": "https://github.com/RandomCodeSpace/unified-agent-manager/releases/tag/v0.24.27",
-          "publisher": "Unified Agent Manager",
-          "publishedAt": "2026-12-07",
-          "type": "primary",
-          "authenticityReason": "Publisher’s tag records the packaged release and its included adapter changes."
-        },
-        {
-          "title": "Copilot adapter update, PR #1046",
-          "url": "https://github.com/RandomCodeSpace/unified-agent-manager/pull/1046",
-          "publisher": "Unified Agent Manager",
-          "publishedAt": "2026-12-07",
-          "type": "primary",
-          "authenticityReason": "Merged change identifies the pinned Copilot SDK and CLI versions."
-        },
-        {
-          "title": "Merge-queue Copilot browser job",
-          "url": "https://github.com/RandomCodeSpace/unified-agent-manager/actions/runs/47795479893/job/146548369659",
-          "publisher": "Unified Agent Manager",
-          "publishedAt": "2026-12-07",
-          "type": "primary",
-          "authenticityReason": "The project’s CI records the named stopped-session integration cases. Scripted responses do not establish live-model quality."
-        }
-      ]
-    },
-    {
-      "id": "gemini-cli-0721-search-timeout-2026-12-07",
-      "section": "news",
-      "title": "Gemini CLI 0.72.1 bounds how long web search can wait",
-      "summary": "Google’s stable patch adds a time limit to web search and stops retrying when the operation is aborted.",
-      "whyItMatters": "A search that hangs should not keep a terminal session waiting indefinitely. This is a tool reliability fix, not a change to the model or search quality.",
-      "historicalContext": "The patch cherry-picks the fix onto the December 2 stable 0.72 line.",
-      "confidence": "high",
-      "confidenceReason": "The publisher’s tag points to the exact fix; the Ledger has not bench-tested the timeout.",
-      "sources": [
-        {
-          "title": "Gemini CLI v0.72.1",
-          "url": "https://github.com/google-gemini/gemini-cli/releases/tag/v0.72.1",
-          "publisher": "Google",
-          "publishedAt": "2026-12-07",
-          "authenticityReason": "The official stable tag names the single cherry-pick.",
-          "type": "primary"
-        },
-        {
-          "title": "Core web-search timeout change",
-          "url": "https://github.com/google-gemini/gemini-cli/pull/30415",
-          "publisher": "Google",
-          "publishedAt": "2026-12-02",
-          "authenticityReason": "The underlying repository change describes the time limit and abort behavior.",
-          "type": "primary"
-        }
-      ]
-    },
-    {
-      "id": "qwen-code-0295-hosted-2026-12-06",
-      "section": "news",
-      "title": "Weekend catch-up: Qwen Code 0.29.5 adds session-local JavaScript and opt-in hosted isolation",
-      "summary": "Qwen Code now shares a QuickJS runtime across JavaScript tool calls within one live session. Hosted Agent Sessions can opt into a confined shell with a read-only image, private temporary storage and no network access. Managed Agent extension MCP trust declarations remain subject to operator policy.",
-      "whyItMatters": "Preserving state can simplify multi-step tool use. The separate hosted profile is worth evaluating when agent jobs should not make network calls; it is not a default restriction on every Qwen Code session.",
-      "historicalContext": "Published December 6 UTC. This is a coding-harness release, not a new Qwen model or a new performance benchmark.",
-      "confidence": "high",
-      "confidenceReason": "The stable release specifies the runtime scope, opt-in status and policy gate. The Ledger has not run the isolation profile.",
-      "sources": [
-        {
-          "title": "Qwen Code v0.29.5",
-          "url": "https://github.com/QwenLM/qwen-code/releases/tag/v0.29.5",
-          "publisher": "Qwen",
-          "publishedAt": "2026-12-06",
-          "type": "primary",
-          "authenticityReason": "Publisher’s stable release lists the QuickJS, Hosted Harness and MCP policy changes and links to the underlying pull requests."
-        }
-      ]
-    },
-    {
-      "id": "ai2-molmoweb2-2026-12-02",
-      "section": "news",
-      "title": "Last-week catch-up: Ai2 publishes three MolmoWeb 2 checkpoints",
-      "summary": "Ai2 published 4B, 9B and 27B weights for visual web agents along with browsing trajectories, training code and evaluation tooling. These are tools for studying browser navigation, not a new general-purpose coding model.",
-      "whyItMatters": "Open checkpoints and an evaluation harness give teams a reproducible starting point for comparing visual browser agents on their own tasks.",
-      "historicalContext": "The December 2 release follows the first MolmoWeb family from March. It is included as a prior-week catch-up, not a December 7 launch.",
-      "confidence": "high",
-      "confidenceReason": "Ai2 lists the checkpoint sizes and linked artifacts in its launch materials. No independent reliability or hardware fit was measured.",
-      "sources": [
-        {
-          "title": "Introducing MolmoWeb 2",
-          "url": "https://allenai.org/blog/molmoweb2",
-          "publisher": "Ai2",
-          "publishedAt": "2026-12-02",
-          "authenticityReason": "The lab’s dated announcement links to the released weights, data, and tooling.",
-          "type": "primary"
-        }
-      ]
-    },
-    {
-      "id": "copilot-cli-mcp-scope-forecast-2026-12-14",
-      "section": "predictions",
-      "title": "December 14–20: Copilot CLI documents another MCP reuse or availability change",
-      "summary": "We expect stable release notes to identify a further change in how local MCP tools remain available across workspace or session transitions.",
-      "whyItMatters": "Long-running sessions and multi-repo users need predictable tool access without repeated discovery.",
-      "historicalContext": "Versions 1.0.121 and 1.0.122 address distinct cases involving MCP availability; neither counts for this forecast.",
-      "confidence": "low",
-      "confidenceReason": "An editorial inference from consecutive fixes and a new opt-in, not a roadmap signal.",
-      "sources": [
-        {
-          "title": "GitHub Copilot CLI v1.0.122",
-          "url": "https://github.com/github/copilot-cli/releases/tag/v1.0.122",
-          "publisher": "GitHub",
-          "publishedAt": "2026-12-07",
-          "type": "primary",
-          "authenticityReason": "Publisher’s stable release record lists the local MCP option, orchestration fixes and organization policy change."
+          "authenticityReason": "OpenAI’s repository has a dated alpha tag. It does not commit to a stable release date."
         }
       ],
-      "horizon": "December 14–20, 2026 (UTC)",
-      "resolutionCriteria": "Pass only if a stable GitHub Copilot CLI release published December 14–20 UTC explicitly changes MCP tool or server reuse, discovery, or availability across a workspace switch, restart, or resumed session. Server-catalog additions, docs-only edits without shipping, generic OAuth fixes, and rereleases of 1.0.122 do not count. Otherwise fail at 23:59 UTC December 20.",
-      "counterarguments": "The existing fixes may be sufficient, or further work may remain in prereleases."
-    },
-    {
-      "id": "qwen-hosted-recovery-forecast-2026-12-14",
-      "section": "predictions",
-      "title": "December 14–20: Qwen Code ships another Hosted Harness recovery fix",
-      "summary": "We expect a stable release to document a concrete change to how hosted work recovers from interrupted delivery or worker lifecycle changes.",
-      "whyItMatters": "If an accepted request can outlive a connection, operators need it to resume or terminate predictably rather than getting stuck.",
-      "historicalContext": "Version 0.29.5 already addresses lost acceptance replies, stalled work polls and draining placements. None counts for this forecast.",
-      "confidence": "low",
-      "confidenceReason": "An editorial inference from an active sequence of Hosted Harness fixes, not a vendor commitment.",
-      "sources": [
-        {
-          "title": "Qwen Code v0.29.5",
-          "url": "https://github.com/QwenLM/qwen-code/releases/tag/v0.29.5",
-          "publisher": "Qwen",
-          "publishedAt": "2026-12-06",
-          "type": "primary",
-          "authenticityReason": "Publisher’s stable release lists the QuickJS, Hosted Harness and MCP policy changes and links to the underlying pull requests."
-        }
-      ],
-      "horizon": "December 14–20, 2026 (UTC)",
-      "resolutionCriteria": "Pass only if stable Qwen Code release notes published December 14–20 UTC explicitly name a new fix for a stuck or incorrectly resumed Hosted Harness turn, a lost event or reply, or lease/worker recovery after interruption. Generic stability claims, local CLI fixes, previews, and fixes already shipped in v0.29.5 do not count. Otherwise fail at 23:59 UTC December 20.",
-      "counterarguments": "The team may focus on new features or ship hosted fixes without a public stable release note."
-    },
-    {
-      "id": "codex-cloud-usage-forecast-2026-12-14",
-      "section": "predictions",
-      "title": "Codex Cloud’s scripted usage reporting stays undocumented next week",
-      "summary": "For December 14–20, expect no stable Codex CLI release or official documentation that explicitly guarantees populated per-turn token usage in JSONL for both newly started and resumed Cloud tasks.",
-      "whyItMatters": "A script that reports cost needs a documented or independently verified usage source rather than interpreting zero as free.",
-      "historicalContext": "Version 0.175.0 added scripted Cloud runs and resumption without documenting a Cloud usage guarantee. Its tagged Cloud event mapping and JSONL fallback show why that distinction matters.",
-      "confidence": "low",
-      "confidenceReason": "This is a prediction based on the current release, not a roadmap signal.",
-      "horizon": "December 14–20, 2026 (UTC)",
-      "resolutionCriteria": "False if OpenAI publishes a stable tag or official documentation dated within the window explicitly confirming populated per-turn token usage in both Cloud modes; alpha-only changes and local exec do not count.",
-      "counterarguments": "The existing JSONL format already has a usage field, so a follow-up release could document and populate it without changing the interface.",
-      "sources": [
-        {
-          "title": "Codex CLI 0.175.0",
-          "url": "https://github.com/openai/codex/releases/tag/rust-v0.175.0",
-          "publisher": "OpenAI",
-          "publishedAt": "2026-12-09",
-          "type": "primary",
-          "authenticityReason": "The stable tag names the new Cloud workflow and the two removed commands."
-        },
-        {
-          "title": "Cloud transcript event mapping at 0.175.0",
-          "url": "https://github.com/openai/codex/blob/rust-v0.175.0/codex-rs/app-server-client/src/cloud_backend/events.rs#L37-L91",
-          "publisher": "OpenAI",
-          "publishedAt": "2026-12-09",
-          "type": "primary",
-          "authenticityReason": "Tagged source shows which Cloud transcript items become CLI events."
-        }
-      ]
+      "horizon": "December 21–27, 2026 (UTC)",
+      "resolutionCriteria": "True if openai/codex has published a non-draft, non-prerelease tag at or above rust-v0.178.0 after December 14 and by 23:59 UTC December 27. Alpha and beta tags do not count.",
+      "counterarguments": "OpenAI could extend prerelease testing or release only 0.177 maintenance builds before the deadline."
     }
   ],
   "charts": [
     {
-      "id": "dec10-2026-harness-timeline",
+      "id": "dec14-tooling-timeline",
       "type": "timeline",
-      "title": "Selected stable harness releases",
-      "description": "Selected publisher release dates in UTC. The December 6 Qwen item is a weekend catch-up.",
+      "title": "December 14 tooling changes",
+      "description": "The dates show the start of OpenAI’s rollout and GitHub’s effective retirement date, not the time each account changed.",
       "points": [
         {
-          "label": "Qwen Code 0.29.5: session-local QuickJS and opt-in hosted confinement",
-          "date": "2026-12-06",
-          "sourceUrl": "https://github.com/QwenLM/qwen-code/releases/tag/v0.29.5",
-          "storyId": "qwen-code-0295-hosted-2026-12-06"
+          "label": "Skydive rollout starts on macOS",
+          "date": "2026-12-14",
+          "sourceUrl": "https://openai.com/index/meet-skydive/",
+          "storyId": "skydive-macos-2026-12-14"
         },
         {
-          "label": "Gemini CLI 0.72.1: web-search timeout and abort fix",
-          "date": "2026-12-07",
-          "sourceUrl": "https://github.com/google-gemini/gemini-cli/releases/tag/v0.72.1",
-          "storyId": "gemini-cli-0721-search-timeout-2026-12-07"
-        },
-        {
-          "label": "UAM 0.24.27: packages Copilot CLI 1.0.121",
-          "date": "2026-12-07",
-          "sourceUrl": "https://github.com/RandomCodeSpace/unified-agent-manager/releases/tag/v0.24.27",
-          "storyId": "uam-copilot-02427-2026-12-07"
-        },
-        {
-          "label": "Copilot CLI 1.0.122: MCP availability and Stop fixes",
-          "date": "2026-12-07",
-          "sourceUrl": "https://github.com/github/copilot-cli/releases/tag/v1.0.122",
-          "storyId": "copilot-cli-10122-2026-12-07"
-        },
-        {
-          "label": "Qwen Code 0.29.6: hosted request recovery",
-          "date": "2026-12-07",
-          "sourceUrl": "https://github.com/QwenLM/qwen-code/releases/tag/v0.29.6",
-          "storyId": "qwen-code-0296-hosted-recovery-2026-12-07"
-        },
-        {
-          "label": "Claude Code 2.1.339: Haiku picker and live output",
-          "date": "2026-12-07",
-          "sourceUrl": "https://github.com/anthropics/claude-code/releases/tag/v2.1.339",
-          "storyId": "claude-code-21339-cloud-picker-2026-12-07"
-        },
-        {
-          "label": "UAM 0.24.31: on-demand tools and skills",
-          "date": "2026-12-08",
-          "sourceUrl": "https://github.com/RandomCodeSpace/unified-agent-manager/releases/tag/v0.24.31",
-          "storyId": "uam-02431-on-demand-2026-12-08"
-        },
-        {
-          "label": "UAM 0.24.32: thread budget in agent prompts",
-          "date": "2026-12-09",
-          "sourceUrl": "https://github.com/RandomCodeSpace/unified-agent-manager/releases/tag/v0.24.32",
-          "storyId": "uam-02433-worktrees-2026-12-09"
-        },
-        {
-          "label": "Copilot CLI 1.0.124: resumed transcript fixes",
-          "date": "2026-12-09",
-          "sourceUrl": "https://github.com/github/copilot-cli/releases/tag/v1.0.124",
-          "storyId": "copilot-cli-10124-resume-2026-12-09"
-        },
-        {
-          "label": "Codex 0.175.0: scripted Cloud tasks and JSON output",
-          "date": "2026-12-09",
-          "sourceUrl": "https://github.com/openai/codex/releases/tag/rust-v0.175.0",
-          "storyId": "codex-01750-cloud-exec-2026-12-09"
-        },
-        {
-          "label": "UAM 0.24.33: nested worktrees and SDK 2.0.10",
-          "date": "2026-12-09",
-          "sourceUrl": "https://github.com/RandomCodeSpace/unified-agent-manager/releases/tag/v0.24.33",
-          "storyId": "uam-02433-worktrees-2026-12-09"
-        },
-        {
-          "label": "Claude Code 2.1.345: resumes failed or stopped workflows",
-          "date": "2026-12-10",
-          "sourceUrl": "https://github.com/anthropics/claude-code/releases/tag/v2.1.345",
-          "storyId": "claude-code-21345-workflow-resume-2026-12-10"
-        },
-        {
-          "label": "Copilot CLI 1.0.125: follow-ups during active ACP turns",
-          "date": "2026-12-11",
-          "sourceUrl": "https://github.com/github/copilot-cli/releases/tag/v1.0.125",
-          "storyId": "copilot-cli-10125-2026-12-11"
-        },
-        {
-          "label": "Codex CLI 0.177.3: Astra default and cloud availability",
-          "date": "2026-12-11",
-          "sourceUrl": "https://github.com/openai/codex/releases/tag/rust-v0.177.3",
-          "storyId": "openai-gpt-63-astra-2026-12-11"
-        },
-        {
-          "label": "Claude Code 2.1.346: writes large background MCP results to disk",
-          "date": "2026-12-11",
-          "sourceUrl": "https://github.com/anthropics/claude-code/releases/tag/v2.1.346",
-          "storyId": "claude-code-21346-background-mcp-2026-12-11"
-        },
-        {
-          "label": "OpenHands 1.54.0: default conversation budget",
-          "date": "2026-12-12",
-          "sourceUrl": "https://github.com/OpenHands/OpenHands/releases/tag/v1.54.0",
-          "storyId": "openhands-1540-conversation-budget-2026-12-12"
+          "label": "Six older Copilot models reach their retirement date",
+          "date": "2026-12-14",
+          "sourceUrl": "https://blog.github.com/changelog/2026-11-13-upcoming-deprecation-of-selected-github-copilot-models-in-december/",
+          "storyId": "copilot-six-model-retirements-2026-12-14"
         }
       ]
     },
     {
-      "id": "molmoweb2-published-checkpoints",
+      "id": "skydive-osworld-comparison",
       "type": "bar",
-      "title": "MolmoWeb 2: published checkpoint sizes",
-      "description": "Parameter counts in the names of the three checkpoints.",
-      "selectionCriteria": "All three released MolmoWeb 2 model sizes described by Ai2.",
-      "unit": "billion parameters",
+      "title": "Skydive vs. previous computer use on OSWorld 2.1",
+      "description": "Approximate minutes per task in OpenAI’s reported comparison using GPT-6.1 Terra.",
+      "unit": "minutes",
       "domain": [
         0,
-        30
+        12
       ],
-      "sourceTitle": "Introducing MolmoWeb 2",
-      "sourceUrl": "https://allenai.org/blog/molmoweb2",
-      "publisher": "Ai2",
-      "publishedAt": "2026-12-02",
-      "storyId": "ai2-molmoweb2-2026-12-02",
+      "sourceUrl": "https://openai.com/index/meet-skydive/",
+      "publishedAt": "2026-12-14",
+      "publisher": "OpenAI",
+      "selectionCriteria": "Both same-model configurations in the task-time comparison; no human baseline included.",
+      "caveat": "Vendor-run benchmark; task timing varies and a faster result is not a guarantee for your app.",
       "points": [
         {
-          "label": "4B",
-          "value": 4
+          "label": "Skydive",
+          "value": 2,
+          "storyId": "skydive-macos-2026-12-14"
         },
         {
-          "label": "9B",
-          "value": 9
-        },
-        {
-          "label": "27B",
-          "value": 27
+          "label": "Previous ChatGPT computer use",
+          "value": 11,
+          "storyId": "skydive-macos-2026-12-14"
         }
       ],
-      "caveat": "Parameter count is not download size, memory required, or a measure of task success."
-    },
-    {
-      "id": "minimax-m4-harness-raw-tokens",
-      "type": "bar",
-      "title": "Raw tokens per assigned task on the same M4 checkpoint",
-      "description": "MiniMax’s single 230-task benchmark, Table 15. These counts include cached reads and are not billed units.",
-      "sourceUrl": "https://arxiv.org/html/2612.13801v1#S6.SS5",
-      "publishedAt": "2026-12-08",
-      "publisher": "MiniMax",
-      "selectionCriteria": "All eight harnesses reported in Table 15, ordered by raw tokens per assigned task.",
-      "caveat": "Vendor-run, one checkpoint. Not a ranking of native models, quality or subscription cost.",
-      "domain": [
-        0,
-        50
-      ],
-      "unit": "million tokens",
-      "points": [
-        {
-          "label": "Claude Code",
-          "value": 48.23
-        },
-        {
-          "label": "OpenCode",
-          "value": 25.7
-        },
-        {
-          "label": "DeepSeek Harness",
-          "value": 24.01
-        },
-        {
-          "label": "Oh My Pi",
-          "value": 23.82
-        },
-        {
-          "label": "Hermes",
-          "value": 23.62
-        },
-        {
-          "label": "Codex",
-          "value": 21.31
-        },
-        {
-          "label": "MiniMax Code",
-          "value": 20.68
-        },
-        {
-          "label": "pi",
-          "value": 17.35
-        }
-      ],
-      "storyId": "minimax-harness-report-2026-12-08"
-    },
-    {
-      "id": "dec11-grafana-observability-repeatability",
-      "type": "bar",
-      "title": "Observability tasks passed in all three attempts",
-      "description": "Grafana’s reported results on o11y-bench 1.1.",
-      "selectionCriteria": "Grafana O11y-1 Flash and the highest-ranking Qwen3.8-27B result cited in the release.",
-      "unit": "tasks out of 64",
-      "domain": [
-        0,
-        64
-      ],
-      "sourceTitle": "Introducing Grafana O11y-1 Flash",
-      "sourceUrl": "https://grafana.com/blog/introducing-grafana-o11y-1-flash/",
-      "publisher": "Grafana Labs",
-      "publishedAt": "2026-12-10",
-      "storyId": "grafana-o11y-1-flash-2026-12-10",
-      "points": [
-        {
-          "label": "O11y-1 Flash",
-          "value": 52
-        },
-        {
-          "label": "Qwen3.8-27B",
-          "value": 41
-        }
-      ],
-      "caveat": "Publisher benchmark, comparing evaluated configurations. Not a measure of general coding, live incident outcomes, latency, or hardware requirements."
+      "storyId": "skydive-macos-2026-12-14"
     }
   ]
 }
