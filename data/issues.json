@@ -1,6 +1,10 @@
 {
   "issues": [
     {
+      "label": "2026-12-14 – 2026-12-20 (through Dec 14)",
+      "path": "./data/archive/2026-12-14-through-2026-12-14.json"
+    },
+    {
       "label": "2026-12-07 – 2026-12-13 (complete week)",
       "path": "./data/archive/2026-12-07.json"
     },

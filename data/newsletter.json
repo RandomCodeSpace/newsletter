@@ -2,13 +2,97 @@
   "title": "The AI Ledger",
   "issue": "Week of December 14–20, 2026",
   "publishedAt": "2026-12-14",
-  "updatedAt": "2026-12-14T20:03:45Z",
+  "updatedAt": "2026-12-15T20:06:00Z",
   "issueStart": "2026-12-14",
   "issueEnd": "2026-12-20",
   "forecastStart": "2026-12-21",
   "forecastEnd": "2026-12-27",
-  "introduction": "OpenAI’s Skydive puts live desktop control in ChatGPT for Mac, using the existing Terra model and drawing from the same allowance as Codex. December 14 is also the retirement date for six older Copilot models; check pinned IDs before your next automated run.",
+  "introduction": "Copilot CLI now keeps connected clients’ project IDs across a host restart. OpenAI is folding Chat and Work into one conversation while keeping desktop Codex separate, and Claude Enterprise is testing a router that picks a model when a chat begins.",
   "items": [
+    {
+      "id": "copilot-cli-1-0-127-2026-12-15",
+      "section": "news",
+      "title": "Copilot CLI keeps project IDs across host restarts",
+      "summary": "GitHub released Copilot CLI 1.0.127. Restarting a hosted environment now preserves the IDs of projects added by connected clients in the same workspace. The release also fixes inflated context estimates after GPT’s hosted tool search loads MCP tools and an Autopilot stall on plugin launch prompts in Assisted mode.",
+      "whyItMatters": "If a remote client stores project IDs, test a host restart before changing your recovery logic. The context fix is about the displayed estimate, not a claim of lower token charges.",
+      "historicalContext": "Version 1.0.126 already documented a separate headless container for SDK clients over TCP and shared MCP sign-ins across headless processes using the same Copilot home. The 1.0.127 project-ID fix is for host environments; it does not establish that an active coding turn survives a restart.",
+      "confidence": "high",
+      "confidenceReason": "The details come from the stable release notes and versioned container documentation; no independent restart test was run.",
+      "sources": [
+        {
+          "title": "Copilot CLI 1.0.127",
+          "url": "https://github.com/github/copilot-cli/releases/tag/v1.0.127",
+          "publisher": "GitHub",
+          "publishedAt": "2026-12-15",
+          "type": "primary",
+          "authenticityReason": "The tagged stable release describes project-ID persistence and the context estimate fix."
+        },
+        {
+          "title": "Copilot CLI 1.0.126",
+          "url": "https://github.com/github/copilot-cli/releases/tag/v1.0.126",
+          "publisher": "GitHub",
+          "publishedAt": "2026-12-14",
+          "type": "primary",
+          "authenticityReason": "The preceding tagged release describes shared MCP OAuth state in headless mode."
+        },
+        {
+          "title": "Copilot CLI container README at 1.0.126",
+          "url": "https://github.com/github/copilot-cli/blob/v1.0.126/container/README.md",
+          "publisher": "GitHub",
+          "publishedAt": "2026-12-14",
+          "type": "primary",
+          "authenticityReason": "The versioned README distinguishes SDK transport from session identity and access control."
+        }
+      ]
+    },
+    {
+      "id": "chatgpt-chat-work-unification-2026-12-14",
+      "section": "news",
+      "title": "Chat and Work converge, while desktop Codex stays separate",
+      "summary": "OpenAI began removing the separate Chat and Work tabs in a staged rollout. One ChatGPT conversation can move from Instant to higher reasoning and use cloud files and the browser. Codex keeps its own desktop experience. For Pro accounts on shared usage, higher-reasoning ChatGPT work and Codex draw on one weekly allowance; ordinary Instant text replies do not.",
+      "whyItMatters": "Check Settings → Usage before starting a long Codex session after heavy ChatGPT work. Don’t assume the previous separate tabs correspond to separate budgets.",
+      "historicalContext": "The July desktop launch put Chat, Work and Codex in a single app but kept separate experiences. This update combines Chat and Work at the conversation level rather than retiring Codex or introducing a new model.",
+      "confidence": "high",
+      "confidenceReason": "OpenAI’s product notes and usage guide agree on the combined experience; individual access and rollout pace can vary.",
+      "sources": [
+        {
+          "title": "ChatGPT release notes, December 14",
+          "url": "https://help.openai.com/en/articles/6825453-chatgpt-release-notes",
+          "publisher": "OpenAI",
+          "publishedAt": "2026-12-14",
+          "type": "primary",
+          "authenticityReason": "The dated entry describes the rollout and continued desktop Codex separation."
+        },
+        {
+          "title": "ChatGPT Work and Codex",
+          "url": "https://help.openai.com/en/articles/20001275-chatgpt-work-and-codex",
+          "publisher": "OpenAI",
+          "publishedAt": "2026-12-15",
+          "type": "primary",
+          "authenticityReason": "The current help guide explains how shared usage works for Pro accounts."
+        }
+      ]
+    },
+    {
+      "id": "claude-enterprise-auto-2026-12-14",
+      "section": "news",
+      "title": "Claude Enterprise tests automatic model selection for new chats",
+      "summary": "Anthropic’s Enterprise beta lets eligible admins enable Auto in unified Claude. It chooses Haiku 5.5, Sonnet 5.5 or Opus 5.5 and a reasoning level from the first message, then keeps the chosen model unless the user changes it. It does not change Claude Code entitlements.",
+      "whyItMatters": "Put the actual task in the opening message if you want it routed well. Admins should compare model mix and spend before broad rollout; Anthropic does not promise savings for each organization.",
+      "historicalContext": "Auto changes routing, not the underlying models. Keeping the initial choice preserves the prompt cache, unlike a router that picks again on every turn.",
+      "confidence": "high",
+      "confidenceReason": "Anthropic documents the picker, eligibility, cache rationale and cost caveat; no account rollout or savings were independently tested.",
+      "sources": [
+        {
+          "title": "Model router in unified Claude (beta)",
+          "url": "https://support.claude.com/en/articles/18415222-model-router-in-unified-claude-beta",
+          "publisher": "Anthropic",
+          "publishedAt": "2026-12-15",
+          "type": "primary",
+          "authenticityReason": "The official admin guide specifies the available models and what the router does not change."
+        }
+      ]
+    },
     {
       "id": "skydive-macos-2026-12-14",
       "section": "news",
@@ -98,10 +182,10 @@
   ],
   "charts": [
     {
-      "id": "dec14-tooling-timeline",
+      "id": "dec14-15-tooling-timeline",
       "type": "timeline",
-      "title": "December 14 tooling changes",
-      "description": "The dates show the start of OpenAI’s rollout and GitHub’s effective retirement date, not the time each account changed.",
+      "title": "December 14–15 tooling changes",
+      "description": "Official rollout starts, releases and effective dates. Availability can vary by account.",
       "points": [
         {
           "label": "Skydive rollout starts on macOS",
@@ -114,6 +198,24 @@
           "date": "2026-12-14",
           "sourceUrl": "https://blog.github.com/changelog/2026-11-13-upcoming-deprecation-of-selected-github-copilot-models-in-december/",
           "storyId": "copilot-six-model-retirements-2026-12-14"
+        },
+        {
+          "label": "Chat and Work converge, while desktop Codex stays separate",
+          "date": "2026-12-14",
+          "sourceUrl": "https://help.openai.com/en/articles/6825453-chatgpt-release-notes",
+          "storyId": "chatgpt-chat-work-unification-2026-12-14"
+        },
+        {
+          "label": "Claude Enterprise tests automatic model selection for new chats",
+          "date": "2026-12-14",
+          "sourceUrl": "https://support.claude.com/en/articles/18415222-model-router-in-unified-claude-beta",
+          "storyId": "claude-enterprise-auto-2026-12-14"
+        },
+        {
+          "label": "Copilot CLI keeps project IDs across host restarts",
+          "date": "2026-12-15",
+          "sourceUrl": "https://github.com/github/copilot-cli/releases/tag/v1.0.127",
+          "storyId": "copilot-cli-1-0-127-2026-12-15"
         }
       ]
     },

@@ -1,0 +1,150 @@
+{
+  "title": "The AI Ledger",
+  "issue": "Week of December 14–20, 2026",
+  "publishedAt": "2026-12-14",
+  "updatedAt": "2026-12-14T20:03:45Z",
+  "issueStart": "2026-12-14",
+  "issueEnd": "2026-12-20",
+  "forecastStart": "2026-12-21",
+  "forecastEnd": "2026-12-27",
+  "introduction": "OpenAI’s Skydive puts live desktop control in ChatGPT for Mac, using the existing Terra model and drawing from the same allowance as Codex. December 14 is also the retirement date for six older Copilot models; check pinned IDs before your next automated run.",
+  "items": [
+    {
+      "id": "skydive-macos-2026-12-14",
+      "section": "news",
+      "title": "Skydive brings live desktop control to ChatGPT for Mac",
+      "summary": "OpenAI began rolling out Skydive to ChatGPT Pro users on macOS outside the EEA, UK and Switzerland, and to Business Premium globally. It can follow live screen and voice input while clicking and typing, with on-screen guidance and the ability to interrupt. It uses GPT-6.1 Terra; this is a new interface, not a new model.",
+      "whyItMatters": "Try it on a disposable desktop task first. It shares ChatGPT and Codex limits: OpenAI estimates five hours on Pro 100 only if the entire weekly allowance goes to Skydive.",
+      "historicalContext": "The earlier ChatGPT computer-use implementation acted on screenshots in steps. OpenAI measured about two minutes per OSWorld 2.1 task versus eleven with its previous implementation using the same model. That is a vendor benchmark, not a speed guarantee for every app.",
+      "confidence": "high",
+      "confidenceReason": "OpenAI published the rollout scope and the comparison baseline; availability is gradual.",
+      "sources": [
+        {
+          "title": "Meet Skydive",
+          "url": "https://openai.com/index/meet-skydive/",
+          "publisher": "OpenAI",
+          "publishedAt": "2026-12-14",
+          "type": "primary",
+          "authenticityReason": "The launch post names the supported plans and platform, the shared allowance and the benchmark baseline."
+        }
+      ]
+    },
+    {
+      "id": "copilot-six-model-retirements-2026-12-14",
+      "section": "news",
+      "title": "Six older Copilot models reach their retirement date",
+      "summary": "GitHub’s December 14 date covers the original Claude Fable 5, Haiku 4.5, Gemini 3.8 Flash, Gemini 4 Argon, Grok 4.6 and Kimi K3. Haiku 4.5 remains available on annual individual plans. GitHub recommends Fable 5.2 instead of Fable 5 and lists no replacement for Kimi K3 in this notice.",
+      "whyItMatters": "Check pinned model IDs in scripts and agent settings, then confirm replacements are enabled for the relevant plan or organization. Do not assume the new ID costs the same.",
+      "historicalContext": "GitHub published the notice on November 13. December 14 is the effective date, not the date of a new model announcement. Fable 5.2 is not on the retirement list.",
+      "confidence": "high",
+      "confidenceReason": "GitHub lists the effective date and affected models; actual availability was not tested on individual accounts.",
+      "sources": [
+        {
+          "title": "December Copilot model retirements",
+          "url": "https://blog.github.com/changelog/2026-11-13-upcoming-deprecation-of-selected-github-copilot-models-in-december/",
+          "publisher": "GitHub",
+          "publishedAt": "2026-11-13",
+          "type": "primary",
+          "authenticityReason": "GitHub’s own retirement notice specifies the effective date, replacements and exception for annual individual plans."
+        }
+      ]
+    },
+    {
+      "id": "skydive-windows-forecast-2026-12-21",
+      "section": "predictions",
+      "title": "Skydive stays Mac-only through December 27",
+      "summary": "We expect no official Windows rollout for Skydive during December 21–27.",
+      "whyItMatters": "Windows users should not make a desktop automation plan conditional on a release without a date.",
+      "historicalContext": "At launch OpenAI put Skydive in the Mac app and said it was working on Windows without giving a date.",
+      "confidence": "low",
+      "confidenceReason": "OpenAI gave no schedule; this is an editorial forecast, not an inside signal.",
+      "sources": [
+        {
+          "title": "Meet Skydive",
+          "url": "https://openai.com/index/meet-skydive/",
+          "publisher": "OpenAI",
+          "publishedAt": "2026-12-14",
+          "type": "primary",
+          "authenticityReason": "The launch post names the supported plans and platform, the shared allowance and the benchmark baseline."
+        }
+      ],
+      "horizon": "December 21–27, 2026 (UTC)",
+      "resolutionCriteria": "False if OpenAI makes Skydive available to at least one paying Windows cohort by 23:59 UTC December 27, confirmed by an official post or release note. A teaser, waitlist or internal demo does not count. An earlier rollout also invalidates the forecast.",
+      "counterarguments": "Windows already has a ChatGPT desktop app, and OpenAI said support is coming soon."
+    },
+    {
+      "id": "codex-stable-series-forecast-2026-12-21",
+      "section": "predictions",
+      "title": "A stable Codex CLI release reaches the 0.178 series or later",
+      "summary": "By December 27, we expect OpenAI to publish a stable Codex CLI release numbered 0.178.0 or higher.",
+      "whyItMatters": "Teams that pin stable binaries can plan for an upgrade without treating alpha builds as supported releases.",
+      "historicalContext": "OpenAI had already tagged a 0.178.0 alpha by December 14. The tag establishes activity in that series, not its readiness.",
+      "confidence": "medium",
+      "confidenceReason": "There is a public prerelease of the next minor series but no promised release date.",
+      "sources": [
+        {
+          "title": "Codex CLI 0.178.0-alpha.6",
+          "url": "https://github.com/openai/codex/releases/tag/rust-v0.178.0-alpha.6",
+          "publisher": "OpenAI",
+          "publishedAt": "2026-12-14",
+          "type": "primary",
+          "authenticityReason": "OpenAI’s repository has a dated alpha tag. It does not commit to a stable release date."
+        }
+      ],
+      "horizon": "December 21–27, 2026 (UTC)",
+      "resolutionCriteria": "True if openai/codex has published a non-draft, non-prerelease tag at or above rust-v0.178.0 after December 14 and by 23:59 UTC December 27. Alpha and beta tags do not count.",
+      "counterarguments": "OpenAI could extend prerelease testing or release only 0.177 maintenance builds before the deadline."
+    }
+  ],
+  "charts": [
+    {
+      "id": "dec14-tooling-timeline",
+      "type": "timeline",
+      "title": "December 14 tooling changes",
+      "description": "The dates show the start of OpenAI’s rollout and GitHub’s effective retirement date, not the time each account changed.",
+      "points": [
+        {
+          "label": "Skydive rollout starts on macOS",
+          "date": "2026-12-14",
+          "sourceUrl": "https://openai.com/index/meet-skydive/",
+          "storyId": "skydive-macos-2026-12-14"
+        },
+        {
+          "label": "Six older Copilot models reach their retirement date",
+          "date": "2026-12-14",
+          "sourceUrl": "https://blog.github.com/changelog/2026-11-13-upcoming-deprecation-of-selected-github-copilot-models-in-december/",
+          "storyId": "copilot-six-model-retirements-2026-12-14"
+        }
+      ]
+    },
+    {
+      "id": "skydive-osworld-comparison",
+      "type": "bar",
+      "title": "Skydive vs. previous computer use on OSWorld 2.1",
+      "description": "Approximate minutes per task in OpenAI’s reported comparison using GPT-6.1 Terra.",
+      "unit": "minutes",
+      "domain": [
+        0,
+        12
+      ],
+      "sourceUrl": "https://openai.com/index/meet-skydive/",
+      "publishedAt": "2026-12-14",
+      "publisher": "OpenAI",
+      "selectionCriteria": "Both same-model configurations in the task-time comparison; no human baseline included.",
+      "caveat": "Vendor-run benchmark; task timing varies and a faster result is not a guarantee for your app.",
+      "points": [
+        {
+          "label": "Skydive",
+          "value": 2,
+          "storyId": "skydive-macos-2026-12-14"
+        },
+        {
+          "label": "Previous ChatGPT computer use",
+          "value": 11,
+          "storyId": "skydive-macos-2026-12-14"
+        }
+      ],
+      "storyId": "skydive-macos-2026-12-14"
+    }
+  ]
+}
